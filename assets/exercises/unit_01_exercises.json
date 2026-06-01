@@ -1,0 +1,1733 @@
+[
+  {
+    "id": "u1_t1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Longitud de cadenas",
+    "question": "Sean ω = abbbaa y π = aaabb. ¿Cuál es la longitud de la concatenación ωπ?",
+    "options": [
+      "|ωπ| = 6",
+      "|ωπ| = 11",
+      "|ωπ| = 30",
+      "|ωπ| = 5"
+    ],
+    "correctAnswer": "|ωπ| = 11",
+    "explanation": "|ω| = 6 y |π| = 5. La longitud de una concatenación es la suma: 6 + 5 = 11.",
+    "hint": "👽 La longitud de una concatenación es la suma de las longitudes individuales."
+  },
+  {
+    "id": "u1_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Clausura de Kleene",
+    "question": "La cadena vacía λ pertenece a Σ* para cualquier alfabeto Σ.",
+    "correctAnswer": "true",
+    "explanation": "Por definición, Σ* = {λ} ∪ Σ ∪ Σ² ∪ ..., la cadena vacía siempre está incluida en Σ*.",
+    "hint": "👽 Recuerda la diferencia entre Σ* y Σ+."
+  },
+  {
+    "id": "u1_t3",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Clausura positiva",
+    "question": "La cadena vacía λ pertenece a Σ+ para cualquier alfabeto Σ.",
+    "correctAnswer": "false",
+    "explanation": "Σ+ = Σ* \\ {λ}. La clausura positiva excluye explícitamente la cadena vacía.",
+    "hint": "👽 El símbolo + en Σ+ indica 'una o más' apariciones."
+  },
+  {
+    "id": "u1_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Propiedades de clausura",
+    "question": "¿Cuál de las siguientes propiedades de la clausura de Kleene es FALSA?",
+    "options": [
+      "A* · A* = A*",
+      "(A*)* = A*",
+      "A+ · A+ ⊆ A+",
+      "A+ · A+ = A+"
+    ],
+    "correctAnswer": "A+ · A+ = A+",
+    "explanation": "A+ · A+ ⊆ A+ es cierto, pero la igualdad no se cumple: el resultado tiene longitud ≥ 2, mientras que A+ incluye cadenas de longitud 1.",
+    "hint": "👽 Piensa en cadenas de longitud mínima en cada conjunto."
+  },
+  {
+    "id": "u1_t5",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Clausura de Kleene — propiedades",
+    "question": "Relaciona cada expresión con su resultado equivalente.",
+    "pairs": {
+      "A* · A*": "A*",
+      "(A*)*": "A*",
+      "(A+)*": "A*",
+      "A+ · A+": "Subconjunto de A+"
+    },
+    "correctAnswer": "",
+    "explanation": "Estas son propiedades fundamentales de la clausura de Kleene. (A+)* = A* porque incluye λ (cero concatenaciones).",
+    "hint": "👽 ¿Qué cadenas genera cada operación? ¿Incluyen λ?"
+  },
+  {
+    "id": "u1_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Pertenencia a lenguajes",
+    "question": "Sea Σ = {a,b,c,d} y L₁ = {ρ ∈ Σ* : |ρ| ≤ 5}. ¿Cuál de las siguientes cadenas NO pertenece a L₁?",
+    "options": [
+      "ab",
+      "abcad",
+      "abcadc",
+      "abb"
+    ],
+    "correctAnswer": "abcadc",
+    "explanation": "|abcadc| = 6 > 5, por lo que no pertenece a L₁. Las demás tienen longitud ≤ 5.",
+    "hint": "👽 Cuenta los símbolos de cada cadena y compara con la condición."
+  },
+  {
+    "id": "u1_p1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Principio de Inducción Matemática",
+    "question": "Ordena los pasos del Principio de Inducción para demostrar |Σⁿ| = |Σ|ⁿ.",
+    "dragItems": [
+      "Paso inductivo: demostrar para n = k+1.",
+      "Base de inducción: verificar para n = 1.",
+      "Hipótesis inductiva: asumir que se cumple para k ≥ 1.",
+      "Conclusión: por inducción, el enunciado es verdadero para todo n ≥ 1."
+    ],
+    "correctAnswer": "1,2,0,3",
+    "explanation": "El orden correcto es: Base → Hipótesis → Paso inductivo → Conclusión.",
+    "hint": "👽 Recuerda el esquema clásico: base, hipótesis, paso inductivo, conclusión."
+  },
+  {
+    "id": "u1_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Reflexión de lenguajes",
+    "question": "Completa: Si L = {anbn : n ≥ 0}, entonces LR = {______}",
+    "correctAnswer": "bnan",
+    "alternativeAnswers": [
+      "b^n a^n",
+      "bnan : n>=0",
+      "bnan:n≥0"
+    ],
+    "explanation": "La reflexión invierte cada cadena del lenguaje. Si w = anbn, entonces wR = bnan.",
+    "hint": "👽 La reflexión de una cadena invierte el orden de sus símbolos."
+  },
+  {
+    "id": "u1_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Complemento de lenguajes",
+    "question": "El autómata A' = (Q, Σ, δ, q₀, Q\\F) reconoce el ______ del lenguaje L.",
+    "correctAnswer": "complemento",
+    "alternativeAnswers": [
+      "complementario",
+      "complemento del lenguaje"
+    ],
+    "explanation": "Intercambiar estados de aceptación y no-aceptación produce el complemento: las cadenas que NO estaban en L.",
+    "hint": "👽 ¿Qué operación de conjuntos produce las cadenas que NO estaban en L?"
+  },
+  {
+    "id": "u1_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Propiedades de longitud",
+    "question": "Para cualesquiera dos cadenas u y v, se cumple que |uv| = |vu|.",
+    "correctAnswer": "true",
+    "explanation": "|uv| = |u| + |v| = |v| + |u| = |vu|. La longitud de la concatenación es la suma de longitudes, que es conmutativa.",
+    "hint": "👽 La longitud de la concatenación depende solo de las longitudes individuales, no del orden."
+  },
+  {
+    "id": "u1_fc1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definiciones básicas",
+    "question": "¿Qué es un alfabeto Σ?",
+    "correctAnswer": "Un conjunto finito y no vacío de símbolos (ej: Σ = {0,1}, Σ = {a,b,c}).",
+    "explanation": "Un alfabeto es la 'materia prima' de los lenguajes formales. Todo lo demás (cadenas, lenguajes) se construye sobre él.",
+    "hint": "👽 Piensa en él como el 'abecedario' del que se forman las 'palabras' del lenguaje."
+  },
+  {
+    "id": "u1_fc2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definiciones básicas",
+    "question": "¿Qué es una cadena (o palabra) sobre un alfabeto Σ?",
+    "correctAnswer": "Una secuencia finita de símbolos tomados de Σ. La cadena vacía se denota λ (o ε) y tiene longitud 0.",
+    "explanation": "Las cadenas son las 'palabras' del lenguaje formal. Pueden tener longitud 0 (cadena vacía λ) hasta infinito, aunque siempre son finitas individualmente.",
+    "hint": "👽 Una cadena es como una 'palabra' formada con los símbolos del alfabeto."
+  },
+  {
+    "id": "u1_fc3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "¿Cuál es la diferencia entre L* y L+?",
+    "correctAnswer": "L* = L⁰ ∪ L¹ ∪ L² ∪ ... (incluye λ). L+ = L¹ ∪ L² ∪ ... (NO incluye λ). L+ = L* - {λ}.",
+    "explanation": "Kleene star (*) incluye cero o más repeticiones (incluye λ). Clausura positiva (+) exige al menos una repetición (excluye λ).",
+    "hint": "👽 El asterisco (*) es el 'hermano mayor' que incluye el caso vacío."
+  },
+  {
+    "id": "u1_fc4",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "¿Qué es la concatenación de dos lenguajes L₁ y L₂?",
+    "correctAnswer": "L₁ · L₂ = {uv : u ∈ L₁, v ∈ L₂}. Es el conjunto de todas las cadenas formadas juntando una cadena de L₁ con una de L₂.",
+    "explanation": "La concatenación de lenguajes 'une' cadenas. No es conmutativa: L₁·L₂ ≠ L₂·L₁ en general (aunque las longitudes sí son iguales).",
+    "hint": "👽 Concatenar lenguajes = tomar una cadena de cada uno y pegarlas."
+  },
+  {
+    "id": "u1_fc5",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definiciones básicas",
+    "question": "¿Qué es un lenguaje formal L sobre un alfabeto Σ?",
+    "correctAnswer": "Un lenguaje formal es cualquier subconjunto de Σ*. Es decir, L ⊆ Σ*. Puede ser finito, infinito, o incluso vacío (L = ∅).",
+    "explanation": "Un lenguaje es simplemente un conjunto de cadenas. El lenguaje vacío (∅) no contiene ninguna cadena. El lenguaje {λ} contiene solo la cadena vacía.",
+    "hint": "👽 Un lenguaje = un subconjunto de Σ*. ¡Así de simple (y de poderoso)!"
+  },
+  {
+    "id": "u1_ms1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Pertenencia a lenguajes",
+    "question": "Sea Σ = {0,1} y L = {w ∈ Σ* : w tiene longitud par}. ¿Cuáles de las siguientes cadenas pertenecen a L? (Selecciona todas las correctas)",
+    "options": [
+      "λ (cadena vacía)",
+      "0",
+      "01",
+      "001",
+      "1100",
+      "10101"
+    ],
+    "correctAnswer": "λ (cadena vacía),01,1100",
+    "explanation": "λ tiene longitud 0 (par ✓), 01 longitud 2 (par ✓), 1100 longitud 4 (par ✓). Las demás tienen longitud impar (1, 3, 5).",
+    "hint": "👽 Longitud par = 0, 2, 4, 6, ... La cadena vacía tiene longitud 0."
+  },
+  {
+    "id": "u1_ms2",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades de clausura",
+    "question": "¿Cuáles de las siguientes igualdades son VERDADERAS? (Selecciona todas las correctas)",
+    "options": [
+      "(A*)* = A*",
+      "(A+)* = A*",
+      "A+ = A* · A",
+      "(A*)+ = A+",
+      "A* = A+ ∪ {λ}"
+    ],
+    "correctAnswer": "(A*)* = A*,(A+)* = A*,A+ = A* · A,A* = A+ ∪ {λ}",
+    "explanation": "Las cuatro primeras opciones son verdaderas. (A*)+ = A* porque A* ya incluye λ, y aplicar + no agrega ni quita cadenas. (A*)+ ≠ A+ en general.",
+    "hint": "👽 Analiza cada propiedad recordando qué cadenas incluye A*, A+ y sus combinaciones."
+  },
+  {
+    "id": "u1_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Pertenencia a lenguajes",
+    "question": "Clasifica cada cadena: ¿pertenece a Σ*, a Σ+ o solo a {λ}? (Σ = {a, b})",
+    "categories": [
+      "Solo en {λ}",
+      "En Σ+ (y en Σ*)",
+      "No pertenece a Σ*"
+    ],
+    "items": [
+      {
+        "text": "λ",
+        "category": "Solo en {λ}"
+      },
+      {
+        "text": "a",
+        "category": "En Σ+ (y en Σ*)"
+      },
+      {
+        "text": "ab",
+        "category": "En Σ+ (y en Σ*)"
+      },
+      {
+        "text": "c",
+        "category": "No pertenece a Σ*"
+      },
+      {
+        "text": "bba",
+        "category": "En Σ+ (y en Σ*)"
+      },
+      {
+        "text": "abc",
+        "category": "No pertenece a Σ*"
+      }
+    ],
+    "correctAnswer": "λ:Solo en {λ},a:En Σ+ (y en Σ*),ab:En Σ+ (y en Σ*),c:No pertenece a Σ*,bba:En Σ+ (y en Σ*),abc:No pertenece a Σ*",
+    "explanation": "Σ* contiene λ y todas las cadenas sobre {a,b}. Σ+ excluye λ. Las cadenas con 'c' no pertenecen porque c ∉ Σ = {a,b}.",
+    "hint": "👽 Si tiene un símbolo que no está en Σ, no puede pertenecer a Σ*."
+  },
+  {
+    "id": "u1_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Propiedades de lenguajes",
+    "question": "Clasifica cada afirmación como VERDADERA o FALSA (Prob. Lista 1, ejs. 20-43).",
+    "categories": [
+      "Verdadera",
+      "Falsa"
+    ],
+    "items": [
+      {
+        "text": "λ ∈ Σ*",
+        "category": "Verdadera"
+      },
+      {
+        "text": "λ ∈ Σ+",
+        "category": "Falsa"
+      },
+      {
+        "text": "|uv| = |u| + |v|",
+        "category": "Verdadera"
+      },
+      {
+        "text": "uv = vu para toda u,v ∈ Σ*",
+        "category": "Falsa"
+      },
+      {
+        "text": "λu = u para toda u ∈ Σ*",
+        "category": "Verdadera"
+      },
+      {
+        "text": "|uv| = |vu| para toda u,v ∈ Σ*",
+        "category": "Verdadera"
+      }
+    ],
+    "correctAnswer": "λ ∈ Σ*:Verdadera,λ ∈ Σ+:Falsa,|uv| = |u| + |v|:Verdadera,uv = vu para toda u,v ∈ Σ*:Falsa,λu = u para toda u ∈ Σ*:Verdadera,|uv| = |vu| para toda u,v ∈ Σ*:Verdadera",
+    "explanation": "uv = vu es falso (la concatenación no es conmutativa en general). Pero |uv| = |vu| sí es verdad porque la longitud sí es conmutativa.",
+    "hint": "👽 Ojo: concatenación ≠ longitud de concatenación. La primera no es conmutativa; la segunda sí."
+  },
+  {
+    "id": "u1_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Longitud de cadenas",
+    "question": "Si u = a²ba³b² y v = bab², ¿cuál es |uv|?",
+    "options": [
+      "|uv| = 8",
+      "|uv| = 12",
+      "|uv| = 14",
+      "|uv| = 15"
+    ],
+    "correctAnswer": "|uv| = 12",
+    "explanation": "|u| = 2+1+3+2 = 8, |v| = 1+1+2 = 4. |uv| = |u| + |v| = 8 + 4 = 12.",
+    "hint": "👽 Primero cuenta cada cadena por separado, luego suma."
+  },
+  {
+    "id": "u1_t9",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Potencias de cadenas",
+    "question": "Si w ∈ Σ*, entonces |wⁿ| = n·|w| para todo n ∈ ℕ.",
+    "correctAnswer": "true",
+    "explanation": "wⁿ es la concatenación de n copias de w. Cada copia aporta |w| símbolos, por lo tanto |wⁿ| = n·|w|. Para n=0, w⁰=λ y |λ|=0=0·|w|.",
+    "hint": "👽 wⁿ = w·w·...·w (n veces). La longitud es la suma de n copias de |w|."
+  },
+  {
+    "id": "u1_t10",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Prefijos y sufijos",
+    "question": "Para la cadena u = bcbaadb, ¿cuántos prefijos tiene (incluyendo λ y la cadena completa)?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "14"
+    ],
+    "correctAnswer": "8",
+    "explanation": "Una cadena de longitud n tiene exactamente n+1 prefijos: λ, el primero de 1 símbolo, ..., hasta la cadena completa. |u| = 7, entonces tiene 8 prefijos.",
+    "hint": "👽 Una cadena de longitud n tiene n+1 prefijos (uno por cada posición, más λ)."
+  },
+  {
+    "id": "u1_t11",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Para cualquier lenguaje L, se cumple que L ∩ ∅ = ∅.",
+    "correctAnswer": "true",
+    "explanation": "La intersección con el conjunto vacío siempre da el conjunto vacío: ningún elemento puede estar simultáneamente en L y en ∅ (que no tiene elementos).",
+    "hint": "👽 El conjunto vacío ∅ no tiene elementos. ¿Qué elemento puede pertenecer a ∅?"
+  },
+  {
+    "id": "u1_t12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Si L₁ = {aⁱbʲ : i > j ≥ 1} y L₂ = {aⁱbʲ : 1 ≤ i < j}, ¿qué es L₁ ∪ L₂?",
+    "options": [
+      "{aⁱbʲ : i ≠ j, i,j ≥ 1}",
+      "{aⁱbʲ : i,j ≥ 1}",
+      "{aⁱbʲ : i = j ≥ 1}",
+      "∅"
+    ],
+    "correctAnswer": "{aⁱbʲ : i ≠ j, i,j ≥ 1}",
+    "explanation": "L₁ tiene más a's que b's (i>j), L₂ tiene más b's que a's (i<j). Su unión es todas las cadenas aⁱbʲ donde i ≠ j, con i,j ≥ 1.",
+    "hint": "👽 Prob. 91a de la Lista 1. Une los dos casos: más a's o más b's."
+  },
+  {
+    "id": "u1_t13",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Concatenación",
+    "question": "Para cualquier cadena u ∈ Σ*, se cumple que λu = uλ = u.",
+    "correctAnswer": "true",
+    "explanation": "La cadena vacía λ es el elemento neutro de la concatenación: concatenar λ con cualquier cadena no cambia la cadena.",
+    "hint": "👽 λ es el '0' de la concatenación: agregar nada = no cambiar nada."
+  },
+  {
+    "id": "u1_t14",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Cardinalidad de Σⁿ",
+    "question": "Si |Σ| = 3 (tres símbolos), ¿cuántas cadenas tiene Σ²?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "27"
+    ],
+    "correctAnswer": "9",
+    "explanation": "|Σⁿ| = |Σ|ⁿ. Para n=2 y |Σ|=3: |Σ²| = 3² = 9. Son todas las cadenas de longitud exactamente 2.",
+    "hint": "👽 Usa el teorema |Σⁿ| = |Σ|ⁿ. Para n=2 y 3 símbolos..."
+  },
+  {
+    "id": "u1_t15",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Reflexión de lenguajes",
+    "question": "Para cualquier lenguaje L, (LR)R = L.",
+    "correctAnswer": "true",
+    "explanation": "La reflexión es una involución: reflejar dos veces devuelve al lenguaje original. Para cada cadena w, (wR)R = w, y por tanto (LR)R = {(wR)R : w ∈ L} = {w : w ∈ L} = L.",
+    "hint": "👽 Reflejar dos veces = no hacer nada. Como voltear un calcetín dos veces."
+  },
+  {
+    "id": "u1_p4",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Demostración: |uv| = |u| + |v|",
+    "question": "Ordena los pasos de la demostración de que |uv| = |u| + |v| por inducción sobre |v|.",
+    "dragItems": [
+      "Base: |v| = 0, entonces v = λ y |uλ| = |u| = |u| + 0 = |u| + |λ|. ✓",
+      "Hipótesis: suponer que |uw| = |u| + |w| para toda w con |w| = k.",
+      "Paso inductivo: sea v = wa con |w| = k y a ∈ Σ.",
+      "|u(wa)| = |(uw)a| = |uw| + 1 (por def. de longitud).",
+      "Por hipótesis inductiva: |uw| = |u| + |w| = |u| + k.",
+      "Por tanto |uv| = |u| + k + 1 = |u| + |wa| = |u| + |v|. ☐"
+    ],
+    "correctAnswer": "0,1,2,3,4,5",
+    "explanation": "La demostración por inducción sobre |v| sigue el esquema clásico: base (v=λ), hipótesis, paso inductivo usando la definición recursiva de longitud.",
+    "hint": "👽 Inducción sobre la longitud de v. El caso base es v = λ."
+  },
+  {
+    "id": "u1_t16",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Potencias de lenguajes",
+    "question": "Sea L = {ab, aa, baa}. ¿Cuál de estas cadenas pertenece a L*?",
+    "options": [
+      "abaabaaabaa",
+      "aaaabaaaa",
+      "baaaaabaaaab",
+      "xyz"
+    ],
+    "correctAnswer": "abaabaaabaa",
+    "explanation": "abaabaaabaa = ab · aa · baa · ab · aa (5 cadenas de L concatenadas). aaaabaaaa no puede partirse en cadenas de L. Prob. 82 de la Lista 1.",
+    "hint": "👽 Intenta 'partir' cada opción en concatenaciones de cadenas de L = {ab, aa, baa}."
+  },
+  {
+    "id": "u1_t17",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades de lenguajes",
+    "question": "Si A ⊆ B, entonces A* ⊆ B*.",
+    "correctAnswer": "true",
+    "explanation": "Si toda cadena de A también está en B, entonces toda concatenación de cadenas de A también es una concatenación de cadenas de B. Por lo tanto A* ⊆ B*.",
+    "hint": "👽 Si tienes menos 'ingredientes' (A ⊆ B), solo puedes hacer un subconjunto de lo que hace B."
+  },
+  {
+    "id": "u1_t18",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Intersección de lenguajes",
+    "question": "Sea Σ = {a,b,c,d}, L₃ = {aⁱbʲcⁱdʲ : i,j ≥ 1} y L₄ = {aⁱbʲcⁱdʲ : i,j ≥ 1}. ¿Cuál es L₃ ∩ L₄?",
+    "options": [
+      "L₃ ∩ L₄ = L₃ = L₄ (son iguales)",
+      "L₃ ∩ L₄ = ∅",
+      "{aibici : i ≥ 1}",
+      "Σ*"
+    ],
+    "correctAnswer": "L₃ ∩ L₄ = L₃ = L₄ (son iguales)",
+    "explanation": "L₃ y L₄ tienen la misma definición, por lo que son el mismo lenguaje. Su intersección es ellos mismos.",
+    "hint": "👽 Prob. 91b. Lee detenidamente las definiciones de L₃ y L₄."
+  },
+  {
+    "id": "u1_t19",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Lenguaje vacío",
+    "question": "El lenguaje vacío ∅ es diferente del lenguaje {λ}.",
+    "correctAnswer": "true",
+    "explanation": "∅ no contiene ninguna cadena (ni siquiera λ). En cambio, {λ} contiene exactamente una cadena: la cadena vacía. Son completamente distintos.",
+    "hint": "👽 ∅ = caja vacía. {λ} = caja con una cosa dentro (la cadena vacía)."
+  },
+  {
+    "id": "u1_t20",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Propiedades de longitud",
+    "question": "Si α ∈ Σ³ y β ∈ Σ⁴, ¿cuál es |αβ|?",
+    "options": [
+      "|αβ| = 12",
+      "|αβ| = 7",
+      "|αβ| = 1",
+      "|αβ| = 34"
+    ],
+    "correctAnswer": "|αβ| = 7",
+    "explanation": "|αβ| = |α| + |β| = 3 + 4 = 7. Prob. 46 de la Lista 1.",
+    "hint": "👽 La longitud de la concatenación es la suma. Σ³ = cadenas de longitud 3."
+  },
+  {
+    "id": "u1_p5",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Cálculo de ĝδ — repaso",
+    "question": "Sea Σ = {a,b}. Traza la longitud acumulada al concatenar: ω = ab, π = aaabb, τ = baaba. ¿Cuánto es |(ωπ)τ|?",
+    "steps": [
+      {
+        "label": "|ω|",
+        "value": "2"
+      },
+      {
+        "label": "|π|",
+        "value": "5"
+      },
+      {
+        "label": "|ωπ| = |ω| + |π|",
+        "value": "7"
+      },
+      {
+        "label": "|τ|",
+        "value": "5"
+      },
+      {
+        "label": "|(ωπ)τ| = |ωπ| + |τ|",
+        "value": "12"
+      }
+    ],
+    "correctAnswer": "12",
+    "explanation": "|(ωπ)τ| = |ωπ| + |τ| = (|ω| + |π|) + |τ| = (2+5)+5 = 12. La asociatividad de la concatenación garantiza que también |ω(πτ)| = 12.",
+    "hint": "👽 Probls. 6 y 8 de la Lista 1. ¡La concatenación es asociativa aunque no conmutativa!"
+  },
+  {
+    "id": "u1_t21",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Clausura de Kleene — propiedades",
+    "question": "(A ∪ B)* = (A*B*)* para cualesquiera lenguajes A y B.",
+    "correctAnswer": "true",
+    "explanation": "Esta es la propiedad 65 de la Lista 1. (A*B*)* contiene todas las concatenaciones alternadas de elementos de A y B, que es lo mismo que (A ∪ B)*.",
+    "hint": "👽 Propiedad 65 de la Lista 1. Piensa qué cadenas puede generar cada expresión."
+  },
+  {
+    "id": "u1_t22",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Potencias de lenguajes",
+    "question": "Para el lenguaje L = {ab, c} sobre Σ = {a,b,c}, ¿cuántas cadenas tiene L²?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "correctAnswer": "4",
+    "explanation": "L² = {abab, abc, cab, cc}. Son todas las combinaciones de 2 cadenas de L: ab·ab, ab·c, c·ab, c·c. Prob. 87a de la Lista 1.",
+    "hint": "👽 L² = {uv : u ∈ L, v ∈ L}. Con 2 cadenas en L, hay 2×2 = 4 combinaciones."
+  },
+  {
+    "id": "u1_t23",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Reflexión de lenguajes",
+    "question": "Para cualquier lenguaje L, (A · B)R = BR · AR.",
+    "correctAnswer": "true",
+    "explanation": "Esta es la propiedad 66 de la Lista 1. Si w = uv con u ∈ A, v ∈ B, entonces wR = vRuR ∈ BR·AR. Análogamente al reverso de una concatenación de cadenas.",
+    "hint": "👽 Propiedad 66. Recuerda: (uv)R = vRuR para cadenas. ¡Aplica lo mismo a lenguajes!"
+  },
+  {
+    "id": "u1_t24",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Definiciones básicas",
+    "question": "¿Cuántos sufijos tiene la cadena u = bcbaadb (incluyendo λ y la cadena completa)?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "correctAnswer": "8",
+    "explanation": "Una cadena de longitud n tiene exactamente n+1 sufijos. |u| = 7, por lo que tiene 8 sufijos: λ, b, db, adb, aadb, baadb, cbaadb, bcbaadb. Prob. 74 Lista 1.",
+    "hint": "👽 Una cadena de longitud n tiene n+1 sufijos, ¡igual que los prefijos!"
+  },
+  {
+    "id": "u1_t25",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Concatenación de lenguajes",
+    "question": "Para el lenguaje vacío ∅, se cumple que ∅ · L = L · ∅ = ∅ para cualquier lenguaje L.",
+    "correctAnswer": "true",
+    "explanation": "Concatenar con el lenguaje vacío siempre da el lenguaje vacío: no hay cadenas en ∅ que concatenar. ∅ es el elemento 'absorbente' de la concatenación.",
+    "hint": "👽 ∅ es como el '0' de la multiplicación: cualquier cosa por 0 es 0."
+  },
+  {
+    "id": "u1_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "L* vs L — Prob. 83",
+    "question": "Para L = {aⁿbⁿ⁺¹ : n ≥ 0}: L contiene cadenas como b, ab², a²b³, ... ¿Es L* = L? Responde 'sí' o 'no' y por qué: ______",
+    "correctAnswer": "no",
+    "alternativeAnswers": [
+      "No",
+      "NO",
+      "falso",
+      "false"
+    ],
+    "explanation": "L* ≠ L porque L* contiene λ (0 concatenaciones) y LL (2 cadenas concatenadas), por ejemplo b·b = b² ∈ L* pero b² ∉ L (ya que b² ≠ aⁿbⁿ⁺¹ para ningún n).",
+    "hint": "👽 L* siempre contiene λ. ¿Pertenece λ a L = {aⁿbⁿ⁺¹}?"
+  },
+  {
+    "id": "u1_t26",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Pertenencia a lenguajes",
+    "question": "Sea Σ = {0,1,2,3,4,5,6}. ¿Cuál de las siguientes cadenas pertenece a L₁ = {01ⁿ : n ∈ ℕ}?",
+    "options": [
+      "0111",
+      "101",
+      "001",
+      "1"
+    ],
+    "correctAnswer": "0111",
+    "explanation": "L₁ = {0, 01, 011, 0111, ...}. Cada cadena comienza con '0' y luego tiene cero o más '1's. 0111 = 0 · 1 · 1 · 1 ✓. Prob. 47 de la Lista 1.",
+    "hint": "👽 L₁ = {01ⁿ} = cadenas que empiezan con 0 seguido de n unos (n ≥ 0)."
+  },
+  {
+    "id": "u1_t27",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Lenguajes sobre alfabetos",
+    "question": "L₁ = {aⁱbʲ | i ≥ 1, j ≥ 1} es un lenguaje sobre el alfabeto A = {a, b}.",
+    "correctAnswer": "true",
+    "explanation": "Todas las cadenas de L₁ están compuestas solo de símbolos 'a' y 'b', que pertenecen a A = {a,b}. Por lo tanto L₁ ⊆ A* y es un lenguaje sobre A.",
+    "hint": "👽 Prob. 93a. Un lenguaje sobre A significa que L ⊆ A*."
+  },
+  {
+    "id": "u1_t28",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Dado Σ = {a,b}, ¿qué lenguaje representa L* donde L = {b²}?",
+    "options": [
+      "{b²ⁿ : n ≥ 0} = {λ, bb, bbbb, bbbbbb, ...}",
+      "{bⁿ : n ≥ 0} = Σ* restringido a b",
+      "{bb}",
+      "{bⁿ : n par, n ≥ 2}"
+    ],
+    "correctAnswer": "{b²ⁿ : n ≥ 0} = {λ, bb, bbbb, bbbbbb, ...}",
+    "explanation": "L* = {λ} ∪ L ∪ L² ∪ ... = {λ, bb, bbbb, ...} = {b²ⁿ : n ≥ 0}. Son todas las cadenas de b's con longitud par (incluyendo λ). Prob. 86a Lista 1.",
+    "hint": "👽 L* = concatenar 0 o más cadenas de L. Cada cadena de L = {b²} aporta 2 b's."
+  },
+  {
+    "id": "u1_t29",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Clausura positiva",
+    "question": "Para cualquier lenguaje A, A+ · A+ ⊆ A+.",
+    "correctAnswer": "true",
+    "explanation": "Si u ∈ A+ y v ∈ A+, entonces u y v son concatenaciones no vacías de cadenas de A. Su concatenación uv también es una concatenación no vacía de cadenas de A, por lo que uv ∈ A+.",
+    "hint": "👽 Propiedad 61 de la Lista 1. Concatenar no-vacíos produce no-vacíos."
+  },
+  {
+    "id": "u1_t30",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Lenguajes sobre alfabetos",
+    "question": "Sea A = {a,b} y B = {b,c,d}. ¿L₂ = {bⁱcʲ : i ≥ j ≥ 1} es un lenguaje sobre A ∩ B?",
+    "options": [
+      "Sí, porque A ∩ B = {b} y L₂ contiene 'c' que no está en {b}. Es FALSA.",
+      "Sí, porque b ∈ A y b ∈ B",
+      "No se puede determinar sin más información",
+      "Sí, siempre que i = j"
+    ],
+    "correctAnswer": "Sí, porque A ∩ B = {b} y L₂ contiene 'c' que no está en {b}. Es FALSA.",
+    "explanation": "A ∩ B = {b}. Para ser lenguaje sobre A ∩ B = {b}, todas las cadenas deben estar en {b}*. Pero L₂ contiene 'c' (cuando j ≥ 1), entonces L₂ ⊄ {b}*. Prob. 93d.",
+    "hint": "👽 Prob. 93d. Primero calcula A ∩ B, luego verifica si L₂ ⊆ (A∩B)*."
+  },
+  {
+    "id": "u1_fc6",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Propiedades de clausura",
+    "question": "¿Qué significa que un conjunto S sea 'cerrado bajo una operación f'?",
+    "correctAnswer": "S es cerrado bajo f si para todo x ∈ S, f(x) ∈ S (unaria) o para todo x,y ∈ S, f(x,y) ∈ S (binaria). El resultado de aplicar f a elementos de S sigue en S.",
+    "explanation": "Ejemplo: ℤ es cerrado bajo suma (suma de enteros = entero), pero no bajo división (8/3 ∉ ℤ). Los lenguajes regulares son cerrados bajo unión, concatenación y Kleene star.",
+    "hint": "👽 'Cerrado' = 'no te sales del conjunto'. Si operas dentro, te quedas dentro."
+  },
+  {
+    "id": "u1_fc7",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "¿Cuál es la diferencia entre el lenguaje vacío ∅ y L⁰?",
+    "correctAnswer": "∅ es el lenguaje sin cadenas (vacío). L⁰ = {λ}, el lenguaje que contiene solo la cadena vacía. Para cualquier L, L⁰ = {λ} ≠ ∅.",
+    "explanation": "L⁰ se define como {λ} para todo L. Esta convención garantiza que L* = L⁰ ∪ L¹ ∪ L² ∪ ... siempre incluya λ.",
+    "hint": "👽 ∅ = vacío total. L⁰ = {λ} = la cadena vacía (siempre, para cualquier L)."
+  },
+  {
+    "id": "u1_fc8",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definiciones básicas",
+    "question": "¿Qué son los prefijos y sufijos de una cadena?",
+    "correctAnswer": "Prefijo: cadena obtenida tomando los primeros k símbolos (0 ≤ k ≤ n). Sufijo: cadena obtenida tomando los últimos k símbolos. λ siempre es prefijo y sufijo de cualquier cadena.",
+    "explanation": "Para u = abc: prefijos = {λ, a, ab, abc}, sufijos = {λ, c, bc, abc}. Una cadena siempre es prefijo y sufijo de sí misma.",
+    "hint": "👽 Prefijo = cortar por la derecha. Sufijo = cortar por la izquierda."
+  },
+  {
+    "id": "u1_ms3",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "hard",
+    "topic": "Pertenencia a L*",
+    "question": "Sea L = {ab, aa, baa}. ¿Cuáles de las siguientes cadenas pertenecen a L*? (Selecciona todas las correctas)",
+    "options": [
+      "λ",
+      "abaabaaabaa",
+      "aaaabaaaa",
+      "baaaaabaa",
+      "abab",
+      "aabaa"
+    ],
+    "correctAnswer": "λ,abaabaaabaa,baaaaabaa,abab",
+    "explanation": "λ ∈ L* (0 concatenaciones). abaabaaabaa = ab·aa·baa·ab·aa ✓. baaaaabaa = baa·aa·baa ✓. abab = ab·ab ✓. aaaabaaaa no puede partirse. aabaa no puede partirse. Prob. 82.",
+    "hint": "👽 Intenta 'partir' cada cadena en piezas de L = {ab, aa, baa}. Si puedes, pertenece a L*."
+  },
+  {
+    "id": "u1_t31",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades de Kleene",
+    "question": "(A*)+ = A* para cualquier lenguaje A.",
+    "correctAnswer": "true",
+    "explanation": "(A*)+ = (A*)¹ ∪ (A*)² ∪ ... Pero A* ya incluye λ, así que (A*)⁰ = {λ} ⊆ A*. Todas las concatenaciones de elementos de A* están en A*, porque A* es cerrado bajo concatenación. Por lo tanto (A*)+ = A*. Propiedad 62.",
+    "hint": "👽 Propiedad 62: A* ya es 'cerrado' bajo concatenación. Aplicar + no cambia nada."
+  },
+  {
+    "id": "u1_t32",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Potencias de lenguajes",
+    "question": "Dado L = {a, ab, a²}, ¿cuál NO pertenece a L₁·L₂ donde L₁ = {a, ab, a²} y L₂ = {b², aba}?",
+    "options": [
+      "ab²",
+      "ab·aba = ababa",
+      "a²·b² = a²b²",
+      "baba"
+    ],
+    "correctAnswer": "baba",
+    "explanation": "L₁·L₂: toma u ∈ L₁ y v ∈ L₂. baba no puede expresarse como uv con u ∈ {a, ab, a²} y v ∈ {b², aba}: ninguna combinación produce baba. Prob. 88a.",
+    "hint": "👽 Intenta descomponer baba como u·v con u ∈ L₁ y v ∈ L₂."
+  },
+  {
+    "id": "u1_t33",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Definiciones básicas",
+    "question": "El conjunto Σ* siempre es infinito (para cualquier Σ no vacío).",
+    "correctAnswer": "true",
+    "explanation": "Para cualquier Σ ≠ ∅, Σ* contiene cadenas de longitud 0, 1, 2, 3, ... sin límite. Por el teorema |Σⁿ| = |Σ|ⁿ ≥ 1 para todo n, hay infinitas cadenas en Σ*.",
+    "hint": "👽 Siempre puedes hacer cadenas más largas: a, aa, aaa, aaaa, ..."
+  },
+  {
+    "id": "u1_t34",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "¿Cuál es la diferencia simétrica A ⊕ B de los lenguajes A = {a,b} y B = {b,c,d}?",
+    "options": [
+      "{a, c, d}",
+      "{b}",
+      "{a, b, c, d}",
+      "{a}"
+    ],
+    "correctAnswer": "{a, c, d}",
+    "explanation": "A ⊕ B = (A ∪ B) - (A ∩ B) = {a,b,c,d} - {b} = {a,c,d}. La diferencia simétrica contiene elementos en uno u otro pero no en ambos. Prob. 93g.",
+    "hint": "👽 Diferencia simétrica = XOR de conjuntos. Elementos en uno O en el otro, pero no en ambos."
+  },
+  {
+    "id": "u1_p7",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Reflexión de (A·B)R = BR·AR",
+    "question": "Ordena los pasos para demostrar que (A·B)R = BR·AR (Propiedad 66, Lista 1).",
+    "dragItems": [
+      "Sea w ∈ (A·B)R. Entonces wR ∈ A·B.",
+      "Por definición de concatenación: wR = uv con u ∈ A, v ∈ B.",
+      "Entonces w = (wR)R = (uv)R = vR·uR.",
+      "Como uR ∈ AR y vR ∈ BR, entonces w = vRuR ∈ BR·AR.",
+      "Por tanto (A·B)R ⊆ BR·AR. La otra contenencia es análoga. ☐"
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La clave es usar (uv)R = vRuR para cadenas, que se demuestra por inducción. Luego extender al nivel de lenguajes.",
+    "hint": "👽 Primero aplica la definición de reflexión de lenguaje, luego usa la propiedad de reflexión de cadenas."
+  },
+  {
+    "id": "u1_t35",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Lenguaje universal",
+    "question": "Para cualquier lenguaje L sobre Σ, se cumple que L ∪ L̄ = Σ* donde L̄ = Σ* \\ L.",
+    "correctAnswer": "true",
+    "explanation": "L̄ (el complemento de L con respecto a Σ*) contiene exactamente las cadenas de Σ* que no están en L. Por lo tanto L ∪ L̄ = Σ* (cubrimos todas las cadenas posibles).",
+    "hint": "👽 L y su complemento juntos cubren todo Σ*. ¡Es una partición!"
+  },
+  {
+    "id": "u1_t36",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Cardinalidad",
+    "question": "Sea Σ = {0, 1}. ¿Cuántos elementos tiene Σ⁴?",
+    "options": [
+      "4",
+      "8",
+      "12",
+      "16"
+    ],
+    "correctAnswer": "16",
+    "explanation": "|Σ⁴| = |Σ|⁴ = 2⁴ = 16. Son todas las cadenas binarias de longitud 4: 0000, 0001, ..., 1111.",
+    "hint": "👽 Usa el teorema |Σⁿ| = |Σ|ⁿ. Para n=4 y |Σ|=2: 2⁴ = ?"
+  },
+  {
+    "id": "u1_t37",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Propiedades de clausura",
+    "question": "(A+)+ = A+ para cualquier lenguaje A.",
+    "correctAnswer": "true",
+    "explanation": "(A+)+ incluye todas las concatenaciones de una o más cadenas de A+. Como A+ ⊆ A*, y la concatenación de cadenas de A+ sigue siendo una cadena no vacía de cadenas de A, (A+)+ = A+. Propiedad 64.",
+    "hint": "👽 Propiedad 64: A+ ya es cerrado bajo concatenación. Aplicar + de nuevo no cambia nada."
+  },
+  {
+    "id": "u1_t38",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Pertenencia a Σⁿ",
+    "question": "Sea Σ = {a,b,c,d}. ¿La cadena ω = abbca pertenece a Σ⁵?",
+    "options": [
+      "Sí, porque |ω| = 5 y todos sus símbolos están en Σ",
+      "No, porque abbca tiene repeticiones",
+      "No, porque a aparece dos veces",
+      "Sí, pero solo si el orden es correcto"
+    ],
+    "correctAnswer": "Sí, porque |ω| = 5 y todos sus símbolos están en Σ",
+    "explanation": "Σ⁵ = {cadenas de longitud exactamente 5 sobre Σ}. |abbca| = 5 y a,b,c ∈ Σ. Las repeticiones no importan. Prob. 22 de la Lista 1.",
+    "hint": "👽 Σⁿ = cadenas de longitud n. No importan las repeticiones de símbolos."
+  },
+  {
+    "id": "u1_t39",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Concatenación",
+    "question": "Para cadenas u y v, ω(πτ) = (ωπ)τ (la concatenación de cadenas es asociativa).",
+    "correctAnswer": "true",
+    "explanation": "La concatenación de cadenas es asociativa: pegar (AB)C produce el mismo resultado que A(BC). Es como concatenar listas: el orden de agrupación no importa.",
+    "hint": "👽 Prob. 8. Escribe cada cadena explícitamente y comprueba que el resultado es el mismo."
+  },
+  {
+    "id": "u1_t40",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Lenguajes y operaciones",
+    "question": "¿Cuál es L₁ ∩ L₂ donde L₁ = {aⁱbʲcⁱdʲ : i,j ≥ 1} y L₂ = {aⁱbʲcⁱdʲ : i,j ≥ 1}?",
+    "options": [
+      "L₁ ∩ L₂ = L₁ = L₂ (son iguales)",
+      "L₁ ∩ L₂ = ∅",
+      "{aⁱbʲ : i,j ≥ 1}",
+      "Depende de los valores de i y j"
+    ],
+    "correctAnswer": "L₁ ∩ L₂ = L₁ = L₂ (son iguales)",
+    "explanation": "L₃ ∩ L₄ del Prob. 91b: ambos lenguajes son {aⁱbⁱcʲ : i,j ≥ 1} (el mismo conjunto), por lo que su intersección son ellos mismos.",
+    "hint": "👽 Lee cuidadosamente: si L₁ = L₂, entonces L₁ ∩ L₂ = L₁ = L₂."
+  },
+  {
+    "id": "u1_fc_a1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "¿Qué es el complemento de L?",
+    "correctAnswer": "L̄=Σ*\\L={w∈Σ*|w∉L}. Todas las cadenas sobre Σ que NO están en L.",
+    "explanation": "El complemento invierte la condición de aceptación.",
+    "hint": "💡 L̄=cadenas de Σ* que NO están en L."
+  },
+  {
+    "id": "u1_fc_a2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Clausura de Kleene",
+    "question": "¿Cuántas cadenas hay en {λ}*?",
+    "correctAnswer": "{λ}*={λ}. Solo una cadena: λ. {λ}ⁿ={λ} para todo n, así que {λ}*={λ}.",
+    "explanation": "Caso especial: clausura del lenguaje trivial es trivial.",
+    "hint": "💡 {λ}*={λ}. Solo un elemento."
+  },
+  {
+    "id": "u1_t_b1",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Reflexión de lenguajes",
+    "question": "Si L es regular, entonces Lᴿ también es regular.",
+    "correctAnswer": "true",
+    "explanation": "Los regulares son cerrados bajo reflexión.",
+    "hint": "💡 Reflexión=leer de derecha a izquierda."
+  },
+  {
+    "id": "u1_t_b2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Propiedades de clausura",
+    "question": "La unión de dos lenguajes regulares siempre es regular.",
+    "correctAnswer": "true",
+    "explanation": "Regulares cerrados bajo unión: se puede construir AFN para L₁∪L₂.",
+    "hint": "💡 Cerrado bajo unión=unir dos regulares da regular."
+  },
+  {
+    "id": "u1_t_b3",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Potencias de lenguajes",
+    "question": "Lⁿ pertenece a L* para cualquier n≥0.",
+    "correctAnswer": "true",
+    "explanation": "L*=⋃ₙ≥₀Lⁿ → Lⁿ⊆L* siempre.",
+    "hint": "💡 Por definición L*=⋃Lⁿ, así que Lⁿ⊆L*."
+  },
+  {
+    "id": "u1_mc_a1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Si |L₁|=3 y |L₂|=4, ¿cuántos elementos puede tener L₁·L₂?",
+    "options": [
+      "Exactamente 12",
+      "Exactamente 7",
+      "A lo más 12",
+      "Al menos 12"
+    ],
+    "correctAnswer": "A lo más 12",
+    "explanation": "A lo MÁXIMO |L₁|×|L₂|=12. Puede ser menos si hay colisiones.",
+    "hint": "💡 |L₁·L₂|≤|L₁|·|L₂|."
+  },
+  {
+    "id": "u1_mc_a2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Cadenas y longitud",
+    "question": "¿Cuál propiedad de longitud es INCORRECTA?",
+    "options": [
+      "|uv|=|u|+|v|",
+      "|u^n|=n·|u|",
+      "|λ|=0",
+      "|u∪v|=|u|+|v|"
+    ],
+    "correctAnswer": "|u∪v|=|u|+|v|",
+    "explanation": "La unión aplica a lenguajes, no a cadenas.",
+    "hint": "💡 Longitud=cadenas. Unión=lenguajes."
+  },
+  {
+    "id": "u1_ms_a1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades de clausura",
+    "question": "¿Bajo cuáles operaciones son cerrados los regulares? (Selecciona todas)",
+    "options": [
+      "Unión",
+      "Intersección",
+      "Concatenación",
+      "Clausura de Kleene",
+      "Complemento"
+    ],
+    "correctAnswer": "Unión,Intersección,Concatenación,Clausura de Kleene,Complemento",
+    "explanation": "Regulares cerrados bajo TODO: ∪,∩,·,*,complemento,reflexión.",
+    "hint": "💡 Regulares son cerrados bajo todas las operaciones booleanas y regulares."
+  },
+  {
+    "id": "u1_mc_a3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Clausura positiva",
+    "question": "¿Relación entre L* y L⁺?",
+    "options": [
+      "L*=L⁺∪{λ}",
+      "L⁺=L*∪{λ}",
+      "L*=L⁺",
+      "L⁺=L* sin el último"
+    ],
+    "correctAnswer": "L*=L⁺∪{λ}",
+    "explanation": "L* incluye L⁰={λ}; L⁺=L¹∪L²∪… no incluye λ si λ∉L.",
+    "hint": "💡 L*=L⁺+{λ} cuando λ∉L."
+  },
+  {
+    "id": "u1_mp_a1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Para L={a,b} y M={c}: relaciona operación con resultado.",
+    "pairs": {
+      "L∪M": "{a,b,c}",
+      "L·M": "{ac,bc}",
+      "L∩M": "∅",
+      "L̄ (sobre {a,b,c}*)": "Todo Σ* excepto a y b"
+    },
+    "correctAnswer": "",
+    "explanation": "Aplicar las definiciones formales de cada operación.",
+    "hint": "💡 ∪=juntar, ·=concatenar, ∩=intersectar, complemento=negar."
+  },
+  {
+    "id": "u1_p_b1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Pertenencia a lenguajes",
+    "question": "¿Cuántas cadenas de longitud 3 hay en {0,1}³?",
+    "correctAnswer": "8",
+    "alternativeAnswers": [
+      "ocho"
+    ],
+    "explanation": "|{0,1}³|=2³=8.",
+    "hint": "💡 |Σⁿ|=|Σ|ⁿ."
+  },
+  {
+    "id": "u1_p_b2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Clausura de Kleene",
+    "question": "¿Cuántas cadenas de longitud 0,1 o 2 hay en {a,b}*?",
+    "correctAnswer": "7",
+    "alternativeAnswers": [
+      "siete"
+    ],
+    "explanation": "2⁰+2¹+2²=1+2+4=7.",
+    "hint": "💡 Suma: 1+2+4=7."
+  },
+  {
+    "id": "u1_p_b3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Pertenencia a lenguajes",
+    "question": "Si L={ab,ba,λ}, ¿cuántos elementos tiene L²?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "9"
+    ],
+    "correctAnswer": "7",
+    "explanation": "L²={λ,ab,ba,abab,abba,baab,baba}. 7 elementos.",
+    "hint": "💡 Concatena todos los pares incluyendo λ."
+  },
+  {
+    "id": "u1_p_b4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Reflexión de lenguajes",
+    "question": "Si L={abc,def}, ¿cuál es Lᴿ?",
+    "options": [
+      "{cba,fed}",
+      "{abc,def}",
+      "{abcdef}",
+      "{fedcba}"
+    ],
+    "correctAnswer": "{cba,fed}",
+    "explanation": "Reflexión invierte cada cadena: abc→cba, def→fed.",
+    "hint": "💡 Reflexión=invertir cada cadena."
+  },
+  {
+    "id": "u1_p_b5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "L₁={w||w| par}, L₂={w||w| impar}. ¿L₁∪L₂=?",
+    "options": [
+      "{a,b}*",
+      "∅",
+      "{λ}",
+      "Solo longitud≤100"
+    ],
+    "correctAnswer": "{a,b}*",
+    "explanation": "Par∪Impar=Todos.",
+    "hint": "💡 Par∪Impar=Todos (complementarios)."
+  },
+  {
+    "id": "u1_p_b7",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Clausura de Kleene",
+    "question": "Si L={ab}, ¿cuántos elementos tiene L³?",
+    "correctAnswer": "1",
+    "alternativeAnswers": [
+      "uno"
+    ],
+    "explanation": "L³={ababab}. Solo una cadena.",
+    "hint": "💡 {ab}³=solo 'ababab'."
+  },
+  {
+    "id": "u1_p_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "easy",
+    "topic": "Pertenencia a lenguajes",
+    "question": "L={w∈{a,b}*|w contiene 'aa'}. Clasifica:",
+    "categories": [
+      "Pertenece",
+      "No pertenece"
+    ],
+    "items": [
+      {
+        "text": "baa",
+        "category": "Pertenece"
+      },
+      {
+        "text": "aba",
+        "category": "No pertenece"
+      },
+      {
+        "text": "aab",
+        "category": "Pertenece"
+      },
+      {
+        "text": "bbb",
+        "category": "No pertenece"
+      },
+      {
+        "text": "baab",
+        "category": "Pertenece"
+      },
+      {
+        "text": "abba",
+        "category": "No pertenece"
+      }
+    ],
+    "correctAnswer": "baa:Pertenece,aba:No pertenece,aab:Pertenece,bbb:No pertenece,baab:Pertenece,abba:No pertenece",
+    "explanation": "Busca 'aa' en cada cadena.",
+    "hint": "💡 Busca la subcadena 'aa'."
+  },
+  {
+    "id": "u1_p_b8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Si L₁={a} y L₂={b}, ¿cuántos elementos tiene (L₁∪L₂)*?",
+    "options": [
+      "2",
+      "Infinitos",
+      "1",
+      "3"
+    ],
+    "correctAnswer": "Infinitos",
+    "explanation": "(L₁∪L₂)*={a,b}* tiene infinitas cadenas.",
+    "hint": "💡 Clausura de Kleene de lenguaje no vacío (≠{λ}) es infinita."
+  },
+  {
+    "id": "u1_p_b9",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Longitud de cadenas",
+    "question": "Si |w|=5 y |v|=3, ¿|wᴿ·vᴿ|?",
+    "correctAnswer": "8",
+    "alternativeAnswers": [
+      "ocho"
+    ],
+    "explanation": "|wᴿ|=5, |vᴿ|=3. |wᴿ·vᴿ|=8.",
+    "hint": "💡 |wᴿ|=|w|. La reflexión no cambia la longitud."
+  },
+  {
+    "id": "u1_p_b10",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Potencias de lenguajes",
+    "question": "¿A cuál potencia pertenece 'aabb' respecto a L={ab}?",
+    "options": [
+      "L¹",
+      "L²",
+      "L³",
+      "No pertenece"
+    ],
+    "correctAnswer": "No pertenece",
+    "explanation": "L¹={ab}, L²={abab}, L³={ababab}. 'aabb' no es de esa forma.",
+    "hint": "💡 Lⁿ=n copias de 'ab'. 'aabb' no encaja."
+  },
+  {
+    "id": "u1_p_d1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Pasos para calcular L*∩M donde L={a}, M={w∈{a}*||w|≤2}:",
+    "dragItems": [
+      "Calcular L*={λ,a,aa,aaa,…}",
+      "Calcular M={λ,a,aa}",
+      "Intersección: elementos en AMBOS",
+      "Resultado: {λ,a,aa}"
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "La intersección toma elementos en común.",
+    "hint": "💡 Intersección=elementos en AMBOS."
+  },
+  {
+    "id": "u1_p_mp1",
+    "category": "practical",
+    "type": "matchPairs",
+    "difficulty": "easy",
+    "topic": "Clausura de Kleene",
+    "question": "Para L={0,1}, relaciona potencia con conjunto.",
+    "pairs": {
+      "L⁰": "{λ}",
+      "L¹": "{0,1}",
+      "L²": "{00,01,10,11}",
+      "L*": "Todas las cadenas binarias"
+    },
+    "correctAnswer": "",
+    "explanation": "Lⁿ=cadenas de longitud exactamente n. L*=todas las longitudes.",
+    "hint": "💡 Lⁿ=longitud fija n. L*=todas las longitudes."
+  },
+  {
+    "id": "u1_p_b11",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Clausura positiva",
+    "question": "¿Es λ∈L⁺ si λ∉L?",
+    "options": [
+      "Sí siempre",
+      "No nunca",
+      "Solo si L=∅",
+      "Depende de |L|"
+    ],
+    "correctAnswer": "No nunca",
+    "explanation": "Si λ∉L → λ∉L⁺.",
+    "hint": "💡 λ∈L⁺ ↔ λ∈L."
+  },
+  {
+    "id": "u1_p_b12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Si L₁={a,aa,aaa} y L₂=∅, ¿L₁·L₂=?",
+    "options": [
+      "L₁",
+      "∅",
+      "{a,aa,aaa,ε}",
+      "∅*"
+    ],
+    "correctAnswer": "∅",
+    "explanation": "L·∅=∅. El vacío absorbe la concatenación.",
+    "hint": "💡 L·∅=∅ siempre."
+  },
+  {
+    "id": "u1_p_s1",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "easy",
+    "topic": "Pertenencia a lenguajes",
+    "question": "Verifica si 'abba'∈L={w|w=wᴿ}.",
+    "steps": [
+      {
+        "label": "Cadena original",
+        "value": "abba"
+      },
+      {
+        "label": "Reflexión de abba",
+        "value": "abba"
+      },
+      {
+        "label": "¿w=wᴿ?",
+        "value": "Sí: abba=abba"
+      },
+      {
+        "label": "Conclusión",
+        "value": "abba∈L ✓"
+      }
+    ],
+    "correctAnswer": "SÍ pertenece",
+    "explanation": "Palíndromo: comparar con su reflexión.",
+    "hint": "💡 Palíndromo↔w=wᴿ."
+  },
+  {
+    "id": "u1_p_b14",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Longitud de cadenas",
+    "question": "¿Cuántas cadenas de longitud 4 sobre {a,b,c}?",
+    "options": [
+      "12",
+      "16",
+      "81",
+      "64"
+    ],
+    "correctAnswer": "81",
+    "explanation": "3⁴=81.",
+    "hint": "💡 |Σ⁴|=|Σ|⁴=3⁴=81."
+  },
+  {
+    "id": "u1_p_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Propiedades de clausura",
+    "question": "¿La operación produce siempre regular si L₁,L₂ son regulares?",
+    "categories": [
+      "Siempre regular",
+      "No siempre regular"
+    ],
+    "items": [
+      {
+        "text": "L₁∪L₂",
+        "category": "Siempre regular"
+      },
+      {
+        "text": "L₁·L₂",
+        "category": "Siempre regular"
+      },
+      {
+        "text": "L₁∩L₂",
+        "category": "Siempre regular"
+      }
+    ],
+    "correctAnswer": "L₁∪L₂:Siempre regular,L₁·L₂:Siempre regular,L₁∩L₂:Siempre regular",
+    "explanation": "Unión, concatenación e intersección preservan regularidad.",
+    "hint": "💡 ∪,∩,· preservan regularidad."
+  },
+  {
+    "id": "u1_p_b15",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Reflexión de lenguajes",
+    "question": "Si w='theory', ¿wᴿ?",
+    "correctAnswer": "yroeth",
+    "alternativeAnswers": [],
+    "explanation": "Invertir: t-h-e-o-r-y → y-r-o-e-h-t = 'yroeth'.",
+    "hint": "💡 Reflexión=invertir orden de símbolos."
+  },
+  {
+    "id": "u1_p_b16",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Clausura de Kleene",
+    "question": "Si L={a,b}, ¿cuántas cadenas de L* tienen longitud exactamente 2?",
+    "options": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "correctAnswer": "4",
+    "explanation": "L²={aa,ab,ba,bb}=4 cadenas.",
+    "hint": "💡 Longitud 2 en L*=L²=|L|²=4."
+  },
+  {
+    "id": "u1_p_b17",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "¿{a,b}*∩{b,c}*=?",
+    "options": [
+      "{b}*",
+      "∅",
+      "{a,b,c}*",
+      "{b}"
+    ],
+    "correctAnswer": "{b}*",
+    "explanation": "Cadenas en ambos: solo usan 'b' → {b}*.",
+    "hint": "💡 Σ₁*∩Σ₂*=(Σ₁∩Σ₂)*."
+  },
+  {
+    "id": "u1_p_mp2",
+    "category": "practical",
+    "type": "matchPairs",
+    "difficulty": "easy",
+    "topic": "Definiciones básicas",
+    "question": "Relaciona término con definición.",
+    "pairs": {
+      "Cadena w": "Secuencia finita de símbolos de Σ",
+      "Lenguaje L": "Subconjunto de Σ*",
+      "Alfabeto Σ": "Conjunto finito no vacío de símbolos",
+      "Longitud |w|": "Número de símbolos en w"
+    },
+    "correctAnswer": "",
+    "explanation": "Los cuatro conceptos fundamentales.",
+    "hint": "💡 Cadena∈Σ*, L⊆Σ*, Σ=alfabeto, |w|=longitud."
+  },
+  {
+    "id": "u1_p_b18",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Pertenencia a lenguajes",
+    "question": "¿Cuál pertenece a L={w∈{0,1}*|w empieza y termina con el mismo símbolo}?",
+    "options": [
+      "01",
+      "10",
+      "0110",
+      "1001"
+    ],
+    "correctAnswer": "0110",
+    "explanation": "0110: empieza 0, termina 0 ✓.",
+    "hint": "💡 Verifica: primer y último símbolo iguales."
+  },
+  {
+    "id": "u1_p_d2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "easy",
+    "topic": "Clausura de Kleene",
+    "question": "Ordena de menor a mayor número de elementos.",
+    "dragItems": [
+      "L⁰={λ} (1 elem)",
+      "L¹={a,b} (2 elem)",
+      "L²={aa,ab,ba,bb} (4 elem)",
+      "L³ (8 elem)"
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "Lⁿ tiene 2ⁿ elementos para L={a,b}.",
+    "hint": "💡 |Lⁿ|=|L|ⁿ."
+  },
+  {
+    "id": "u1_p_b19",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Propiedades de clausura",
+    "question": "¿{w|#a(w)=#b(w)} es cerrado bajo concatenación?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo si |L|>1",
+      "Solo para longitud par"
+    ],
+    "correctAnswer": "Sí",
+    "explanation": "Si #a(w₁)=#b(w₁) y #a(w₂)=#b(w₂), entonces #a(w₁w₂)=#b(w₁w₂).",
+    "hint": "💡 Los conteos se suman: igualdad se preserva."
+  },
+  {
+    "id": "u1_p_b20",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "¿Qué es L·{λ}?",
+    "options": [
+      "∅",
+      "L",
+      "{λ}",
+      "Depende de L"
+    ],
+    "correctAnswer": "L",
+    "explanation": "L·{λ}=L. Concatenar con {λ} es como multiplicar por 1.",
+    "hint": "💡 {λ} es el neutro de la concatenación."
+  },
+  {
+    "id": "u1_ext1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Clausura de Kleene",
+    "question": "¿Cuál es la diferencia entre Σ* y Σ⁺?",
+    "correctAnswer": "Σ* incluye la cadena vacía λ; Σ⁺ = Σ* \\ {λ} (no incluye λ). Σ⁺ es la clausura positiva: una o más repeticiones. Si Σ≠∅, entonces Σ* = Σ⁺ ∪ {λ}.",
+    "explanation": "La clausura positiva Σ⁺ contiene solo cadenas de longitud ≥1. Σ* empieza en longitud 0 (la cadena vacía).",
+    "hint": "💡 Estrella=incluye λ. Más=excluye λ."
+  },
+  {
+    "id": "u1_ext2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Concatenación de lenguajes",
+    "question": "Si L₁={a,aa} y L₂={b,bb}, ¿cuántos elementos tiene L₁·L₂?",
+    "correctAnswer": "4",
+    "alternativeAnswers": [
+      "cuatro"
+    ],
+    "explanation": "L₁·L₂ = {ab, abb, aab, aabb}. Se forman 2×2=4 concatenaciones (todas combinaciones de un elemento de L₁ con uno de L₂).",
+    "hint": "💡 |L₁·L₂| = |L₁|×|L₂| cuando todos los resultados son distintos."
+  },
+  {
+    "id": "u1_ext3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Operaciones sobre lenguajes",
+    "question": "Clasifica cada expresión según la operación que representa sobre lenguajes L₁ y L₂.",
+    "categories": [
+      "Unión",
+      "Intersección",
+      "Complemento",
+      "Concatenación"
+    ],
+    "items": [
+      {
+        "text": "L₁ ∪ L₂ = {w | w∈L₁ o w∈L₂}",
+        "category": "Unión"
+      },
+      {
+        "text": "L₁ ∩ L₂ = {w | w∈L₁ y w∈L₂}",
+        "category": "Intersección"
+      },
+      {
+        "text": "L̄ = Σ* \\ L",
+        "category": "Complemento"
+      },
+      {
+        "text": "L₁·L₂ = {uv | u∈L₁, v∈L₂}",
+        "category": "Concatenación"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Estas son las cuatro operaciones fundamentales sobre lenguajes formales.",
+    "hint": "💡 Recuerda: unión=o, intersección=y, complemento=negación, concatenación=pegar."
+  },
+  {
+    "id": "u1_ext4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Propiedades de clausura",
+    "question": "¿Cuánto es |Σⁿ| si |Σ| = 3 y n = 2?",
+    "options": [
+      "6",
+      "9",
+      "8",
+      "27"
+    ],
+    "correctAnswer": "9",
+    "explanation": "|Σⁿ| = |Σ|ⁿ = 3² = 9. Hay 9 cadenas distintas de longitud exactamente 2 sobre un alfabeto de 3 símbolos.",
+    "hint": "💡 Fórmula: |Σⁿ| = |Σ|ⁿ."
+  },
+  {
+    "id": "u1_ext5",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Reflexión de lenguajes",
+    "question": "Para L = {ab, ba, aba}, calcula Lᴿ (reflexión del lenguaje) elemento por elemento.",
+    "steps": [
+      {
+        "label": "Reflexión de 'ab'",
+        "value": "ba"
+      },
+      {
+        "label": "Reflexión de 'ba'",
+        "value": "ab"
+      },
+      {
+        "label": "Reflexión de 'aba'",
+        "value": "aba"
+      }
+    ],
+    "correctAnswer": "Lᴿ = {ba, ab, aba}",
+    "explanation": "La reflexión de cada cadena invierte el orden de sus símbolos. 'aba' es palíndromo (igual a su reflexión).",
+    "hint": "💡 Reflexión de w = w leído al revés."
+  },
+  {
+    "id": "u1_patch_01",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Cardinalidad de Σⁿ",
+    "question": "Sea Σ = {a, b, c}. ¿Cuántas cadenas distintas contiene Σ²?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "12"
+    ],
+    "correctAnswer": "9",
+    "explanation": "|Σ|² = 3² = 9. Todas las combinaciones de 2 símbolos sobre 3 letras."
+  },
+  {
+    "id": "u1_patch_02",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Cardinalidad de Σⁿ",
+    "question": "Si |Σ| = 4 y n = 3, entonces |Σⁿ| = ___",
+    "correctAnswer": "64",
+    "explanation": "4³ = 64 cadenas de longitud exactamente 3."
+  },
+  {
+    "id": "u1_patch_03",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Cardinalidad de Σⁿ",
+    "question": "Para Σ = {0, 1}, el conjunto Σ⁴ contiene exactamente 16 cadenas.",
+    "correctAnswer": "true",
+    "explanation": "2⁴ = 16. En general |Σⁿ| = |Σ|ⁿ."
+  },
+  {
+    "id": "u1_patch_04",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Cardinalidad de Σⁿ",
+    "question": "¿Para qué valor de n se tiene |Σⁿ| = 32 si Σ = {0, 1}?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "16"
+    ],
+    "correctAnswer": "5",
+    "explanation": "2ⁿ = 32 → n = 5. Despejando: n = log₂(32) = 5."
+  },
+  {
+    "id": "u1_patch_05",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Demostración: |uv| = |u| + |v|",
+    "question": "Si u = aabba y v = bba, entonces |uv| = ___",
+    "correctAnswer": "8",
+    "explanation": "|u| = 5, |v| = 3. Por la propiedad: |uv| = 5 + 3 = 8."
+  },
+  {
+    "id": "u1_patch_06",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Demostración: |uv| = |u| + |v|",
+    "question": "Si |uv| = 11 y |u| = 4, ¿cuál es |v|?",
+    "options": [
+      "4",
+      "7",
+      "11",
+      "44"
+    ],
+    "correctAnswer": "7",
+    "explanation": "|uv| = |u| + |v| → |v| = 11 - 4 = 7."
+  },
+  {
+    "id": "u1_patch_07",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Principio de Inducción Matemática",
+    "question": "Para demostrar |wⁿ| = n·|w| por inducción, el caso base es n = 0, donde |w⁰| = |λ| = 0.",
+    "correctAnswer": "true",
+    "explanation": "n=0: w⁰ = λ, |λ| = 0 = 0·|w| ✓. La inducción avanza suponiendo que |wᵏ| = k·|w| para demostrar |wᵏ⁺¹| = (k+1)·|w|."
+  },
+  {
+    "id": "u1_patch_08",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Reflexión de lenguajes",
+    "question": "Si L = {ab, baa, λ}, ¿cuál es Lᴿ?",
+    "options": [
+      "{ba, aab, λ}",
+      "{ab, baa, λ}",
+      "{ba, ab, λ}",
+      "{aab, ba, a}"
+    ],
+    "correctAnswer": "{ba, aab, λ}",
+    "explanation": "La reflexión invierte cada cadena: (ab)ᴿ=ba, (baa)ᴿ=aab, λᴿ=λ."
+  }
+]

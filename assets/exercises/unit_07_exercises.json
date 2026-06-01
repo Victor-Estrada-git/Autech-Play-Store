@@ -1,0 +1,1853 @@
+[
+  {
+    "id": "u7_fc1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definición formal",
+    "question": "¿Cuáles son los componentes de la tupla formal de una Máquina de Turing?",
+    "correctAnswer": "M = (Q, Σ, Γ, δ, q₀, B, F) donde Q = estados, Σ = alfabeto de entrada, Γ = alfabeto de cinta (Σ ⊆ Γ), δ: Q×Γ→Q×Γ×{L,R} = función de transición, q₀ = estado inicial, B ∈ Γ\\Σ = símbolo blanco, F ⊆ Q = estados de aceptación.",
+    "explanation": "La MT tiene una cinta infinita en ambas direcciones, una cabeza lectora-escritora que puede moverse izquierda (L) o derecha (R), y puede leer y escribir en la cinta en cada paso.",
+    "hint": "👽 La diferencia clave con un APD: la cinta puede leerse Y escribirse, y la cabeza se mueve en ambas direcciones."
+  },
+  {
+    "id": "u7_t1",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Propiedades de la MT",
+    "question": "El alfabeto de entrada Σ de una Máquina de Turing siempre contiene el símbolo blanco (B o _).",
+    "correctAnswer": "false",
+    "explanation": "El símbolo blanco B pertenece a Γ (alfabeto de la cinta) pero NO a Σ (alfabeto de entrada). Esto es parte de la definición formal: B ∈ Γ\\Σ. El blanco indica las celdas que no contienen datos de la entrada.",
+    "hint": "👽 El blanco es especial: está en la cinta pero no puede aparecer en la cadena de entrada."
+  },
+  {
+    "id": "u7_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Propiedades de la MT",
+    "question": "Una Máquina de Turing puede tener más de un estado de aceptación.",
+    "correctAnswer": "true",
+    "explanation": "F ⊆ Q puede contener cualquier número de estados de aceptación (incluso cero). En la práctica muchas definiciones usan un único estado q_accept, pero la definición general admite múltiples.",
+    "hint": "👽 F es un subconjunto de Q, igual que en los AFDs y APDs."
+  },
+  {
+    "id": "u7_t3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Funcionamiento de la MT",
+    "question": "¿Qué ocurre cuando una Máquina de Turing entra en un estado de aceptación?",
+    "options": [
+      "Continúa ejecutando hasta agotar la cinta",
+      "Se detiene inmediatamente y acepta la cadena de entrada",
+      "Regresa al estado inicial",
+      "Borra la cinta y reinicia"
+    ],
+    "correctAnswer": "Se detiene inmediatamente y acepta la cadena de entrada",
+    "explanation": "Al alcanzar un estado de aceptación (q_accept), la Máquina de Turing se detiene inmediatamente y acepta. De forma similar, al alcanzar un estado de rechazo (q_reject) se detiene y rechaza. Si no alcanza ninguno, puede ejecutar indefinidamente.",
+    "hint": "👽 Los estados de aceptación y rechazo son estados 'trampa': una vez en ellos, no hay más transiciones."
+  },
+  {
+    "id": "u7_t4",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Tesis de Church-Turing",
+    "question": "La Tesis de Church-Turing establece que cualquier función computable por un algoritmo puede ser computada por alguna Máquina de Turing.",
+    "correctAnswer": "true",
+    "explanation": "La Tesis de Church-Turing es una hipótesis (no un teorema demostrable formalmente) que identifica el concepto intuitivo de 'algoritmo' con las Máquinas de Turing. Es ampliamente aceptada en ciencias de la computación.",
+    "hint": "👽 Es una 'tesis' porque formaliza un concepto intuitivo; no puede probarse matemáticamente de forma directa."
+  },
+  {
+    "id": "u7_t5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de MT",
+    "question": "¿Cuál es la estrategia para diseñar una MT que detecte {0ⁿ1ⁿ : n ≥ 1}?",
+    "options": [
+      "Marcar el primer 0 no marcado y el primer 1 no marcado, repetir hasta que no haya más; verificar que ambos grupos se agoten simultáneamente",
+      "Contar 0s y 1s en estados y comparar",
+      "Copiar los 0s al final de la cinta y comparar con los 1s",
+      "Usar la pila de la cinta para almacenar los 0s"
+    ],
+    "correctAnswer": "Marcar el primer 0 no marcado y el primer 1 no marcado, repetir hasta que no haya más; verificar que ambos grupos se agoten simultáneamente",
+    "explanation": "La estrategia clásica: (1) marcar un 0 (reemplazar por X), (2) mover a la derecha hasta encontrar el primer 1 sin marcar, (3) marcarlo con Y, (4) regresar al inicio y repetir. Si 0s y 1s se agotan al mismo tiempo, aceptar.",
+    "hint": "👽 La MT 'empareja' cada 0 con un 1 marcándolos. Si el emparejamiento es perfecto, acepta."
+  },
+  {
+    "id": "u7_p1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Pasos de una MT para {0ⁿ1ⁿ}",
+    "question": "Para la MT que reconoce {0ⁿ1ⁿ}, ordena los pasos del procesamiento de la cadena 0011.",
+    "dragItems": [
+      "Estado inicial: cinta es [0,0,1,1,B,...], cabeza en posición 0.",
+      "Leer '0', escribir 'X', mover derecha. Cinta: [X,0,1,1,B].",
+      "Avanzar sobre 0s hasta encontrar el primer '1'. Escribir 'Y', mover izquierda.",
+      "Regresar al inicio (estado de retorno), pasar sobre X's y 0s.",
+      "Repetir: marcar el segundo '0' como 'X' y el segundo '1' como 'Y'.",
+      "No quedan 0s ni 1s sin marcar: mover a q_accept. Cadena ACEPTADA."
+    ],
+    "correctAnswer": "0,1,2,3,4,5",
+    "explanation": "La MT empareja 0s y 1s iterativamente. Cada vuelta marca un 0 (con X) y un 1 (con Y). Cuando no quedan 0s ni 1s sin marcar, el balance es perfecto y se acepta.",
+    "hint": "👽 Sigue la lógica de 'emparejar': un 0 con un 1, volver al inicio, repetir."
+  },
+  {
+    "id": "u7_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "MT multicinta",
+    "question": "¿En qué se diferencia una MT multicinta de una MT estándar en términos de poder computacional?",
+    "options": [
+      "La MT multicinta puede computar funciones que la MT de una cinta no puede",
+      "La MT multicinta es más eficiente (puede reducir tiempo) pero computa exactamente los mismos lenguajes",
+      "La MT multicinta solo puede reconocer lenguajes regulares",
+      "La MT multicinta es más lenta pero más precisa"
+    ],
+    "correctAnswer": "La MT multicinta es más eficiente (puede reducir tiempo) pero computa exactamente los mismos lenguajes",
+    "explanation": "Toda MT multicinta puede simularse por una MT de una sola cinta con una penalización cuadrática en tiempo. En cuanto a qué lenguajes puede reconocer, ambas son equivalentes: los lenguajes Turing-reconocibles.",
+    "hint": "👽 Más cintas = más conveniencia y eficiencia, pero no más poder expresivo."
+  },
+  {
+    "id": "u7_fc2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "MT como calculadora",
+    "question": "¿Cómo puede una MT sumar dos números en notación unaria?",
+    "correctAnswer": "Se representan n y m como n unos y m unos separados por un separador. La MT borra el separador, convirtiendo n+1+m unos en n+m unos. Ejemplo: 111+11 → 11111 (3+2=5).",
+    "explanation": "La suma en unario es simplemente fusionar los dos bloques de unos. La MT borra el símbolo separador (por ejemplo el '+') y el resultado es la concatenación de ambos bloques.",
+    "hint": "👽 En unario, sumar es sencillo: quita el separador y los bloques se fusionan."
+  },
+  {
+    "id": "u7_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "MT y computadoras",
+    "question": "Una Máquina de Turing puede calcular cualquier cosa que una computadora de escritorio puede calcular, aunque le tome más tiempo.",
+    "correctAnswer": "true",
+    "explanation": "Por la Tesis de Church-Turing, las MTs capturan todo lo que es computable algorítmicamente. Una computadora real es esencialmente una MT con recursos limitados (memoria finita, tiempo finito); lo que una computadora puede hacer, también puede una MT (con posiblemente más pasos).",
+    "hint": "👽 Una computadora real tiene memoria finita; la MT es el modelo teórico con recursos ilimitados."
+  },
+  {
+    "id": "u7_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Análisis de MT",
+    "question": "La MT del problema 375 con transiciones (q₀,0,q₀,0,R), (q₀,1,q₁,0,R), (q₀,B,q₂,B,R), (q₁,0,q₁,0,R), (q₁,1,q₀,1,R), (q₁,B,q₂,B,R): ¿qué hace?",
+    "options": [
+      "Invierte la cadena binaria",
+      "Acepta las cadenas con número par de 1s (reemplaza el primer 1 de cada par por 0)",
+      "Convierte todos los 1s en 0s",
+      "Duplica la cadena binaria"
+    ],
+    "correctAnswer": "Acepta las cadenas con número par de 1s (reemplaza el primer 1 de cada par por 0)",
+    "explanation": "q₀ busca el primer '1' de cada par; al encontrarlo, lo reemplaza por '0' y va a q₁. q₁ busca el segundo '1'; al encontrarlo, permanece en q₀. Al llegar al blanco desde q₀ (número par de 1s procesados), acepta. Desde q₁ (número impar), también se detiene pero con la cadena modificada.",
+    "hint": "👽 q₀ y q₁ alternan: uno busca el primer '1' del par, el otro el segundo."
+  },
+  {
+    "id": "u7_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "MT para suma binaria",
+    "question": "Para diseñar una MT que calcule n + 3 en binario (sumar 11 en binario), la estrategia básica es: sumar 1 al número binario ______ veces.",
+    "correctAnswer": "3",
+    "alternativeAnswers": [
+      "tres",
+      "11 (binario)"
+    ],
+    "explanation": "Sumar 11₂ = 3 al número binario equivale a sumar 1 tres veces consecutivas. Cada suma de 1 en binario se implementa desde el bit menos significativo propagando el acarreo.",
+    "hint": "👽 En binario, sumar 11₂ = sumar 3₁₀. Puedes hacerlo sumando 1 tres veces."
+  },
+  {
+    "id": "u7_t9",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "MT no determinista",
+    "question": "Una Máquina de Turing No Determinista (MTND) reconoce exactamente los mismos lenguajes que una MT determinista.",
+    "correctAnswer": "true",
+    "explanation": "Toda MTND puede simularse por una MT determinista (con posible penalización exponencial en tiempo). Por tanto, reconocen la misma clase de lenguajes: los Turing-reconocibles (recursivamente enumerables).",
+    "hint": "👽 A diferencia de los APDs, las MTs deterministas y no deterministas son equivalentes."
+  },
+  {
+    "id": "u7_p3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Diseño de MT",
+    "question": "Clasifica cada tarea como apropiada para una MT de 1 cinta o si se beneficia específicamente de múltiples cintas.",
+    "categories": [
+      "1 cinta suficiente",
+      "Beneficio claro de multicinta"
+    ],
+    "items": [
+      {
+        "text": "Reconocer {aⁿbⁿcⁿ}",
+        "category": "Beneficio claro de multicinta"
+      },
+      {
+        "text": "Invertir una cadena binaria",
+        "category": "1 cinta suficiente"
+      },
+      {
+        "text": "Multiplicar dos números en unario",
+        "category": "Beneficio claro de multicinta"
+      },
+      {
+        "text": "Detectar {0ⁿ1ⁿ}",
+        "category": "1 cinta suficiente"
+      },
+      {
+        "text": "Verificar palíndromos",
+        "category": "Beneficio claro de multicinta"
+      },
+      {
+        "text": "Sumar 1 a un número binario",
+        "category": "1 cinta suficiente"
+      }
+    ],
+    "correctAnswer": "Reconocer {aⁿbⁿcⁿ}:Beneficio claro de multicinta,Invertir una cadena binaria:1 cinta suficiente,Multiplicar dos números en unario:Beneficio claro de multicinta,Detectar {0ⁿ1ⁿ}:1 cinta suficiente,Verificar palíndromos:Beneficio claro de multicinta,Sumar 1 a un número binario:1 cinta suficiente",
+    "explanation": "Las cintas adicionales permiten guardar copias o resultados parciales sin tener que 'ir y volver' por la cinta principal. Son especialmente útiles cuando se necesita comparar o combinar múltiples partes de la entrada.",
+    "hint": "👽 Más cintas = más comodidad para guardar información temporal sin moverla."
+  },
+  {
+    "id": "u7_fc3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "MT Universal",
+    "question": "¿Qué es una Máquina de Turing Universal (MTU)?",
+    "correctAnswer": "Una MTU es una MT que recibe como entrada la codificación ⟨M,w⟩ de una MT M y una cadena w, y simula el comportamiento de M sobre w. Es el modelo teórico de una computadora de propósito general.",
+    "explanation": "La MTU demuestra que es posible construir una sola máquina que simule cualquier otra MT. Es el fundamento teórico de los computadores programables modernos.",
+    "hint": "👽 La MTU es el 'intérprete universal': ejecuta cualquier otro programa codificado como datos."
+  },
+  {
+    "id": "u7_t10",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "MT para lenguajes",
+    "question": "¿Qué debe hacer una MT que diseñamos para el lenguaje L = {aⁿbⁿcⁿ : n ≥ 1}?",
+    "options": [
+      "Marcar una 'a', una 'b' y una 'c' en cada pasada y repetir hasta vaciar los tres grupos",
+      "Contar las a's, guardar en la cinta, contar b's, comparar, contar c's, comparar",
+      "Usar tres estados para contar a's, b's y c's respectivamente",
+      "Solo es posible con una MT de dos cintas"
+    ],
+    "correctAnswer": "Marcar una 'a', una 'b' y una 'c' en cada pasada y repetir hasta vaciar los tres grupos",
+    "explanation": "La estrategia es análoga a {0ⁿ1ⁿ} pero para tres grupos: en cada pasada, se marca la primera 'a' sin marcar (→X), la primera 'b' sin marcar (→Y) y la primera 'c' sin marcar (→Z). Si los tres grupos se agotan simultáneamente, aceptar.",
+    "hint": "👽 Emparejar triples (a,b,c) en lugar de pares (a,b). La MT puede hacerlo aunque el APD no."
+  },
+  {
+    "id": "u7_p4",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Afirmaciones sobre MT",
+    "question": "¿Cuáles de las siguientes afirmaciones sobre las Máquinas de Turing son VERDADERAS?",
+    "options": [
+      "Una MT puede calcular cualquier función computable",
+      "Un APD puede calcular cosas que una MT no puede",
+      "Todo lenguaje decidible también es reconocible por una MT",
+      "Una MT multicinta puede reconocer más lenguajes que una MT de una cinta",
+      "La función de transición δ no necesita estar definida para todas las combinaciones (estado, símbolo)",
+      "Una MT siempre termina para cualquier entrada"
+    ],
+    "correctAnswer": "Una MT puede calcular cualquier función computable,Todo lenguaje decidible también es reconocible por una MT,La función de transición δ no necesita estar definida para todas las combinaciones (estado, símbolo)",
+    "explanation": "Los APDs son MENOS poderosos que las MTs. Las MTs multicinta son equivalentes a las de una cinta. Una MT puede no terminar (loop) en algunas entradas. δ puede ser parcial (no definida para algunas combinaciones, lo que produce rechazo implícito).",
+    "hint": "👽 Las MTs son el modelo más poderoso de computación; ningún modelo físico las supera."
+  },
+  {
+    "id": "u7_p5",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "MT para residuo mod 3",
+    "question": "Para la MT que calcula el residuo de n (en unario) entre 3 (Prob. 372), ¿cuál es el estado final para n=7?",
+    "steps": [
+      {
+        "label": "n = 7 en unario: 1111111",
+        "value": "7 unos"
+      },
+      {
+        "label": "7 ÷ 3 = 2 con residuo",
+        "value": "1"
+      },
+      {
+        "label": "Estado que representa residuo 1 (de 3 estados q₀,q₁,q₂)",
+        "value": "q₁"
+      },
+      {
+        "label": "La cinta final debe contener el residuo en unario",
+        "value": "1 (un 1)"
+      }
+    ],
+    "correctAnswer": "q1",
+    "explanation": "La MT tiene 3 estados q₀,q₁,q₂ representando los residuos 0,1,2 mod 3. Leyendo cada '1', cicla entre los estados. 7 mod 3 = 1, así el estado final es q₁ y la cinta queda con un solo '1'.",
+    "hint": "👽 Los 3 estados forman un ciclo: q₀→q₁→q₂→q₀ al leer cada '1'."
+  },
+  {
+    "id": "u7_fc4",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Máquina de Turing",
+    "question": "¿Cuáles son los siete componentes de la 7-tupla formal de una Máquina de Turing?",
+    "correctAnswer": "M = (Q, Σ, Γ, δ, q₀, B, F) donde Q=estados, Σ=alfabeto entrada, Γ=alfabeto cinta (Σ⊆Γ), δ: Q×Γ→Q×Γ×{L,R} es la función de transición parcial, q₀=estado inicial, B∈Γ\\Σ=símbolo blanco, F⊆Q=estados de aceptación.",
+    "explanation": "La MT añade escritura en cinta y movimiento bidireccional, dando poder computacional completo.",
+    "hint": "👾 MT: 7 componentes. Γ incluye el blanco B que no está en Σ."
+  },
+  {
+    "id": "u7_fc5",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Configuraciones de MT",
+    "question": "¿Cómo se representa una configuración de una Máquina de Turing?",
+    "correctAnswer": "Una configuración se escribe como αqβ donde: α es el contenido de la cinta a la IZQUIERDA de la cabeza, q es el estado actual, y β es el contenido desde la posición de la cabeza en adelante (el primer símbolo de β es el que la cabeza está leyendo).",
+    "explanation": "La notación αqβ captura completamente el estado del cómputo: estado, cinta completa, y posición de la cabeza.",
+    "hint": "👾 Configuración = α·estado·β. La cabeza lee el primer símbolo de β."
+  },
+  {
+    "id": "u7_fc6",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Tesis de Church-Turing",
+    "question": "¿Qué establece la Tesis de Church-Turing y por qué es importante?",
+    "correctAnswer": "La Tesis de Church-Turing afirma que todo lo computable por cualquier procedimiento efectivo puede computarse por una Máquina de Turing. Es una tesis filosófica (no un teorema demostrable), pero universalmente aceptada. Implica que los lenguajes de programación reales (Python, C, etc.) tienen exactamente el mismo poder que una MT.",
+    "explanation": "La tesis justifica usar pseudocódigo o descripciones de alto nivel en los argumentos de computabilidad: si podemos describirlo algorítmicamente, una MT puede hacerlo.",
+    "hint": "👾 Church-Turing: todo algoritmo posible = alguna MT. Es una tesis, no un teorema."
+  },
+  {
+    "id": "u7_fc7",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Máquina de Turing Universal",
+    "question": "¿Qué es una Máquina de Turing Universal (MTU) y qué la hace especial?",
+    "correctAnswer": "La MTU es una MT que toma como entrada la codificación ⟨M, w⟩ de una MT M y una cadena w, y simula M sobre w: U(⟨M⟩, w) = M(w). Es la base teórica de las computadoras de programa almacenado: el programa (M) y los datos (w) están en la misma memoria.",
+    "explanation": "La MTU demuestra que una sola máquina puede simular cualquier otra. Turing la ideó en 1936, 10 años antes de que se construyeran computadoras reales.",
+    "hint": "👾 MTU = computadora universal. Simula cualquier MT con su descripción como entrada."
+  },
+  {
+    "id": "u7_t19",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Modelo de cinta infinita",
+    "question": "La cinta de una MT es infinita en ambas direcciones y puede extenderse tanto como sea necesario.",
+    "correctAnswer": "true",
+    "explanation": "La cinta es potencialmente infinita: inicialmente contiene la entrada y el resto son blancos B. La MT puede usar tanto espacio como necesite hacia la derecha (y en algunas variantes también hacia la izquierda).",
+    "hint": "👾 La cinta es ilimitada: no hay desbordamiento de memoria en una MT."
+  },
+  {
+    "id": "u7_t20",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Definición formal de MT",
+    "question": "En una MT, la función de transición δ debe estar definida para TODOS los pares (estado, símbolo de cinta).",
+    "correctAnswer": "false",
+    "explanation": "δ es PARCIAL: puede no estar definida para algunos pares (q, a). Si δ(q, a) no está definida y la MT está en estado q leyendo a, la MT se DETIENE. Esta detención puede significar aceptación (si q∈F) o rechazo.",
+    "hint": "👾 δ parcial: si no está definida, la MT para. Eso puede ser aceptación o rechazo."
+  },
+  {
+    "id": "u7_t21",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Cómputo de MT",
+    "question": "Una MT puede entrar en un bucle infinito, procesando indefinidamente sin aceptar ni rechazar.",
+    "correctAnswer": "true",
+    "explanation": "Sí. Este es el tercer comportamiento posible de una MT (además de aceptar y rechazar). El bucle infinito es la fuente de los problemas de indecidibilidad: no podemos saber en general si una MT se detendrá.",
+    "hint": "👾 MT: tres comportamientos posibles: acepta, rechaza, o hace bucle (loop forever)."
+  },
+  {
+    "id": "u7_t22",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Diseño de MT",
+    "question": "Una MT multicinta puede simularse por una MT de una sola cinta, por lo que son computacionalmente equivalentes.",
+    "correctAnswer": "true",
+    "explanation": "Sí. La simulación codifica k cintas en una sola usando separadores. La MT de una cinta puede ser más lenta (cuadráticamente en tiempo), pero acepta/rechaza exactamente lo mismo. Son equivalentes en poder.",
+    "hint": "👾 Multicinta ↔ unicinta: mismo poder, diferente velocidad."
+  },
+  {
+    "id": "u7_t23",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "MT no determinista",
+    "question": "Una MT no determinista puede resolver problemas que ninguna MT determinista puede resolver.",
+    "correctAnswer": "false",
+    "explanation": "FALSO. Las MTs deterministas y no deterministas tienen el MISMO PODER COMPUTACIONAL: reconocen exactamente los mismos lenguajes (T-reconocibles). La diferencia puede estar en la complejidad temporal (P vs NP), pero no en decidibilidad.",
+    "hint": "👾 MTND y MTD: mismo poder para decidibilidad. La diferencia está en complejidad temporal."
+  },
+  {
+    "id": "u7_t24",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Diseño básico de MT",
+    "question": "Una MT diseñada para reconocer {aⁿbⁿcⁿ | n ≥ 0} debe hacer múltiples pasadas sobre la cinta.",
+    "correctAnswer": "true",
+    "explanation": "La estrategia típica es: en cada pasada, marcar una a, una b, y una c no marcadas. Después de n pasadas, si todas están marcadas y no quedan sin marcar, se acepta. Requiere múltiples pasadas.",
+    "hint": "👾 El marcado iterativo necesita múltiples pasadas para verificar los tres grupos."
+  },
+  {
+    "id": "u7_t25",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Modelo de cinta infinita",
+    "question": "Al inicio del cómputo de una MT, la cabeza apunta al símbolo blanco B.",
+    "correctAnswer": "false",
+    "explanation": "Al inicio, la cabeza apunta al PRIMER símbolo de la cadena de entrada (el símbolo más a la izquierda). Si la entrada es λ, la cabeza apunta al símbolo blanco B (celda vacía).",
+    "hint": "👾 La cabeza comienza en el primer símbolo de la entrada, no en una celda vacía."
+  },
+  {
+    "id": "u7_mc1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Definición formal de MT",
+    "question": "¿Qué significa δ(q, a) = (p, b, R) en una MT?",
+    "options": [
+      "En estado q leyendo a: ir al estado p, escribir b, y mover la cabeza a la derecha",
+      "En estado q leyendo a: ir al estado p, mover a la derecha, luego leer b",
+      "En estado q: leer a y b simultáneamente, luego ir a p",
+      "En estado q leyendo a: rechazar y escribir b"
+    ],
+    "correctAnswer": "En estado q leyendo a: ir al estado p, escribir b, y mover la cabeza a la derecha",
+    "explanation": "La transición δ(q, a) = (p, b, D) significa: estando en estado q y leyendo el símbolo a, escribir b en la celda actual, pasar al estado p, y mover la cabeza en dirección D (L=izquierda, R=derecha).",
+    "hint": "👾 Tres acciones simultáneas: nuevo estado, escribir símbolo, mover cabeza."
+  },
+  {
+    "id": "u7_mc2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Variantes de MT",
+    "question": "¿Cuál de las siguientes variantes de MT tiene estrictamente más poder computacional que la MT estándar?",
+    "options": [
+      "Ninguna; todas las variantes son equivalentes",
+      "MT multicinta",
+      "MT no determinista",
+      "MT bidireccional (cabeza en ambas direcciones)"
+    ],
+    "correctAnswer": "Ninguna; todas las variantes son equivalentes",
+    "explanation": "Sorprendentemente, todas las variantes (multicinta, no determinista, bidireccional, multi-cabeza, etc.) son equivalentes en poder computacional a la MT estándar. Esto refuerza la validez de la Tesis de Church-Turing.",
+    "hint": "👾 Todas las variantes 'razonables' son equivalentes. La MT ya es el modelo máximo conocido."
+  },
+  {
+    "id": "u7_mc3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "MT para funciones aritméticas",
+    "question": "Una MT para calcular la función sucesor en representación unaria (succ(n) = n+1) debe:",
+    "options": [
+      "Agregar un '1' al final de la cadena '1ⁿ'",
+      "Duplicar toda la cadena de '1s'",
+      "Escribir '1' al inicio y mover todos los demás a la derecha",
+      "Contar los '1s' y escribir el resultado en binario"
+    ],
+    "correctAnswer": "Agregar un '1' al final de la cadena '1ⁿ'",
+    "explanation": "En representación unaria, n se representa como '1ⁿ'. El sucesor n+1 es '1ⁿ⁺¹'. La MT mueve la cabeza hasta el primer blanco al final y escribe '1'. Resultado: '1ⁿ⁺¹'.",
+    "hint": "👾 Sucesor en unario = agregar un '1' al final."
+  },
+  {
+    "id": "u7_mc4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Máquina de Turing Universal",
+    "question": "La Máquina de Turing Universal (MTU) recibe como entrada ⟨M, w⟩ y simula M sobre w. ¿Qué ocurre si M entra en bucle infinito sobre w?",
+    "options": [
+      "La MTU también entra en bucle infinito",
+      "La MTU rechaza la cadena ⟨M, w⟩",
+      "La MTU acepta ⟨M, w⟩ después de n pasos",
+      "La MTU detecta el bucle y para"
+    ],
+    "correctAnswer": "La MTU también entra en bucle infinito",
+    "explanation": "La MTU simula M fielmente: si M hace bucle, la MTU también hace bucle. Este es precisamente el problema del Halting: no podemos saber en general si ⟨M, w⟩ hará que la MTU (y por tanto M) se detenga.",
+    "hint": "👾 MTU simula fielmente: incluyendo los bucles. Por eso el Halting Problem es indecidible."
+  },
+  {
+    "id": "u7_mc5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Técnicas de diseño",
+    "question": "¿Cuál es la técnica más común para que una MT reconozca {aⁿbⁿcⁿ | n ≥ 0}?",
+    "options": [
+      "Marcado iterativo: marcar una a, una b y una c en cada pasada",
+      "Usar dos cintas: una para a's y otra para b's",
+      "Convertir la cadena a binario y verificar la igualdad",
+      "Usar estados para contar cada grupo"
+    ],
+    "correctAnswer": "Marcado iterativo: marcar una a, una b y una c en cada pasada",
+    "explanation": "La MT usa símbolos marcados (Ã, B̃, C̃) para llevar cuenta. En cada pasada: marca la primera a sin marcar, luego la primera b sin marcar, luego la primera c. Repite hasta que no hay nada que marcar y verifica que la cinta esté completamente marcada.",
+    "hint": "👾 Marcado iterativo: 'tilda' una a, una b, una c por pasada hasta verificar igualdad."
+  },
+  {
+    "id": "u7_mc6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Aceptación y rechazo",
+    "question": "Una MT es un 'decididor' (decider) para el lenguaje L si:",
+    "options": [
+      "Siempre se detiene y acepta w ∈ L y rechaza w ∉ L",
+      "Acepta todas las cadenas de L y puede hacer bucle para otras",
+      "Solo acepta cadenas de longitud finita",
+      "Tiene un número finito de estados de aceptación"
+    ],
+    "correctAnswer": "Siempre se detiene y acepta w ∈ L y rechaza w ∉ L",
+    "explanation": "Un decididor SIEMPRE para: acepta si w∈L y rechaza (llega a estado de rechazo) si w∉L. Nunca hace bucle. Los lenguajes para los que existe decididor se llaman decidibles (o recursivos).",
+    "hint": "👾 Decididor = siempre para. Reconocedor = para en aceptación, pero puede hacer bucle."
+  },
+  {
+    "id": "u7_ms1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Variantes de MT",
+    "question": "¿Cuáles de las siguientes variantes de MT son computacionalmente equivalentes a la MT estándar? (Selecciona todas)",
+    "options": [
+      "MT multicinta (k cintas independientes)",
+      "MT no determinista",
+      "MT con cinta bidireccional infinita",
+      "MT con cabeza de solo lectura (no puede escribir)",
+      "MT con múltiples cabezas en la misma cinta",
+      "Funciones recursivas de Gödel"
+    ],
+    "correctAnswer": "MT multicinta (k cintas independientes),MT no determinista,MT con cinta bidireccional infinita,MT con múltiples cabezas en la misma cinta,Funciones recursivas de Gödel",
+    "explanation": "Todas excepto la MT de solo lectura son equivalentes. La MT de solo lectura es equivalente a los AFDs (reconoce solo lenguajes regulares).",
+    "hint": "👾 Solo lectura = solo regular. Todo lo demás = mismo poder que MT estándar."
+  },
+  {
+    "id": "u7_ms2",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "easy",
+    "topic": "Cómputo de MT",
+    "question": "¿Cuáles son los posibles comportamientos de una MT al procesar una cadena de entrada? (Selecciona todos)",
+    "options": [
+      "Acepta (llega a estado de aceptación y para)",
+      "Rechaza (llega a estado de rechazo y para, o δ no definida)",
+      "Entra en bucle infinito (nunca para)",
+      "Reinicia desde q₀ automáticamente",
+      "Pide más entrada al usuario"
+    ],
+    "correctAnswer": "Acepta (llega a estado de aceptación y para),Rechaza (llega a estado de rechazo y para, o δ no definida),Entra en bucle infinito (nunca para)",
+    "explanation": "Una MT solo tiene tres comportamientos posibles: acepta, rechaza, o hace bucle infinito. No tiene mecanismo para reiniciarse o pedir entrada adicional.",
+    "hint": "👾 MT: acepta, rechaza, o loop. Solo tres opciones."
+  },
+  {
+    "id": "u7_mp1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Definición formal de MT",
+    "question": "Relaciona cada componente de la MT con su papel en el cómputo.",
+    "pairs": {
+      "Γ (alfabeto de cinta)": "Incluye los símbolos que pueden aparecer en la cinta, incluyendo B",
+      "δ: Q×Γ → Q×Γ×{L,R}": "Función (parcial) que determina el paso siguiente",
+      "B (símbolo blanco)": "Representa las celdas vacías de la cinta",
+      "Configuración αqβ": "Estado completo del cómputo en un instante"
+    },
+    "correctAnswer": "",
+    "explanation": "Cada componente de la MT tiene un papel específico en el modelo de cómputo.",
+    "hint": "👾 La MT opera sobre la cinta con Γ, usando δ para decidir cada paso."
+  },
+  {
+    "id": "u7_mp2",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "hard",
+    "topic": "Variantes de MT",
+    "question": "Relaciona cada variante de MT con su relación de eficiencia respecto a la MT estándar.",
+    "pairs": {
+      "MT multicinta con k cintas": "Equivalente: overhead polinomial en tiempo",
+      "MT no determinista": "Equivalente: simulación exponencial en tiempo",
+      "MT de solo lectura": "Menos poderosa: solo lenguajes regulares",
+      "MT Universal": "Equivalente: puede simular cualquier MT"
+    },
+    "correctAnswer": "",
+    "explanation": "Las variantes más poderosas que la MT estándar no existen (la MT ya es el máximo). Las más restringidas reconocen menos lenguajes.",
+    "hint": "👾 Variantes más poderosas = no existen. MT ya es el máximo."
+  },
+  {
+    "id": "u7_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Traza de MT",
+    "question": "Para la MT con δ(q₀,0)=(q₀,1,R) y δ(q₀,B)=(q_acepta,B,R): ¿qué queda en la cinta después de procesar '000'?",
+    "correctAnswer": "111",
+    "alternativeAnswers": [
+      "1 1 1",
+      "111B",
+      "111BBB"
+    ],
+    "explanation": "La MT reemplaza cada '0' por '1' moviéndose a la derecha. Al terminar '000', la cinta contiene '111'. Luego lee B y acepta.",
+    "hint": "👾 La MT hace un 'search & replace': cambia cada 0 por 1."
+  },
+  {
+    "id": "u7_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Diseño de MT paso a paso",
+    "question": "Una MT para reconocer {ww | w ∈ {0,1}*} (copia exacta) necesita al menos ______ cinta(s) para funcionar eficientemente.",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos"
+    ],
+    "explanation": "Con 2 cintas: cinta 1 = entrada, cinta 2 = primera mitad copiada. La MT puede comparar la segunda mitad de la cinta 1 con el contenido de la cinta 2. Con 1 cinta también es posible pero mucho más complejo.",
+    "hint": "👾 {ww} requiere 'copiar y comparar'. Con 2 cintas es más limpio."
+  },
+  {
+    "id": "u7_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Equivalencia de variantes",
+    "question": "Si una MT multicinta con 3 cintas tarda O(n) pasos en resolver un problema, la MT de una sola cinta equivalente puede tardar O(n______).",
+    "correctAnswer": "²",
+    "alternativeAnswers": [
+      "2",
+      "n²",
+      "cuadrado"
+    ],
+    "explanation": "La simulación de k cintas en 1 cinta tiene overhead cuadrático: O(n²) en tiempo. La codificación de k cintas entrelazadas requiere mover la cabeza de un 'segmento' al otro, tomando O(n) tiempo por paso.",
+    "hint": "👾 k cintas → 1 cinta: multiplicar tiempo por O(n). Total: O(n²) si era O(n)."
+  },
+  {
+    "id": "u7_ds1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Diseño básico de MT",
+    "question": "Ordena los pasos para diseñar una MT que reconoce {aⁿbⁿ | n ≥ 0}.",
+    "dragItems": [
+      "Estado inicial: q₀. Si la cinta está en blanco (λ), aceptar.",
+      "Marcar la primera 'a' no marcada (reemplazar por Ã) y mover la cabeza a la derecha.",
+      "Buscar la primera 'b' no marcada, marcarla (B̃) y volver al inicio.",
+      "Si no hay 'a' sin marcar pero sí hay 'b' sin marcar: rechazar.",
+      "Si no hay ni 'a' ni 'b' sin marcar: aceptar."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La MT alterna: marca una a, marca la b correspondiente, repite. Si los grupos se agotan simultáneamente, acepta.",
+    "hint": "👾 Diseño por etapas: marcar pares hasta verificar igualdad."
+  },
+  {
+    "id": "u7_ds2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "MT para sumar",
+    "question": "Ordena los pasos de la MT para sumar m+n en unario (entrada: 1ᵐ01ⁿ).",
+    "dragItems": [
+      "Mover la cabeza al separador '0' entre los dos grupos de '1s'.",
+      "Reemplazar el '0' por '1' (unir los dos grupos).",
+      "Mover al final del segundo grupo de '1s'.",
+      "Borrar el último '1' (reemplazar por B).",
+      "La cinta contiene ahora 1ᵐ⁺ⁿ. Aceptar."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La suma en unario convierte el separador '0' en '1' (uniendo grupos) y borra un '1' del final (compensando el '0' que se convirtió). Resultado: 1ᵐ⁺ⁿ.",
+    "hint": "👾 Suma unaria: unir grupos convirtiendo el 0 en 1, luego borrar el exceso."
+  },
+  {
+    "id": "u7_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Diseño de MT",
+    "question": "Clasifica cada lenguaje según si puede ser reconocido por una MT (Turing-reconocible) o es decidible.",
+    "categories": [
+      "Decidible (siempre para)",
+      "Solo T-Reconocible (puede hacer bucle)"
+    ],
+    "items": [
+      {
+        "text": "Todo lenguaje regular",
+        "category": "Decidible (siempre para)"
+      },
+      {
+        "text": "A_TM = {⟨M,w⟩ | M acepta w}",
+        "category": "Solo T-Reconocible (puede hacer bucle)"
+      },
+      {
+        "text": "Todo lenguaje independiente del contexto",
+        "category": "Decidible (siempre para)"
+      },
+      {
+        "text": "{⟨M⟩ | L(M) = ∅}",
+        "category": "Decidible (siempre para)"
+      },
+      {
+        "text": "HALT_TM = {⟨M,w⟩ | M para sobre w}",
+        "category": "Solo T-Reconocible (puede hacer bucle)"
+      },
+      {
+        "text": "{aⁿbⁿcⁿ | n ≥ 0}",
+        "category": "Decidible (siempre para)"
+      }
+    ],
+    "correctAnswer": "Todo lenguaje regular:Decidible (siempre para),A_TM = {⟨M,w⟩ | M acepta w}:Solo T-Reconocible (puede hacer bucle),Todo lenguaje independiente del contexto:Decidible (siempre para),{⟨M⟩ | L(M) = ∅}:Decidible (siempre para),HALT_TM = {⟨M,w⟩ | M para sobre w}:Solo T-Reconocible (puede hacer bucle),{aⁿbⁿcⁿ | n ≥ 0}:Decidible (siempre para)",
+    "explanation": "Regulares y LIC son decidibles (AFD y APD siempre paran). A_TM y HALT_TM son T-reconocibles pero no decidibles.",
+    "hint": "👾 Decidible = siempre para. T-Reconocible = para en aceptación, bucle en rechazo."
+  },
+  {
+    "id": "u7_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Equivalencia de variantes",
+    "question": "Clasifica cada modelo computacional según su poder.",
+    "categories": [
+      "Equivalente a MT",
+      "Menos poderoso que MT"
+    ],
+    "items": [
+      {
+        "text": "MT multicinta",
+        "category": "Equivalente a MT"
+      },
+      {
+        "text": "MT de solo lectura (sin escritura)",
+        "category": "Menos poderoso que MT"
+      },
+      {
+        "text": "MT no determinista",
+        "category": "Equivalente a MT"
+      },
+      {
+        "text": "Autómata Finito Determinista (AFD)",
+        "category": "Menos poderoso que MT"
+      },
+      {
+        "text": "Cálculo lambda de Church",
+        "category": "Equivalente a MT"
+      },
+      {
+        "text": "Autómata con Pila (APD)",
+        "category": "Menos poderoso que MT"
+      }
+    ],
+    "correctAnswer": "MT multicinta:Equivalente a MT,MT de solo lectura (sin escritura):Menos poderoso que MT,MT no determinista:Equivalente a MT,Autómata Finito Determinista (AFD):Menos poderoso que MT,Cálculo lambda de Church:Equivalente a MT,Autómata con Pila (APD):Menos poderoso que MT",
+    "explanation": "Equivalentes a MT: todo modelo completo de Turing. Menos poderosos: modelos con restricciones (solo lectura, memoria finita, pila).",
+    "hint": "👾 Turing-completo = equivalente a MT. Todo lo demás es menos poderoso."
+  },
+  {
+    "id": "u7_seq1",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de MT",
+    "question": "MT que reemplaza cada 'a' por 'b': δ(q₀,a)=(q₀,b,R), δ(q₀,B)=(q_acepta,B,R). Traza sobre 'aa'.",
+    "steps": [
+      {
+        "label": "Config. inicial",
+        "value": "q₀aa"
+      },
+      {
+        "label": "δ(q₀,a)=(q₀,b,R)",
+        "value": "bq₀a"
+      },
+      {
+        "label": "δ(q₀,a)=(q₀,b,R)",
+        "value": "bbq₀B"
+      },
+      {
+        "label": "δ(q₀,B)=(q_acepta,B,R)",
+        "value": "bbBq_acepta"
+      }
+    ],
+    "correctAnswer": "ACEPTA, cinta=bb",
+    "explanation": "La MT reemplaza las dos 'a's por 'b's y acepta al encontrar B. La cinta resultante es 'bb'.",
+    "hint": "👾 Cada transición: leer símbolo → escribir → mover → nuevo estado."
+  },
+  {
+    "id": "u7_seq2",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "MT para sumar",
+    "question": "MT suma unaria: δ(q₀,1)=(q₀,1,R), δ(q₀,0)=(q₁,1,R), δ(q₁,1)=(q₁,1,R), δ(q₁,B)=(q₂,B,L), δ(q₂,1)=(q_acepta,B,R). Procesa '101' (suma 1+1=2).",
+    "steps": [
+      {
+        "label": "q₀ lee '1': escribe 1, mueve R",
+        "value": "1q₀01"
+      },
+      {
+        "label": "q₀ lee '0': escribe 1 (q₁), mueve R",
+        "value": "11q₁1"
+      },
+      {
+        "label": "q₁ lee '1': escribe 1, mueve R",
+        "value": "111q₁B"
+      },
+      {
+        "label": "q₁ lee B: mueve L (q₂)",
+        "value": "11q₂1"
+      },
+      {
+        "label": "q₂ lee '1': borra (B), acepta",
+        "value": "11B → cinta=11"
+      }
+    ],
+    "correctAnswer": "ACEPTA, cinta=11 (=2 en unario)",
+    "explanation": "La MT convierte el '0' en '1' (une grupos) y borra el '1' extra del final. Resultado: '11' que representa 2 en unario. 1+1=2. ✓",
+    "hint": "👾 Suma unaria: unir con 1, borrar exceso. Resultado: 1^(m+n)."
+  },
+  {
+    "id": "u7_p4",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Diseño de MT paso a paso",
+    "question": "En la MT que reconoce {aⁿbⁿ}, después de marcar todos los pares (a,b), si la cinta solo contiene símbolos marcados y B, la MT ______.",
+    "correctAnswer": "acepta",
+    "alternativeAnswers": [
+      "ACEPTA",
+      "termina en estado de aceptación"
+    ],
+    "explanation": "Cuando no quedan ni a's ni b's sin marcar, el número de a's y b's era igual. La MT acepta.",
+    "hint": "👾 Sin a ni b sin marcar = balance perfecto = acepta."
+  },
+  {
+    "id": "u7_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Configuraciones de MT",
+    "question": "Si la configuración actual de una MT es '010q₁10', la cabeza está leyendo el símbolo ______.",
+    "correctAnswer": "1",
+    "alternativeAnswers": [
+      "'1'"
+    ],
+    "explanation": "En la notación αqβ, el primer símbolo de β (la parte después del estado q₁) es el símbolo que la cabeza está leyendo. En '010q₁10', β='10', así que la cabeza lee '1'.",
+    "hint": "👾 En αqβ, el primer símbolo de β es lo que lee la cabeza."
+  },
+  {
+    "id": "u7_t26",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Definición formal de MT",
+    "question": "En una MT, la cabeza lectora puede moverse tanto a la izquierda como a la derecha.",
+    "correctAnswer": "true",
+    "explanation": "La función de transición δ(q,a) = (p, b, D) donde D ∈ {L, R} (izquierda o derecha). Esto distingue a la MT del APD y los AFDs, que solo mueven la cabeza hacia la derecha.",
+    "hint": "👾 MT: movimiento bidireccional (L y R). AFD/APD: solo R."
+  },
+  {
+    "id": "u7_t27",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Cómputo de MT",
+    "question": "Si una MT tiene un estado de rechazo explícito q_rechaza, llegar a él siempre implica que la MT se detiene.",
+    "correctAnswer": "true",
+    "explanation": "Los estados de rechazo (y aceptación) son estados de paro: la MT se detiene inmediatamente al entrar en q_rechaza o q_acepta. No hay transición desde estos estados.",
+    "hint": "👾 q_acepta y q_rechaza son estados 'terminales' de la MT."
+  },
+  {
+    "id": "u7_mc7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Aceptación y rechazo",
+    "question": "¿Cuál es la diferencia entre un lenguaje 'decidible' y uno 'Turing-reconocible'?",
+    "options": [
+      "El decidible siempre para; el T-reconocible puede hacer bucle en rechazo",
+      "El decidible reconoce más lenguajes que el T-reconocible",
+      "El T-reconocible requiere más estados que el decididor",
+      "No hay diferencia; son términos sinónimos"
+    ],
+    "correctAnswer": "El decidible siempre para; el T-reconocible puede hacer bucle en rechazo",
+    "explanation": "Decidible: la MT siempre para (acepta o rechaza). T-Reconocible: la MT acepta si w∈L, pero puede hacer bucle si w∉L. Los decidibles ⊂ T-reconocibles.",
+    "hint": "👾 Decidible = siempre responde. T-Reconocible = responde sí, pero puede no responder no."
+  },
+  {
+    "id": "u7_mc8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "MT para funciones aritméticas",
+    "question": "Una MT que computa la función f(n) = n·2 en representación unaria (entrada: 1ⁿ) debe:",
+    "options": [
+      "Duplicar la cadena de 1s: producir 1²ⁿ",
+      "Escribir n seguido de n: producir 1ⁿ01ⁿ",
+      "Contar los 1s y escribir 2n en binario",
+      "Reemplazar cada 1 por 11"
+    ],
+    "correctAnswer": "Reemplazar cada 1 por 11",
+    "explanation": "La estrategia más simple para n·2 en unario: reemplazar cada '1' por '11'. Esto duplica la longitud de la cadena, produciendo 1²ⁿ que representa 2n en unario.",
+    "hint": "👾 Duplicar en unario: reemplazar cada símbolo por dos."
+  },
+  {
+    "id": "u7_t28",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Configuraciones de MT",
+    "question": "Dos configuraciones distintas de una MT pueden representar el mismo estado de cómputo.",
+    "correctAnswer": "false",
+    "explanation": "Falso. La configuración (estado, posición de cabeza, contenido de cinta) determina COMPLETAMENTE el estado del cómputo. Si dos configuraciones son distintas, el estado de cómputo es distinto.",
+    "hint": "👾 La configuración es una descripción completa y exacta del estado del cómputo."
+  },
+  {
+    "id": "u7_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Definición formal de MT",
+    "question": "El símbolo blanco B de una MT pertenece al alfabeto de ______ pero NO al alfabeto de ______.",
+    "correctAnswer": "cinta,entrada",
+    "alternativeAnswers": [
+      "Γ,Σ",
+      "gamma, sigma"
+    ],
+    "explanation": "B ∈ Γ (alfabeto de cinta) pero B ∉ Σ (alfabeto de entrada). La cinta incluye todos los símbolos del alfabeto de entrada más el blanco y posibles símbolos auxiliares.",
+    "hint": "👾 Γ = Σ + {B} + auxiliares. B ∈ Γ\\Σ."
+  },
+  {
+    "id": "u7_ms3",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Técnicas de diseño",
+    "question": "¿Cuáles de las siguientes son técnicas válidas de diseño para MTs? (Selecciona todas)",
+    "options": [
+      "Usar símbolos marcados (tildados) para recordar posiciones",
+      "Múltiples pasadas sobre la cinta para verificar condiciones complejas",
+      "Usar el estado para recordar información finita",
+      "Simular una pila usando parte de la cinta",
+      "Almacenar ilimitadas variables en estados"
+    ],
+    "correctAnswer": "Usar símbolos marcados (tildados) para recordar posiciones,Múltiples pasadas sobre la cinta para verificar condiciones complejas,Usar el estado para recordar información finita,Simular una pila usando parte de la cinta",
+    "explanation": "Las primeras cuatro son técnicas válidas. Los estados solo pueden almacenar información FINITA (hay un número fijo de estados). No se pueden almacenar variables ilimitadas en estados.",
+    "hint": "👾 La información infinita va en la cinta. Los estados guardan info finita."
+  },
+  {
+    "id": "u7_mc9",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Máquina de Turing Universal",
+    "question": "¿Cuál es la representación de entrada para la MTU cuando queremos simular MT M sobre la cadena '01'?",
+    "options": [
+      "⟨M, 01⟩ (codificación de M seguida de la cadena 01)",
+      "M · 01 (concatenación directa)",
+      "Solo ⟨M⟩ (la cadena está implícita)",
+      "01⟨M⟩ (la cadena primero, luego la MT)"
+    ],
+    "correctAnswer": "⟨M, 01⟩ (codificación de M seguida de la cadena 01)",
+    "explanation": "La MTU recibe ⟨M, w⟩ donde ⟨M⟩ es la codificación (descripción formal) de M y w es la cadena de entrada. La notación ⟨M, w⟩ representa esta codificación combinada.",
+    "hint": "👾 MTU: entrada = ⟨descripción de MT, cadena de entrada⟩."
+  },
+  {
+    "id": "u7_cl3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "easy",
+    "topic": "Cómputo de MT",
+    "question": "Para cada lenguaje, clasifica si una MT para siempre o puede hacer bucle al procesar cadenas.",
+    "categories": [
+      "MT siempre para",
+      "MT puede hacer bucle"
+    ],
+    "items": [
+      {
+        "text": "Todo lenguaje regular (AFD → MT)",
+        "category": "MT siempre para"
+      },
+      {
+        "text": "A_TM (lenguaje de aceptación universal)",
+        "category": "MT puede hacer bucle"
+      },
+      {
+        "text": "Todo lenguaje independiente del contexto",
+        "category": "MT siempre para"
+      },
+      {
+        "text": "HALT_TM (problema de la parada)",
+        "category": "MT puede hacer bucle"
+      }
+    ],
+    "correctAnswer": "Todo lenguaje regular (AFD → MT):MT siempre para,A_TM (lenguaje de aceptación universal):MT puede hacer bucle,Todo lenguaje independiente del contexto:MT siempre para,HALT_TM (problema de la parada):MT puede hacer bucle",
+    "explanation": "AFD y APD siempre paran → sus lenguajes son decidibles. A_TM y HALT_TM tienen reconocedores que pueden hacer bucle (indecidibles).",
+    "hint": "👾 Regular/LIC = siempre para. Lenguajes de MTs generales = puede hacer bucle."
+  },
+  {
+    "id": "u7_p7",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Variantes de MT",
+    "question": "Una MT no determinista puede simularse por una MT determinista con costo exponencial en ______.",
+    "correctAnswer": "tiempo",
+    "alternativeAnswers": [
+      "en tiempo",
+      "el tiempo"
+    ],
+    "explanation": "La MTND puede tener exponencialmente más caminos de cómputo que la MT determinista. La simulación determinista (típicamente BFS sobre todos los caminos posibles) puede tardar tiempo exponencial respecto a la MT no determinista.",
+    "hint": "👾 MTND → MTD: overhead exponencial en tiempo. Misma clase de lenguajes."
+  },
+  {
+    "id": "u7_ext_t1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Definición formal de MT",
+    "question": "La 7-tupla de la MT es M=(Q,Σ,Γ,δ,q₀,B,F). ¿Por qué B ∉ Σ?",
+    "options": [
+      "B es el símbolo blanco de la cinta, que representa celdas vacías; no puede estar en la entrada",
+      "B es el estado de aceptación",
+      "B es el símbolo inicial de la pila",
+      "B es la función de transición"
+    ],
+    "correctAnswer": "B es el símbolo blanco de la cinta, que representa celdas vacías; no puede estar en la entrada",
+    "explanation": "B (blanco) representa una celda vacía de la cinta. Si B estuviera en Σ, no podríamos distinguir entre 'celda vacía' y 'celda con el símbolo B de la entrada'. Por eso B ∈ Γ\\Σ.",
+    "hint": "👾 B ∈ Γ\\Σ. Separar 'entrada' de 'vacío' de cinta."
+  },
+  {
+    "id": "u7_ext_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Cómputo de MT",
+    "question": "Una MT puede rechazar una cadena de dos formas: llegando a un estado de rechazo explícito, o entrando en bucle infinito.",
+    "correctAnswer": "false",
+    "explanation": "El rechazo EXPLÍCITO ocurre al llegar a q_rechaza (o cuando δ no está definida). El bucle infinito es un TERCER comportamiento: la MT no acepta ni rechaza, simplemente no para. Un decididor siempre para (acepta O rechaza, sin bucles).",
+    "hint": "👾 Tres comportamientos: acepta, rechaza, bucle. Bucle ≠ rechazo."
+  },
+  {
+    "id": "u7_ext_t3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Técnicas de diseño",
+    "question": "¿Qué es el 'marcado iterativo' y para qué se usa en el diseño de MTs?",
+    "correctAnswer": "El marcado iterativo consiste en reemplazar iterativamente los símbolos de la cinta con versiones 'tildadas' (ã, b̃, etc.) para llevar cuenta de lo ya procesado. Se usa para: (1) reconocer {aⁿbⁿcⁿ}, (2) verificar que todos los grupos sean iguales, (3) implementar comparaciones entre secciones de la cinta.",
+    "explanation": "En cada pasada: marcar un símbolo de cada grupo. Si se pueden marcar todos simultáneamente un número igual de veces, los grupos tienen el mismo tamaño.",
+    "hint": "👾 Marcado iterativo = 'tildar' símbolos para contar y comparar grupos."
+  },
+  {
+    "id": "u7_ext_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Variantes de MT",
+    "question": "¿Cuál de las siguientes variantes de MT tiene MENOS poder computacional que la MT estándar?",
+    "options": [
+      "MT de solo lectura (no puede escribir en la cinta)",
+      "MT multicinta",
+      "MT no determinista",
+      "MT bidireccional"
+    ],
+    "correctAnswer": "MT de solo lectura (no puede escribir en la cinta)",
+    "explanation": "Una MT de solo lectura es equivalente a un AFD: puede reconocer solo lenguajes regulares. Las otras variantes son todas equivalentes a la MT estándar.",
+    "hint": "👾 MT de solo lectura = AFD = solo regulares. Menos poderosa."
+  },
+  {
+    "id": "u7_ext_t5",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Aceptación y rechazo",
+    "question": "Una MT 'decidora' (decider) siempre termina su cómputo, ya sea aceptando o rechazando.",
+    "correctAnswer": "true",
+    "explanation": "Por definición, un decididor es una MT que siempre para (en estado de aceptación o rechazo) para toda entrada. Nunca entra en bucle infinito. Los lenguajes para los que existe un decididor se llaman decidibles.",
+    "hint": "👾 Decididor = siempre para. Reconocedor = puede hacer bucle."
+  },
+  {
+    "id": "u7_ext_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Máquina de Turing Universal",
+    "question": "¿Cuál es la entrada de la Máquina de Turing Universal (MTU)?",
+    "options": [
+      "⟨M, w⟩: la codificación de la MT M seguida de la cadena de entrada w",
+      "Solo ⟨M⟩: la descripción de la MT",
+      "Solo w: la cadena a procesar",
+      "Un programa en Python que simula M"
+    ],
+    "correctAnswer": "⟨M, w⟩: la codificación de la MT M seguida de la cadena de entrada w",
+    "explanation": "La MTU toma como entrada la DESCRIPCIÓN de la MT M (su tabla de transición codificada) y la cadena w. Luego simula M sobre w. Esto es la base teórica de los computadores modernos.",
+    "hint": "👾 MTU(⟨M⟩, w) = M(w). Programa + datos juntos."
+  },
+  {
+    "id": "u7_ext_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Equivalencia de variantes",
+    "question": "Una MT con 2 cintas puede reconocer lenguajes que una MT de 1 cinta no puede.",
+    "correctAnswer": "false",
+    "explanation": "Falso. Toda MT multicinta puede simularse por una MT unicinta con un overhead de tiempo cuadrático. Son equivalentes en poder (reconocen la misma clase de lenguajes).",
+    "hint": "👾 k cintas ↔ 1 cinta: mismo poder, diferente eficiencia."
+  },
+  {
+    "id": "u7_ext_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Configuraciones de MT",
+    "question": "En la notación de configuración αqβ, la cabeza lectora de la MT está posicionada en:",
+    "options": [
+      "El primer símbolo de β",
+      "El último símbolo de α",
+      "El símbolo q",
+      "Una posición aleatoria de la cinta"
+    ],
+    "correctAnswer": "El primer símbolo de β",
+    "explanation": "En αqβ: α es lo que está a la izquierda de la cabeza, q es el estado actual, y β es el contenido desde la posición actual de la cabeza (el primer símbolo de β es el que la cabeza LEE ahora).",
+    "hint": "👾 αqβ: cabeza en primer símbolo de β. α está a la izquierda."
+  },
+  {
+    "id": "u7_ext_t9",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Tesis de Church-Turing",
+    "question": "¿Qué afirma la Tesis de Church-Turing?",
+    "correctAnswer": "La Tesis de Church-Turing afirma que todo proceso de cómputo efectivo (algoritmo) puede ser simulado por una Máquina de Turing. Es una TESIS (no un teorema demostrable), aceptada universalmente. Implica que Python, C, Java, etc. tienen exactamente el mismo poder que una MT (todos son Turing-completos).",
+    "explanation": "La tesis justifica usar pseudocódigo en argumentos de computabilidad: si podemos describir un algoritmo, una MT puede ejecutarlo.",
+    "hint": "👾 Church-Turing: todo algoritmo = alguna MT. Tesis filosófica aceptada."
+  },
+  {
+    "id": "u7_ext_t10",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Aceptación y rechazo",
+    "question": "Relaciona cada término con su definición correcta.",
+    "pairs": {
+      "Lenguaje Turing-reconocible": "Existe una MT que acepta todas las cadenas del lenguaje (puede hacer bucle en rechazo)",
+      "Lenguaje decidible": "Existe una MT que siempre para y acepta exactamente las cadenas del lenguaje",
+      "MT decidora": "MT que siempre para para toda entrada",
+      "Bucle infinito": "La MT nunca llega a un estado de aceptación ni de rechazo"
+    },
+    "correctAnswer": "",
+    "explanation": "La distinción decidible/T-reconocible es fundamental en teoría de computabilidad.",
+    "hint": "👾 Decidible = siempre para. T-reconocible = para en aceptación."
+  },
+  {
+    "id": "u7_ext_t11",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Modelo de cinta infinita",
+    "question": "¿Cuáles de las siguientes afirmaciones sobre la cinta de la MT son correctas? (Selecciona todas)",
+    "options": [
+      "La cinta es potencialmente infinita hacia la derecha",
+      "La cabeza puede moverse izquierda o derecha",
+      "La cinta puede leer Y escribir en cualquier celda",
+      "La cinta tiene un número fijo de celdas igual a la longitud de la entrada",
+      "Las celdas vacías contienen el símbolo B (blanco)"
+    ],
+    "correctAnswer": "La cinta es potencialmente infinita hacia la derecha,La cabeza puede moverse izquierda o derecha,La cinta puede leer Y escribir en cualquier celda,Las celdas vacías contienen el símbolo B (blanco)",
+    "explanation": "La cinta es infinita (a la derecha), la cabeza se mueve bidireccionalmente, puede leer y escribir. La 'longitud fija' es falsa: la cinta se extiende según sea necesario.",
+    "hint": "👾 Cinta = infinita, bidireccional, lectura-escritura, blancos."
+  },
+  {
+    "id": "u7_ext_t12",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Técnicas de diseño",
+    "question": "Una MT puede simular una pila usando parte de su cinta (lo que muestra que las MT son más poderosas que los APDs).",
+    "correctAnswer": "true",
+    "explanation": "Sí. La MT puede usar una sección de su cinta como pila: empujar = escribir en la posición actual y avanzar derecha; sacar = retroceder y leer. Esto permite simular APDs, pero las MT pueden hacer MUCHO más que eso.",
+    "hint": "👾 MT ⊃ APD: la MT puede simular la pila del APD y más."
+  },
+  {
+    "id": "u7_ext_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Traza de MT",
+    "question": "MT: δ(q₀,a)=(q₀,b,R) y δ(q₀,B)=(q_acepta,B,R). Después de procesar 'aa', la cinta contiene ______.",
+    "correctAnswer": "bb",
+    "alternativeAnswers": [
+      "b b",
+      "bb(B)"
+    ],
+    "explanation": "La MT reemplaza cada 'a' por 'b' moviéndose a la derecha: q₀a→q₀b, q₀a→q₀b, q₀B→acepta. Cinta final: 'bb'.",
+    "hint": "👾 La MT hace un search-replace: a→b."
+  },
+  {
+    "id": "u7_ext_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Diseño de MT paso a paso",
+    "question": "Para la MT que reconoce {aⁿbⁿcⁿ | n≥0} usando marcado iterativo, en cada pasada la MT marca una ______, una ______ y una ______ (respectivamente).",
+    "correctAnswer": "a,b,c",
+    "alternativeAnswers": [
+      "a, b, c",
+      "'a', 'b', 'c'"
+    ],
+    "explanation": "En cada pasada del algoritmo de marcado iterativo, la MT: (1) marca la primera 'a' sin marcar, (2) busca y marca la primera 'b' sin marcar, (3) busca y marca la primera 'c' sin marcar. Repite hasta que no quedan sin marcar.",
+    "hint": "👾 Una 'a', una 'b', una 'c' por pasada. n pasadas para {aⁿbⁿcⁿ}."
+  },
+  {
+    "id": "u7_ext_p3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Aceptación y rechazo",
+    "question": "Clasifica cada lenguaje según si es decidible o solo Turing-reconocible.",
+    "categories": [
+      "Decidible",
+      "Solo T-Reconocible (indecidible)"
+    ],
+    "items": [
+      {
+        "text": "Todo lenguaje regular",
+        "category": "Decidible"
+      },
+      {
+        "text": "A_TM = {⟨M,w⟩ | M acepta w}",
+        "category": "Solo T-Reconocible (indecidible)"
+      },
+      {
+        "text": "Todo lenguaje LIC",
+        "category": "Decidible"
+      },
+      {
+        "text": "HALT_TM = {⟨M,w⟩ | M para sobre w}",
+        "category": "Solo T-Reconocible (indecidible)"
+      },
+      {
+        "text": "{aⁿbⁿcⁿ | n≥0}",
+        "category": "Decidible"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Regular y LIC: siempre decidibles (AFD/APD siempre paran). A_TM y HALT_TM: T-reconocibles pero no decidibles (pueden hacer bucle).",
+    "hint": "👾 Regular, LIC = decidible. A_TM, HALT_TM = solo T-reconocible."
+  },
+  {
+    "id": "u7_ext_p4",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "MT para sumar",
+    "question": "MT suma unaria (entrada 1ᵐ01ⁿ, resultado 1^(m+n)). Traza '101' (1+1=2).",
+    "steps": [
+      {
+        "label": "Leer '1': no cambiar",
+        "value": "q₀ lee '1', avanza"
+      },
+      {
+        "label": "Leer '0': escribir '1' (unir grupos)",
+        "value": "q₁ lee '0', escribe '1', avanza"
+      },
+      {
+        "label": "Leer '1': no cambiar, avanzar al final",
+        "value": "q₁ lee '1', avanza"
+      },
+      {
+        "label": "Leer B: retroceder al último '1'",
+        "value": "q₂: retroceder"
+      },
+      {
+        "label": "Borrar el último '1' (compensar)",
+        "value": "q₂ borra '1' → cinta = '11'"
+      }
+    ],
+    "correctAnswer": "11 (= 2 en unario)",
+    "explanation": "La suma unaria convierte el '0' separador en '1' (uniendo los grupos) y borra un '1' al final (compensando). 1+1 = '11' = 2.",
+    "hint": "👾 Suma: unir con '1', borrar el exceso. Resultado 1^(m+n)."
+  },
+  {
+    "id": "u7_ext_p5",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Variantes de MT",
+    "question": "¿Cuáles variantes de MT son computacionalmente equivalentes a la MT estándar? (Selecciona todas)",
+    "options": [
+      "MT multicinta (k cintas)",
+      "MT no determinista",
+      "MT bidireccional (cinta infinita en ambas direcciones)",
+      "MT de solo lectura",
+      "Cálculo lambda de Church",
+      "MT con stack (equivalente a APD)"
+    ],
+    "correctAnswer": "MT multicinta (k cintas),MT no determinista,MT bidireccional (cinta infinita en ambas direcciones),Cálculo lambda de Church",
+    "explanation": "Equivalentes: multicinta, no determinista, bidireccional, cálculo lambda (Turing-completos). No equivalentes: solo lectura (=AFD) y MT con stack (=APD), ambos menos poderosos.",
+    "hint": "👾 Turing-completo = equivalente a MT. Solo lectura = AFD. Con stack = APD."
+  },
+  {
+    "id": "u7_ext_p6",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Diseño de MT paso a paso",
+    "question": "Ordena los pasos de la MT que reconoce {aⁿbⁿ | n≥0}.",
+    "dragItems": [
+      "Si la cinta está vacía (solo B), aceptar.",
+      "Marcar la primera 'a' no marcada (→ Ã), mover a la derecha.",
+      "Buscar la primera 'b' no marcada, marcarla (→ B̃), volver al inicio.",
+      "Si no hay 'a' sin marcar pero sí 'b' sin marcar: rechazar.",
+      "Si no hay ni 'a' ni 'b' sin marcar: aceptar."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "El algoritmo alterna entre marcar una 'a' y una 'b'. Si se desbalancean, rechaza; si se agotan simultáneamente, acepta.",
+    "hint": "👾 Marcar un par (a,b) por iteración. Al final, verificar balance."
+  },
+  {
+    "id": "u7_ext_p7",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Configuraciones de MT",
+    "question": "En la configuración '10q₁11', la MT está en estado q₁ y el símbolo que ESTÁ LEYENDO la cabeza es ______.",
+    "correctAnswer": "1",
+    "alternativeAnswers": [
+      "'1'"
+    ],
+    "explanation": "En la notación αqβ, α='10' (a la izquierda de la cabeza), q=q₁ (estado actual), β='11'. El primer símbolo de β = '1' es lo que la cabeza está leyendo.",
+    "hint": "👾 αqβ: cabeza en el primer símbolo de β."
+  },
+  {
+    "id": "u7_ext_p8",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Diseño de MT paso a paso",
+    "question": "La MT para reconocer {aⁿbⁿcⁿ} necesita al menos 2 pasadas completas sobre la cinta para un input de longitud 3n.",
+    "correctAnswer": "true",
+    "explanation": "En el marcado iterativo, se necesita 1 pasada para cada par (a,b,c). Con n elementos por grupo, se hacen n pasadas. Para longitud 3n, se hacen n pasadas, cada una de longitud O(3n). n≥2 para n≥2.",
+    "hint": "👾 n pasadas para aⁿbⁿcⁿ. Mínimo 2 si n≥2."
+  },
+  {
+    "id": "u7_ext_p9",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Técnicas de diseño",
+    "question": "Una MT para decidir si una cadena binaria es un número primo: ¿cuál es la complejidad de la estrategia más simple?",
+    "options": [
+      "Exponencial en la longitud de la entrada (verificar todos los divisores)",
+      "Polinomial siempre",
+      "Lineal en el número representado",
+      "O(1) constante"
+    ],
+    "correctAnswer": "Exponencial en la longitud de la entrada (verificar todos los divisores)",
+    "explanation": "El número representado en n bits puede ser hasta 2ⁿ. Verificar todos los divisores hasta √N requiere O(√N) = O(2^(n/2)) pasos, que es EXPONENCIAL en la longitud de la entrada n. (Existe el algoritmo AKS polinomial, pero es mucho más complejo.)",
+    "hint": "👾 n bits → número hasta 2ⁿ. Verificar divisores hasta √N = O(2^(n/2)) = exponencial en n."
+  },
+  {
+    "id": "u7_ext_p10",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Equivalencia de variantes",
+    "question": "Si una MT multicinta con 2 cintas resuelve un problema en tiempo O(n), la MT unicinta equivalente lo resuelve en tiempo O(n______) en el peor caso.",
+    "correctAnswer": "²",
+    "alternativeAnswers": [
+      "cuadrado",
+      "2",
+      "n^2",
+      "n al cuadrado"
+    ],
+    "explanation": "La simulación de k cintas en 1 cinta introduce un overhead de O(n): cada paso de la k-cinta requiere recorrer la cinta unicinta de punta a punta. Total: O(n) × O(n) = O(n²).",
+    "hint": "👾 k cintas→1 cinta: cada paso cuesta O(n) → total O(n²) si era O(n)."
+  },
+  {
+    "id": "u7_ext_p11",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Configuraciones de MT",
+    "question": "Clasifica cada configuración de MT como INICIAL, INTERMEDIA, o FINAL (aceptación/rechazo).",
+    "categories": [
+      "Configuración inicial",
+      "Configuración intermedia",
+      "Configuración final"
+    ],
+    "items": [
+      {
+        "text": "(q₀, w, B) — estado inicial leyendo la entrada completa",
+        "category": "Configuración inicial"
+      },
+      {
+        "text": "(q₁, 01, ABA) — estado intermedio con cinta modificada",
+        "category": "Configuración intermedia"
+      },
+      {
+        "text": "(q_acepta, B, B) — estado de aceptación con cinta vacía",
+        "category": "Configuración final"
+      },
+      {
+        "text": "(q_rechaza, 01, 01) — estado de rechazo",
+        "category": "Configuración final"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "La configuración inicial es (q₀, w, B). Las finales son estados de aceptación o rechazo. Las demás son intermedias.",
+    "hint": "👾 Inicial = q₀ + entrada completa. Final = q_acepta o q_rechaza."
+  },
+  {
+    "id": "u7_ext_p12",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Modelo de cinta infinita",
+    "question": "Una MT con cinta bidireccional (infinita en ambas direcciones) es equivalente a una MT con cinta unidireccional (infinita solo hacia la derecha).",
+    "correctAnswer": "true",
+    "explanation": "La equivalencia se demuestra codificando la cinta bidireccional en dos pistas de la cinta unidireccional: una pista para el contenido a la derecha del inicio y otra para el contenido a la izquierda.",
+    "hint": "👾 Bidireccional ↔ unidireccional con 2 pistas. Mismo poder."
+  },
+  {
+    "id": "u7_r01",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Definición formal de MT",
+    "question": "En la MT M=(Q,Σ,Γ,δ,q₀,B,F), ¿cuántos elementos puede tener el conjunto F de estados de aceptación en una MT decidora?",
+    "options": [
+      "Cualquier número ≥ 1 (al menos un estado de aceptación)",
+      "Exactamente 1",
+      "Ninguno (F=∅)",
+      "Exactamente 2 (uno de aceptación y uno de rechazo)"
+    ],
+    "correctAnswer": "Cualquier número ≥ 1 (al menos un estado de aceptación)",
+    "explanation": "Una MT típica tiene q_acepta y q_rechaza como estados especiales de parada. F puede contener solo {q_acepta}. Puede tener más estados de aceptación, pero en práctica se usa uno.",
+    "hint": "👾 MT decidora: al menos q_acepta y q_rechaza. F={q_acepta} es lo típico."
+  },
+  {
+    "id": "u7_r02",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Cómputo de MT",
+    "question": "Una MT que siempre se mueve a la derecha y nunca escribe es equivalente a un AFD.",
+    "correctAnswer": "true",
+    "explanation": "Una MT de solo lectura (que no escribe y siempre avanza a la derecha) solo puede leer la entrada una vez, igual que un AFD. Su poder es equivalente al de un AFD (reconoce solo lenguajes regulares).",
+    "hint": "👾 MT solo-lectura, solo-derecha = AFD. Mismo poder."
+  },
+  {
+    "id": "u7_r03",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Técnicas de diseño",
+    "question": "¿Qué es una 'MT con subrutinas' y cómo se implementa?",
+    "correctAnswer": "Una MT puede 'llamar' a otra MT como subrutina: al terminar la subrutina, el control regresa a la MT principal. Se implementa marcando en la cinta el punto de retorno (o usando una segunda cinta para el 'stack de llamadas'). Permite diseño modular de MTs complejas.",
+    "explanation": "Las subrutinas en MTs son análogas a las funciones en programación. Justificadas por la Tesis de Church-Turing.",
+    "hint": "👾 MT + subrutinas = programación modular. Mismo poder, más legible."
+  },
+  {
+    "id": "u7_r04",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Traza de MT",
+    "question": "MT: δ(q₀,a)=(q₀,X,R), δ(q₀,B)=(q_acepta,B,R). Procesando 'aaa', la cinta queda con el contenido ______.",
+    "correctAnswer": "XXX",
+    "alternativeAnswers": [
+      "X,X,X",
+      "X X X",
+      "XXX(B)"
+    ],
+    "explanation": "La MT reemplaza cada 'a' por 'X' moviéndose a la derecha. Para 'aaa': a→X, a→X, a→X, B→acepta. Cinta final: 'XXX'.",
+    "hint": "👾 Sustitución a→X: tres a's → tres X's."
+  },
+  {
+    "id": "u7_r05",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Variantes de MT",
+    "question": "Una MT no determinista (MTN) siempre para para una entrada w si y solo si:",
+    "options": [
+      "Todos los caminos de cómputo paran para esa entrada",
+      "Al menos un camino de cómputo para",
+      "El cómputo es lineal (sin bifurcaciones)",
+      "La cinta no se escribe durante el cómputo"
+    ],
+    "correctAnswer": "Al menos un camino de cómputo para",
+    "explanation": "La MTN acepta w si EXISTE algún camino de aceptación. 'Siempre para' en el sentido de la MTN es más complejo: la MTN para si para algún camino termina (aceptando o rechazando) — distinción relevante para decidibilidad.",
+    "hint": "👾 MTN acepta: ∃ camino aceptador. Similar a AFN (existencial)."
+  },
+  {
+    "id": "u7_r06",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Variantes de MT",
+    "question": "Clasifica cada variante de MT como 'Equivalente a MT estándar' o 'Menos poderosa que MT estándar'.",
+    "categories": [
+      "Equivalente a MT estándar",
+      "Menos poderosa"
+    ],
+    "items": [
+      {
+        "text": "MT de 2 cintas",
+        "category": "Equivalente a MT estándar"
+      },
+      {
+        "text": "MT de solo lectura (no escribe)",
+        "category": "Menos poderosa"
+      },
+      {
+        "text": "MT no determinista",
+        "category": "Equivalente a MT estándar"
+      },
+      {
+        "text": "MT con pila en lugar de cinta",
+        "category": "Menos poderosa"
+      },
+      {
+        "text": "MT bidireccional (cinta infinita en ambos lados)",
+        "category": "Equivalente a MT estándar"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "MT de solo lectura = AFD; MT con pila = APD. Ambas son menos poderosas. Multicinta, no-det, bidireccional = equivalentes.",
+    "hint": "👾 Menos poderosas: solo-lectura=AFD, con-pila=APD. El resto = equivalentes."
+  },
+  {
+    "id": "u7_r07",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Aceptación y rechazo",
+    "question": "Una MT M reconoce un lenguaje L si y solo si M acepta exactamente las cadenas de L. ¿Qué puede hacer M con las cadenas que NO están en L?",
+    "options": [
+      "Rechazarlas O entrar en bucle infinito",
+      "Siempre rechazarlas explícitamente",
+      "Siempre aceptarlas",
+      "Nada (M no procesa cadenas fuera de L)"
+    ],
+    "correctAnswer": "Rechazarlas O entrar en bucle infinito",
+    "explanation": "Un reconocedor (no decididor) puede: rechazar explícitamente (estado q_rechaza) o hacer bucle infinito para cadenas fuera de L. Solo el decididor garantiza siempre parar.",
+    "hint": "👾 Reconocedor: acepta L; rechaza o bucle para ∉L. Decididor: siempre para."
+  },
+  {
+    "id": "u7_r08",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Aceptación y rechazo",
+    "question": "Una MT que siempre para (acepta o rechaza) para toda entrada se llama ______.",
+    "correctAnswer": "decidora",
+    "alternativeAnswers": [
+      "decididor",
+      "decider",
+      "MT decidora"
+    ],
+    "explanation": "Una MT decidora (o decididor) siempre termina su cómputo. Los lenguajes para los que existe un decididor se llaman decidibles o recursivos.",
+    "hint": "👾 Siempre para = decididor (decider). Lenguaje = decidible."
+  },
+  {
+    "id": "u7_r09",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Diseño de MT paso a paso",
+    "question": "Ordena los pasos de la MT que decide si una cadena binaria es un palíndromo.",
+    "dragItems": [
+      "Si la cinta tiene 0 o 1 símbolo (sin contar B), aceptar.",
+      "Leer y marcar el primer símbolo (recordar si es 0 o 1).",
+      "Mover la cabeza al final de la cadena (al último símbolo no marcado).",
+      "Si el último símbolo coincide con el primero, marcarlo y volver al inicio.",
+      "Si no coincide, rechazar.",
+      "Repetir desde el paso 2 con la subcadena interior."
+    ],
+    "correctAnswer": "0,1,2,3,4,5",
+    "explanation": "El algoritmo: comparar extremos → marcar → reducir. Si en algún momento los extremos no coinciden → rechazar. Si la cadena se vacía → aceptar.",
+    "hint": "👾 Palíndromo: comparar primer y último, marcarlos, repetir con el interior."
+  },
+  {
+    "id": "u7_r10",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Configuraciones de MT",
+    "question": "Dos configuraciones (q₁, w₁) ⊢* (q₂, w₂) indica que la MT puede llegar de la primera a la segunda en CERO O MÁS pasos.",
+    "correctAnswer": "true",
+    "explanation": "⊢* es la clausura reflexivo-transitiva de ⊢ (un paso). Por tanto ⊢* incluye 0 pasos (la misma configuración) y cualquier número de pasos.",
+    "hint": "👾 ⊢* = cero o más pasos (reflexivo-transitivo)."
+  },
+  {
+    "id": "u7_r11",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Máquina de Turing Universal",
+    "question": "¿Por qué la existencia de la MTU (Máquina de Turing Universal) es tan importante en computación teórica?",
+    "options": [
+      "Demuestra que existe un único dispositivo que puede simular cualquier computación",
+      "Demuestra que todos los lenguajes son decidibles",
+      "Demuestra que P=NP",
+      "Demuestra que los AFDs son equivalentes a las MTs"
+    ],
+    "correctAnswer": "Demuestra que existe un único dispositivo que puede simular cualquier computación",
+    "explanation": "La MTU es el fundamento teórico de las computadoras de propósito general: una sola máquina (con el programa adecuado) puede realizar cualquier computación. El 'programa' es la descripción ⟨M⟩ y los 'datos' son w.",
+    "hint": "👾 MTU = computadora de propósito general teórica. Un dispositivo, cualquier computación."
+  },
+  {
+    "id": "u7_r12",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Técnicas de diseño",
+    "question": "MT para {aⁿbⁿ}: traza la primera iteración del marcado para 'aabb'.",
+    "steps": [
+      {
+        "label": "Configuración inicial: leer 'a'",
+        "value": "(q₀, aabb, pos=0)"
+      },
+      {
+        "label": "Marcar primera 'a' con X, ir a estado q₁",
+        "value": "(q₁, Xabb, pos=1) — busca b"
+      },
+      {
+        "label": "Avanzar sobre las a's (sin marcar)",
+        "value": "(q₁, Xabb, pos=1→2) — ver 'b'"
+      },
+      {
+        "label": "Marcar primera 'b' con Y, regresar a inicio",
+        "value": "(q₂, XaYb, pos=regresar)"
+      },
+      {
+        "label": "Regresar al inicio para segunda iteración",
+        "value": "(q₀, XaYb, pos=0)"
+      }
+    ],
+    "correctAnswer": "XaYb con una 'a' y una 'b' marcadas",
+    "explanation": "Primera pasada: marcar una 'a' (→X) y una 'b' (→Y). La cinta queda 'XaYb'. Falta segunda pasada para marcar 'a' y 'b' restantes.",
+    "hint": "👾 Primera iteración: X marca primera a, Y marca primera b. Resta: 'XaYb'."
+  },
+  {
+    "id": "u7_r13",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Modelo de cinta infinita",
+    "question": "La cinta de la MT tiene un extremo izquierdo definido (no puede moverse más a la izquierda del inicio).",
+    "correctAnswer": "false",
+    "explanation": "La cinta estándar es infinita hacia la DERECHA pero tiene un extremo izquierdo. La cabeza no puede moverse a la izquierda del inicio (posición 0). Sin embargo, la variante bidireccional (infinita en ambas direcciones) es equivalente.",
+    "hint": "👾 Cinta estándar: infinita a la derecha, límite a la izquierda. Variante bidireccional es equivalente."
+  },
+  {
+    "id": "u7_r14",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Cómputo de MT",
+    "question": "¿Cuáles de los siguientes son posibles comportamientos de una MT sobre una entrada w? (Selecciona todos)",
+    "options": [
+      "Aceptar w (llegar a q_acepta)",
+      "Rechazar w (llegar a q_rechaza)",
+      "Entrar en bucle infinito (nunca parar)",
+      "Explotar (error fatal)",
+      "Requerir más memoria de la disponible en la cinta"
+    ],
+    "correctAnswer": "Aceptar w (llegar a q_acepta),Rechazar w (llegar a q_rechaza),Entrar en bucle infinito (nunca parar)",
+    "explanation": "Los tres comportamientos posibles son: aceptar, rechazar (explícito), o bucle infinito. 'Explotar' y 'quedarse sin memoria' no aplican: la cinta es infinita y el modelo es matemático.",
+    "hint": "👾 Tres comportamientos: acepta, rechaza, bucle. Nada más en el modelo."
+  },
+  {
+    "id": "u7_r15",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Equivalencia de variantes",
+    "question": "Al simular una MT multicinta (k cintas) en una MT de una cinta, ¿cómo se organizan las k cintas en la cinta única?",
+    "options": [
+      "Se intercalan las k cintas usando k 'pistas' separadas por marcadores especiales",
+      "Se concatenan una tras otra al inicio",
+      "Se codifican en binario",
+      "Se almacenan en estados adicionales"
+    ],
+    "correctAnswer": "Se intercalan las k cintas usando k 'pistas' separadas por marcadores especiales",
+    "explanation": "La simulación usa 2k pistas: k para el contenido de cada cinta y k para la posición de la cabeza de cada cinta. El símbolo de cada posición es una tupla de los k símbolos de las k cintas.",
+    "hint": "👾 k cintas → 2k pistas intercaladas. Marcadores especiales separan las secciones."
+  },
+  {
+    "id": "u7_r16",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Tesis de Church-Turing",
+    "question": "La Tesis de Church-Turing no es un teorema matemático demostrable, sino una ______.",
+    "correctAnswer": "tesis",
+    "alternativeAnswers": [
+      "hipótesis",
+      "conjetura",
+      "tesis filosófica",
+      "suposición ampliamente aceptada"
+    ],
+    "explanation": "La Tesis de Church-Turing es una TESIS (no un teorema) porque establece una equivalencia entre un concepto matemático (MT) y un concepto intuitivo (proceso de cómputo efectivo), que no puede formalizarse completamente.",
+    "hint": "👾 Tesis = no demostrable formalmente, pero universalmente aceptada."
+  },
+  {
+    "id": "u7_patch_01",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Traza de MT",
+    "question": "En la traza de una MT, una configuración se representa como uqv donde:",
+    "options": [
+      "u es la entrada, q el estado, v el alfabeto",
+      "u es la cinta a la izquierda del cabezal, q el estado actual, v la cinta desde el cabezal hacia la derecha",
+      "q es el símbolo leído, u y v son estados",
+      "u y v son estados y q es el símbolo"
+    ],
+    "correctAnswer": "u es la cinta a la izquierda del cabezal, q el estado actual, v la cinta desde el cabezal hacia la derecha",
+    "explanation": "La configuración uqv indica que el cabezal está en el primer símbolo de v, el estado es q, y u es lo que hay a la izquierda."
+  },
+  {
+    "id": "u7_patch_02",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Diseño básico de MT",
+    "question": "Una MT que computa f(n) = n+1 en unario (representado como 1ⁿ) simplemente agrega un '1' al final de la cinta.",
+    "correctAnswer": "true",
+    "explanation": "En unario, n se representa como n unos. Sumar 1 es agregar otro '1' al final."
+  },
+  {
+    "id": "u7_patch_03",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Traza de MT",
+    "question": "Dada una MT con δ(q₀,a)=(q₁,b,R), la configuración q₀abb evoluciona a:",
+    "options": [
+      "q₁abb",
+      "bq₁bb",
+      "bq₁b",
+      "aq₁bb"
+    ],
+    "correctAnswer": "bq₁bb",
+    "explanation": "Se reemplaza la 'a' bajo el cabezal por 'b', se transita a q₁, y el cabezal se mueve a la derecha: bq₁bb."
+  },
+  {
+    "id": "u7_patch_04",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Diseño básico de MT",
+    "question": "Una MT que decide si una cadena sobre {a,b} tiene longitud par puede usar el siguiente enfoque: alternar entre estados 'par' e 'impar' leyendo de izquierda a derecha, aceptando si al llegar al ___ se está en el estado 'par'.",
+    "correctAnswer": "blanco (fin de cinta)",
+    "explanation": "Se empieza en estado 'par' (longitud 0 = par). Cada símbolo alterna el estado. Al llegar al blanco, si el estado es 'par', acepta."
+  },
+  {
+    "id": "u7_patch_05",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "MT multicinta",
+    "question": "¿Cuál es la principal ventaja práctica de las MT multicinta sobre las MT de una sola cinta?",
+    "options": [
+      "Reconocen lenguajes más poderosos",
+      "Facilitan el diseño al separar funciones en cintas distintas (entrada, trabajo, salida)",
+      "Son más rápidas en todos los casos",
+      "Eliminan la necesidad de no-determinismo"
+    ],
+    "correctAnswer": "Facilitan el diseño al separar funciones en cintas distintas (entrada, trabajo, salida)",
+    "explanation": "En potencia son equivalentes a la MT de una cinta, pero la multicinta simplifica enormemente el diseño de algoritmos."
+  },
+  {
+    "id": "u7_patch_06",
+    "type": "trueOrFalse",
+    "category": "theoretical",
+    "difficulty": "hard",
+    "topic": "Máquina de Turing Universal",
+    "question": "La Máquina de Turing Universal (MTU) puede simular cualquier MT M sobre cualquier entrada w, recibiendo la codificación ⟨M,w⟩ como entrada.",
+    "correctAnswer": "true",
+    "explanation": "La MTU es la base teórica de la computación universal: interpreta la descripción de cualquier MT y simula su ejecución."
+  },
+  {
+    "id": "u7_patch_07",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Equivalencia de variantes",
+    "question": "¿Cuántas cintas necesita una MT de una sola cinta para simular una MT de k cintas?",
+    "options": [
+      "k",
+      "k+1",
+      "1",
+      "2k"
+    ],
+    "correctAnswer": "1",
+    "explanation": "Una sola cinta basta, codificando las k cintas separadas por marcadores especiales. La complejidad temporal aumenta cuadráticamente."
+  },
+  {
+    "id": "u7_patch_08",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Simulación de multicinta",
+    "question": "La simulación de una MT de 2 cintas en una MT de 1 cinta puede aumentar el tiempo de cómputo en un factor cuadrático en el peor caso.",
+    "correctAnswer": "true",
+    "explanation": "Simular un paso de la MT bicinta requiere recorrer toda la cinta codificada para encontrar los cabezales virtuales: O(n) por paso, con n pasos totales → O(n²)."
+  },
+  {
+    "id": "u7_patch_09",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Equivalencia de variantes",
+    "question": "Una MT no determinista (MTND) que acepta una entrada w en t pasos puede ser simulada por una MT determinista en:",
+    "options": [
+      "O(t) pasos",
+      "O(t²) pasos",
+      "O(bᵗ) pasos donde b es el branching factor",
+      "O(t log t) pasos"
+    ],
+    "correctAnswer": "O(bᵗ) pasos donde b es el branching factor",
+    "explanation": "La simulación explora el árbol de cómputos no deterministas (BFS). El árbol puede tener bᵗ nodos en el peor caso."
+  },
+  {
+    "id": "u7_patch_10",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Simulación de multicinta",
+    "question": "La simulación de una MT bidireccional (cinta infinita en ambas direcciones) en una MT unidireccional estándar requiere dos pistas en la cinta.",
+    "correctAnswer": "true",
+    "explanation": "Se usa una pista para la parte derecha de la cinta original y otra para la parte izquierda (invertida). Así se simula la bidireccionalidad con una cinta seminifinita."
+  },
+  {
+    "id": "u7_patch_11",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Equivalencia de variantes",
+    "question": "¿Cuál de las siguientes variantes de MT es estrictamente menos poderosa que la MT estándar?",
+    "options": [
+      "MT multicinta",
+      "MT no determinista",
+      "MT con cinta acotada (solo usa n celdas para entrada de longitud n)",
+      "MT bidireccional"
+    ],
+    "correctAnswer": "MT con cinta acotada (solo usa n celdas para entrada de longitud n)",
+    "explanation": "Una MT con cinta lineal acotada (LBA) puede no decidir todos los lenguajes decidibles, ya que la memoria es proporcional a la entrada. Las otras variantes son equivalentes a la MT estándar."
+  }
+]

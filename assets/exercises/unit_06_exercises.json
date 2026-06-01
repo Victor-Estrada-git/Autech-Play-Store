@@ -1,0 +1,1973 @@
+[
+  {
+    "id": "u6_fc1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definición de APD",
+    "question": "¿Cuáles son los componentes de la tupla formal de un Autómata con Pila (APD)?",
+    "correctAnswer": "M = (Q, Σ, Γ, δ, q₀, α₀, F) donde Q = estados, Σ = alfabeto de entrada, Γ = alfabeto de pila, δ = función de transición, q₀ = estado inicial, α₀ ∈ Γ = símbolo inicial de la pila, F ⊆ Q = estados de aceptación.",
+    "explanation": "El APD agrega una pila infinita al AFD. La función δ: Q×(Σ∪{λ})×Γ → P(Q×Γ*) lee un símbolo (o λ), consulta el tope de la pila y decide el siguiente estado y lo que escribe en la pila.",
+    "hint": "👽 La pila es la 'memoria extra' que le da poder a los APDs sobre los AFDs."
+  },
+  {
+    "id": "u6_t1",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Modos de aceptación",
+    "question": "Un APD puede aceptar por estado final o por pila vacía, y ambos modos son equivalentes en poder expresivo.",
+    "correctAnswer": "true",
+    "explanation": "Para todo APD que acepta por estado final existe uno equivalente que acepta por pila vacía, y viceversa. Ambos modos reconocen exactamente los Lenguajes Independientes del Contexto.",
+    "hint": "👽 Son dos convenciones distintas para el mismo poder de reconocimiento."
+  },
+  {
+    "id": "u6_t2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Operación de la pila",
+    "question": "En la notación de transición δ(q, a, A) = {(p, BC)}, ¿qué ocurre con la pila?",
+    "options": [
+      "Se saca A y se empuja BC (B queda en el tope)",
+      "Se empuja A encima de BC",
+      "Se reemplaza A por B; C queda debajo",
+      "Se vacía la pila y se escribe BC"
+    ],
+    "correctAnswer": "Se saca A y se empuja BC (B queda en el tope)",
+    "explanation": "La transición lee el símbolo 'a' de la entrada, saca (pop) el símbolo A del tope de la pila, y empuja (push) BC: primero C y luego B, de modo que B queda en el tope. Si BC = λ, simplemente se saca A.",
+    "hint": "👽 El tope de la pila en la notación BC es B (el primero listado de izquierda a derecha)."
+  },
+  {
+    "id": "u6_t3",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "APD determinista vs no determinista",
+    "question": "Los APDs deterministas (APDD) y no deterministas (APDN) tienen el mismo poder expresivo.",
+    "correctAnswer": "false",
+    "explanation": "A diferencia de los AFDs y AFNs, los APDs deterministas son MENOS poderosos que los no deterministas. Hay lenguajes LIC que solo pueden reconocerse con APDN. Por ejemplo, el lenguaje de los palíndromos requiere no determinismo.",
+    "hint": "👽 ¡Ojo! En autómatas con pila, el no determinismo SÍ agrega poder expresivo."
+  },
+  {
+    "id": "u6_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de APD",
+    "question": "Para reconocer L = {0ⁿ1ⁿ : n ≥ 1} con un APD, ¿cuál es la estrategia correcta?",
+    "options": [
+      "Apilar un símbolo por cada 0 leído, luego desapilar uno por cada 1 leído; aceptar si la pila queda vacía",
+      "Contar los 0s y 1s con estados y verificar igualdad al final",
+      "Apilar los 1s y desapilar con los 0s",
+      "Usar dos pilas: una para 0s y otra para 1s"
+    ],
+    "correctAnswer": "Apilar un símbolo por cada 0 leído, luego desapilar uno por cada 1 leído; aceptar si la pila queda vacía",
+    "explanation": "El APD usa la pila como contador: un push por cada 0 y un pop por cada 1. Si la pila queda exactamente vacía al terminar la entrada, el número de 0s y 1s era igual. Si hay sobrante en la pila o en la entrada, se rechaza.",
+    "hint": "👽 La pila actúa como contador: apilas los 0s y los gastas con los 1s."
+  },
+  {
+    "id": "u6_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Descripción instantánea",
+    "question": "Para el APD de L = {0ⁿ1ⁿ}, procesando ω = 0011, la descripción instantánea después de leer '00' (con α₀ en la pila inicialmente) es: (q, ______, ______)",
+    "correctAnswer": "11, 00α₀",
+    "alternativeAnswers": [
+      "11,00α₀",
+      "11 , 00α₀"
+    ],
+    "explanation": "Tras leer '00' se apilan dos 0s encima de α₀. La entrada restante es '11'. La configuración es (q, 11, 00α₀) donde el tope de la pila es el primer 0.",
+    "hint": "👽 La descripción instantánea es (estado, entrada restante, contenido de la pila con el tope a la izquierda)."
+  },
+  {
+    "id": "u6_t5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "APD para lenguajes",
+    "question": "¿Cuál APD acepta L = {ωcω⁻¹ : ω ∈ {a,b}⁺} (prob. 341)?",
+    "options": [
+      "Apila los símbolos de ω, al leer c cambia de modo, luego desapila verificando que coincidan con ω⁻¹",
+      "Lee ω y ω⁻¹ simultáneamente con dos cabezas",
+      "Cuenta las a's y b's en ω y verifica que ω⁻¹ tenga el mismo conteo",
+      "Usa no determinismo para adivinar el punto medio"
+    ],
+    "correctAnswer": "Apila los símbolos de ω, al leer c cambia de modo, luego desapila verificando que coincidan con ω⁻¹",
+    "explanation": "El marcador central 'c' separa ω de ω⁻¹. El APD apila ω símbolo a símbolo, y al leer 'c' cambia a modo de desapilado: verifica que cada símbolo de ω⁻¹ coincida con el tope de la pila.",
+    "hint": "👽 El 'c' actúa como bisagra: antes apilas, después verificas con la pila."
+  },
+  {
+    "id": "u6_fc2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Conversión GIC → APD",
+    "question": "¿Cómo se convierte una GIC en GNF en un APD que acepta por pila vacía?",
+    "correctAnswer": "El APD tiene un solo estado q. Para cada producción A → aα en GNF: δ(q, a, A) = {(q, α)}. Para cada terminal a: δ(q, a, a) = {(q, λ)}. El símbolo inicial de la pila es S. Acepta cuando la pila queda vacía.",
+    "explanation": "La GNF garantiza que cada producción comienza con un terminal. El APD simula la derivación más a la izquierda: reemplaza el tope de la pila (no terminal) usando la producción correspondiente al símbolo de entrada.",
+    "hint": "👽 El APD 'ejecuta' la gramática: el tope de la pila es el no terminal que se está expandiendo."
+  },
+  {
+    "id": "u6_t6",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Conversión APD → GIC",
+    "question": "Para todo APD M que acepta por estado final, se puede construir una GIC G tal que L(M) = L(G).",
+    "correctAnswer": "true",
+    "explanation": "Esta es la construcción estándar: las variables de la GIC son triples (p, A, q) que representan 'el APD va del estado p al estado q vaciando el símbolo A de la pila'. Las producciones se derivan de las transiciones del APD.",
+    "hint": "👽 La equivalencia APD ↔ GIC funciona en ambas direcciones."
+  },
+  {
+    "id": "u6_p2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Diseño de APD para L = {aⁿbᵐcⁿ⁺ᵐ}",
+    "question": "Ordena los pasos del diseño de un APD que acepta L = {aⁿbᵐcⁿ⁺ᵐ : n,m ∈ ℕ} por pila vacía.",
+    "dragItems": [
+      "Fase 1: por cada 'a' leída, apilar un símbolo X en la pila.",
+      "Fase 2: por cada 'b' leída, apilar otro símbolo X en la pila (sin cambiar de fase).",
+      "Transición a Fase 3: al leer la primera 'c', cambiar a modo de desapilado.",
+      "Fase 3: por cada 'c' leída, desapilar un X de la pila.",
+      "Aceptar cuando la entrada se agota y la pila solo contiene α₀ (o queda vacía)."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "Se apilan X por cada a y por cada b (n+m X's en total). Al leer c's, se desapila una X por cada c. Si se consumen exactamente n+m c's, la pila queda en el estado inicial de aceptación.",
+    "hint": "👽 La clave: apilar igual por a's y b's, y desapilar con c's."
+  },
+  {
+    "id": "u6_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo para LICs",
+    "question": "El lenguaje L = {aⁿbⁿcⁿ : n ≥ 0} es un Lenguaje Independiente del Contexto.",
+    "correctAnswer": "false",
+    "explanation": "Por el Lema de Bombeo para LICs, se puede demostrar que {aⁿbⁿcⁿ} no es un LIC. El lema establece que toda cadena suficientemente larga en un LIC puede 'bombearse' en dos partes (uvwxy), pero para esta cadena cualquier elección de v,y destruye el balance triple.",
+    "hint": "👽 Los LICs pueden manejar DOS contadores con la pila, pero no TRES simultáneamente."
+  },
+  {
+    "id": "u6_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo para LICs",
+    "question": "El Lema de Bombeo para LICs establece que si L es un LIC, existe p tal que para toda w ∈ L con |w| ≥ p, w = uvxyz donde...",
+    "options": [
+      "|vxy| ≤ p, |vy| ≥ 1, y uvⁱxyⁱz ∈ L para todo i ≥ 0",
+      "|vxy| ≤ p, |vy| ≥ 1, y uvⁱxyⁱz ∈ L para todo i ≥ 1",
+      "|xy| ≤ p, |vwy| ≥ 1, y uvⁱwxⁱyz ∈ L",
+      "|vxyz| ≤ p, |vyz| ≥ 1"
+    ],
+    "correctAnswer": "|vxy| ≤ p, |vy| ≥ 1, y uvⁱxyⁱz ∈ L para todo i ≥ 0",
+    "explanation": "A diferencia del Lema de Bombeo regular (w=xyz, bombear y), en el de LICs la cadena se divide en 5 partes. Las partes v e y se 'bombean' simultáneamente. La condición |vy| ≥ 1 garantiza que al menos una de ellas es no vacía.",
+    "hint": "👽 Para LICs se bombean DOS subcadenas (v e y) simultáneamente, no solo una."
+  },
+  {
+    "id": "u6_p3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "LICs y no-LICs",
+    "question": "Clasifica cada lenguaje como LIC o No-LIC.",
+    "categories": [
+      "LIC",
+      "No-LIC"
+    ],
+    "items": [
+      {
+        "text": "{aⁿbⁿ : n ≥ 0}",
+        "category": "LIC"
+      },
+      {
+        "text": "{aⁿbⁿcⁿ : n ≥ 0}",
+        "category": "No-LIC"
+      },
+      {
+        "text": "{ww^R : w ∈ {a,b}*}",
+        "category": "LIC"
+      },
+      {
+        "text": "{w ∈ {a,b,c}* : nₐ(w) = nb(w) = nc(w)}",
+        "category": "No-LIC"
+      },
+      {
+        "text": "{aⁿb²ⁿ : n ≥ 0}",
+        "category": "LIC"
+      },
+      {
+        "text": "{ww : w ∈ {a,b}*}",
+        "category": "No-LIC"
+      }
+    ],
+    "correctAnswer": "{aⁿbⁿ : n ≥ 0}:LIC,{aⁿbⁿcⁿ : n ≥ 0}:No-LIC,{ww^R : w ∈ {a,b}*}:LIC,{w ∈ {a,b,c}* : nₐ(w) = nb(w) = nc(w)}:No-LIC,{aⁿb²ⁿ : n ≥ 0}:LIC,{ww : w ∈ {a,b}*}:No-LIC",
+    "explanation": "La pila puede manejar comparaciones de dos contadores (aⁿbⁿ, aⁿb²ⁿ, palíndromos), pero no tres simultáneos (aⁿbⁿcⁿ, nₐ=nb=nc) ni repeticiones exactas (ww).",
+    "hint": "👽 La pila es un contador de 'profundidad'; tres contadores independientes la superan."
+  },
+  {
+    "id": "u6_t9",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Propiedades de los LICs",
+    "question": "¿Bajo cuáles operaciones son cerrados los Lenguajes Independientes del Contexto?",
+    "options": [
+      "Unión, concatenación, clausura de Kleene, intersección y complemento",
+      "Solo unión y concatenación",
+      "Unión, concatenación y clausura de Kleene (pero NO intersección en general ni complemento)",
+      "Solo intersección con lenguajes regulares"
+    ],
+    "correctAnswer": "Unión, concatenación y clausura de Kleene (pero NO intersección en general ni complemento)",
+    "explanation": "Los LICs son cerrados bajo unión (L₁∪L₂), concatenación (L₁·L₂) y clausura de Kleene (L*). Sin embargo, NO son cerrados bajo intersección ni complemento en general. Sí son cerrados bajo intersección con lenguajes regulares.",
+    "hint": "👽 La intersección de dos LICs puede no ser un LIC. Ejemplo: {aⁿbⁿcᵐ} ∩ {aⁿbᵐcᵐ} = {aⁿbⁿcⁿ} (no LIC)."
+  },
+  {
+    "id": "u6_fc3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Decidibilidad en LICs",
+    "question": "¿Es decidible el problema de si dos APDs M₁ y M₂ aceptan el mismo lenguaje?",
+    "correctAnswer": "No. A diferencia de los AFDs (donde la equivalencia es decidible), para los APDs el problema L(M₁) = L(M₂) es INDECIDIBLE. No existe ningún algoritmo que resuelva este problema en general.",
+    "explanation": "Para los LICs, muchos problemas que son decidibles para lenguajes regulares se vuelven indecidibles: la equivalencia, la ambigüedad inherente de la gramática, y la universalidad son todos indecidibles.",
+    "hint": "👽 Los LICs son más ricos que los regulares, lo que conlleva más problemas indecidibles."
+  },
+  {
+    "id": "u6_p4",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades decidibles de LICs",
+    "question": "¿Cuáles de los siguientes problemas son DECIDIBLES para Lenguajes Independientes del Contexto?",
+    "options": [
+      "¿Es L(G) = ∅? (vacuidad)",
+      "¿Es L(G) = Σ*? (universalidad)",
+      "¿Es w ∈ L(G)? (pertenencia, dado w y G)",
+      "¿Es L(G₁) = L(G₂)? (equivalencia de dos GICs)",
+      "¿Es G ambigua? (ambigüedad)",
+      "¿Es L(G) finito?"
+    ],
+    "correctAnswer": "¿Es L(G) = ∅? (vacuidad),¿Es w ∈ L(G)? (pertenencia, dado w y G),¿Es L(G) finito?",
+    "explanation": "Son decidibles: vacuidad (hay variable accesible y productiva?), pertenencia (algoritmo CYK en O(n³)), y finitud (hay ciclos en el grafo de dependencias?). Son indecidibles: universalidad, equivalencia entre dos GICs, y ambigüedad.",
+    "hint": "👽 Regla general: problemas sobre UNA gramática son más decidibles que los de DOS gramáticas."
+  },
+  {
+    "id": "u6_t10",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "APD para paréntesis balanceados",
+    "question": "El lenguaje L() de paréntesis anidados y balanceados puede ser reconocido por un APD Determinista.",
+    "correctAnswer": "true",
+    "explanation": "L() = {cadenas de paréntesis balanceados} es reconocible por un APDD: se apila '(' al leer '(' y se desapila al leer ')'. Si la pila queda vacía al terminar y la entrada se agotó, la cadena es aceptada.",
+    "hint": "👽 Este es uno de los ejemplos clásicos de lenguaje LIC-determinístico."
+  },
+  {
+    "id": "u6_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "APD para {0ⁿ1²ⁿ}",
+    "question": "Para el APD del problema 339 que acepta L = {0ⁿ1²ⁿ : n ≥ 1}: por cada '0' leído se apilan ______ símbolos en la pila, y por cada '1' leído se desapila ______ símbolo(s).",
+    "correctAnswer": "2, 1",
+    "alternativeAnswers": [
+      "dos, uno",
+      "2,1"
+    ],
+    "explanation": "Para que n '0's generen 2n '1's, por cada '0' se apilan 2 símbolos (por ejemplo, dos X). Por cada '1' se desapila 1 X. Así, al consumir los 2n '1's, la pila queda exactamente vacía.",
+    "hint": "👽 Si cada 0 genera 2 unos, debes 'guardar' el doble en la pila."
+  },
+  {
+    "id": "u6_fc4",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definición formal de APD",
+    "question": "¿Qué es formalmente un Autómata con Pila (APD) y cuáles son sus componentes?",
+    "correctAnswer": "M = (Q, Σ, Γ, δ, q₀, Z₀, F) donde Q=estados, Σ=alfabeto entrada, Γ=alfabeto de pila, δ: Q×(Σ∪{λ})×Γ→𝒫(Q×Γ*) es la función de transición, q₀=estado inicial, Z₀∈Γ=símbolo inicial de pila, F⊆Q=estados de aceptación.",
+    "explanation": "El APD añade una pila (LIFO) al AFN, dando poder para reconocer lenguajes independientes del contexto como {aⁿbⁿ}.",
+    "hint": "👾 APD = AFN + pila. La pila permite 'recordar' información ilimitada."
+  },
+  {
+    "id": "u6_fc5",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Modos de aceptación",
+    "question": "¿Cuáles son los dos modos de aceptación de un APD y cuándo se usan?",
+    "correctAnswer": "1) Aceptación por ESTADO FINAL: se acepta si al leer toda la entrada se llega a q∈F (independientemente de la pila). 2) Aceptación por PILA VACÍA: se acepta si al leer toda la entrada la pila queda vacía. Ambos modos son equivalentes: cualquier lenguaje aceptado por uno también lo es por el otro.",
+    "explanation": "En práctica, los compiladores usan aceptación por estado final. La equivalencia facilita las demostraciones teóricas.",
+    "hint": "👾 Estado final: termina en F. Pila vacía: la pila se vacía. Son equivalentes."
+  },
+  {
+    "id": "u6_fc6",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Equivalencia APD-GIC",
+    "question": "¿Qué establece el teorema de equivalencia entre APD y GIC?",
+    "correctAnswer": "Un lenguaje L es independiente del contexto (LIC) si y solo si existe un APD M tal que L = L(M). Es decir, la clase de lenguajes reconocidos por APDs es exactamente la clase de lenguajes generados por GICs.",
+    "explanation": "Esta equivalencia es el análogo del Teorema de Rabin-Scott para lenguajes regulares: AFD↔ER↔Gramáticas regulares, y APD↔GIC para LICs.",
+    "hint": "👾 APD ↔ GIC: misma clase de lenguajes."
+  },
+  {
+    "id": "u6_fc7",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Configuraciones de APD",
+    "question": "¿Qué es una configuración de un APD y cómo se representa?",
+    "correctAnswer": "Una configuración del APD es una tripleta (q, w, γ) donde q∈Q es el estado actual, w∈Σ* es la parte no leída de la entrada, y γ∈Γ* es el contenido actual de la pila (tope a la izquierda). La relación de paso ⊢ describe cómo cambia la configuración con cada transición.",
+    "explanation": "Las configuraciones son el análogo de las configuraciones de la MT: capturan el estado completo del cómputo en un instante.",
+    "hint": "👾 Configuración = (estado, entrada restante, contenido de pila)."
+  },
+  {
+    "id": "u6_t19",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Alfabeto de pila",
+    "question": "El alfabeto de pila Γ de un APD puede contener símbolos que no están en el alfabeto de entrada Σ.",
+    "correctAnswer": "true",
+    "explanation": "Γ ≠ Σ en general. Γ incluye el símbolo inicial Z₀ y puede incluir símbolos auxiliares usados como marcadores o contadores. Se requiere solo que Γ ∩ Σ puede ser vacío o no, y que Z₀ ∈ Γ.",
+    "hint": "👾 La pila tiene su propio 'vocabulario' que puede diferir de la entrada."
+  },
+  {
+    "id": "u6_t20",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Definición formal de APD",
+    "question": "Un APD puede realizar λ-transiciones (cambiar de estado sin leer ningún símbolo de la entrada).",
+    "correctAnswer": "true",
+    "explanation": "Sí. La función de transición del APD es δ: Q×(Σ∪{λ})×Γ→... donde el λ en (Σ∪{λ}) permite transiciones que no consumen símbolo de entrada. Estas λ-transiciones son esenciales para muchos diseños de APD.",
+    "hint": "👾 El dominio de δ incluye λ: transiciones sin leer entrada."
+  },
+  {
+    "id": "u6_t21",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "APD determinista",
+    "question": "Todo APD no determinista puede convertirse en un APD determinista equivalente.",
+    "correctAnswer": "false",
+    "explanation": "FALSO. A diferencia de los AFNs (que pueden convertirse a AFDs), los APDs no deterministas (APNDs) son ESTRICTAMENTE más poderosos que los APDs deterministas. Hay lenguajes LIC (como los palíndromos) que son reconocibles por un APND pero no por ningún APD determinista.",
+    "hint": "👾 APD (determinista) < APND. El no-determinismo SÍ importa en autómatas con pila."
+  },
+  {
+    "id": "u6_t22",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Cerradura de LIC",
+    "question": "Los lenguajes independientes del contexto son cerrados bajo la unión.",
+    "correctAnswer": "true",
+    "explanation": "Si L₁ y L₂ son LIC, entonces L₁ ∪ L₂ también es LIC. Demostración: sean G₁ y G₂ las GICs para L₁ y L₂ con variables disjuntas. La gramática G con S→S₁|S₂ (donde S₁,S₂ son los iniciales de G₁,G₂) genera L₁∪L₂.",
+    "hint": "👾 GIC para unión: S→S₁|S₂ donde S₁,S₂ son los iniciales de cada gramática."
+  },
+  {
+    "id": "u6_t23",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "APD para 0n1n",
+    "question": "El APD para {0ⁿ1ⁿ | n ≥ 0} usa la pila para 'contar' los 0s y verificar que hay igual número de 1s.",
+    "correctAnswer": "true",
+    "explanation": "Exacto. El APD empuja un símbolo (como 'A') por cada 0 leído, y lo saca por cada 1. Si al terminar la entrada la pila queda vacía (con solo Z₀), hay igual número de 0s y 1s.",
+    "hint": "👾 La pila actúa como contador: push para 0s, pop para 1s."
+  },
+  {
+    "id": "u6_t24",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Equivalencia APD-GIC",
+    "question": "Todo lenguaje regular puede ser reconocido por un APD (posiblemente sin usar la pila).",
+    "correctAnswer": "true",
+    "explanation": "Todo lenguaje regular es LIC (Regulares ⊂ LIC). Por el teorema APD↔GIC, todo LIC es reconocido por un APD. Además, para lenguajes regulares se puede construir un APD que ignora la pila (simula un AFD).",
+    "hint": "👾 Regulares ⊆ LIC, y todo LIC es reconocido por APD."
+  },
+  {
+    "id": "u6_t25",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Conversión entre modos",
+    "question": "Si un APD acepta por pila vacía, se puede construir un APD equivalente que acepta por estado final.",
+    "correctAnswer": "true",
+    "explanation": "Sí. La conversión es constructiva: se añade un nuevo estado final qf y transiciones λ desde todos los estados cuando la pila queda con solo Z₀, llevando a qf. La construcción inversa también existe.",
+    "hint": "👾 Los dos modos de aceptación son intercambiables mediante una construcción estándar."
+  },
+  {
+    "id": "u6_mc1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Definición formal de APD",
+    "question": "¿Qué hace la función de transición δ(q, a, A) = {(p, γ)} de un APD?",
+    "options": [
+      "En estado q, leyendo 'a' con A en el tope de la pila: ir al estado p y reemplazar A por γ",
+      "En estado q, leyendo 'a': poner A en la pila y γ en el estado p",
+      "En estado q: leer 'a' y agregar A y γ a la pila",
+      "En estado q, con A en la pila: aceptar si γ = λ"
+    ],
+    "correctAnswer": "En estado q, leyendo 'a' con A en el tope de la pila: ir al estado p y reemplazar A por γ",
+    "explanation": "La transición del APD lee tres cosas: estado q, símbolo de entrada a, y tope de pila A. Produce: nuevo estado p y reemplaza A con la cadena γ (el nuevo tope es el primer símbolo de γ).",
+    "hint": "👾 APD lee (estado, entrada, tope pila) y produce (nuevo estado, nuevo tope)."
+  },
+  {
+    "id": "u6_mc2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "APD para 0n1n",
+    "question": "En el APD para {0ⁿ1ⁿ}, al leer un '0' desde el estado inicial con Z₀ en el tope, ¿qué hace el APD?",
+    "options": [
+      "Empuja 'A' sobre Z₀: la pila queda AZ₀",
+      "Vacía la pila completamente",
+      "Pasa a un estado de aceptación",
+      "Lee el siguiente símbolo sin cambiar la pila"
+    ],
+    "correctAnswer": "Empuja 'A' sobre Z₀: la pila queda AZ₀",
+    "explanation": "Al leer '0', el APD empuja un marcador (típicamente 'A') sobre la pila. La pila queda AZ₀ después del primer 0, AAZ₀ después del segundo, etc. Cada 0 añade un 'A'.",
+    "hint": "👾 Cada '0' empuja un símbolo; cada '1' lo saca."
+  },
+  {
+    "id": "u6_mc3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "APD para palíndromos",
+    "question": "¿Por qué el APD para palíndromos sobre {a,b} debe ser no determinista?",
+    "options": [
+      "Porque el APD debe 'adivinar' dónde está el centro del palíndromo",
+      "Porque la pila no puede contener más de n símbolos",
+      "Porque los palíndromos no son un lenguaje independiente del contexto",
+      "Porque el APD determinista no puede leer la entrada de derecha a izquierda"
+    ],
+    "correctAnswer": "Porque el APD debe 'adivinar' dónde está el centro del palíndromo",
+    "explanation": "Para verificar 'abcba' es palíndromo, el APD empuja a, b, luego debe 'adivinar' que está en el centro y empezar a comparar con la segunda mitad. Sin saber el largo de antemano, esto requiere no-determinismo.",
+    "hint": "👾 El centro del palíndromo no está marcado. El APD no determinista lo 'adivina'."
+  },
+  {
+    "id": "u6_mc4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "GIC a APD",
+    "question": "En la conversión de una GIC en FNG a un APD, ¿cómo se representa una producción A → aBC?",
+    "options": [
+      "Transición: δ(q, a, A) = {(q, BC)} (reemplazar A por BC al leer a)",
+      "Transición: δ(q, A, a) = {(q, BC)}",
+      "Transición: δ(q, a, B) = {(q, AC)}",
+      "Transición: δ(q, λ, A) = {(q, aBC)}"
+    ],
+    "correctAnswer": "Transición: δ(q, a, A) = {(q, BC)} (reemplazar A por BC al leer a)",
+    "explanation": "En FNG, A→aα significa: al leer 'a' con A en el tope de la pila, reemplazar A por α. Para A→aBC: δ(q, a, A) = {(q, BC)}. El APD consume 'a' y reemplaza A con BC en la pila.",
+    "hint": "👾 FNG→APD: cada producción A→aα da la transición δ(q,a,A)={(q,α)}."
+  },
+  {
+    "id": "u6_mc5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "APD con pila vacía",
+    "question": "En el APD para {aⁿbⁿ} que acepta por pila vacía, ¿qué ocurre cuando se han leído todos los 0s/as?",
+    "options": [
+      "El APD cambia de modo: deja de empujar y empieza a sacar símbolos de la pila",
+      "El APD pasa automáticamente al estado de aceptación",
+      "El APD vacía toda la pila inmediatamente",
+      "El APD reinicia desde q₀"
+    ],
+    "correctAnswer": "El APD cambia de modo: deja de empujar y empieza a sacar símbolos de la pila",
+    "explanation": "El APD no determinista 'adivina' cuándo ha terminado de leer todas las a's. En ese punto, cambia de fase: en lugar de empujar por cada 'a', empieza a sacar un símbolo por cada 'b'.",
+    "hint": "👾 El APND 'adivina' el punto de inflexión donde la primera mitad termina."
+  },
+  {
+    "id": "u6_mc6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Traza de APD",
+    "question": "En la notación de configuración (q, w, γ) de un APD, ¿qué representa γ?",
+    "options": [
+      "El contenido actual de la pila, con el tope a la izquierda",
+      "La cadena de entrada completa",
+      "El estado siguiente del APD",
+      "Los símbolos ya leídos de la entrada"
+    ],
+    "correctAnswer": "El contenido actual de la pila, con el tope a la izquierda",
+    "explanation": "En la tripleta (q, w, γ): q es el estado actual, w es la entrada restante (no leída), y γ es el contenido de la pila con el tope (el símbolo accesible) al inicio izquierdo.",
+    "hint": "👾 (q, entrada_restante, pila_con_tope_a_la_izq)"
+  },
+  {
+    "id": "u6_ms1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "¿Cuáles de los siguientes lenguajes pueden ser reconocidos por un APD? (Selecciona todos)",
+    "options": [
+      "{aⁿbⁿ | n ≥ 0}",
+      "{aⁿbⁿcⁿ | n ≥ 0}",
+      "Palíndromos sobre {a,b}",
+      "{w ∈ {a,b}* | w termina en 'ab'}",
+      "{ww | w ∈ {a,b}*}",
+      "{aⁿb²ⁿ | n ≥ 0}"
+    ],
+    "correctAnswer": "{aⁿbⁿ | n ≥ 0},Palíndromos sobre {a,b},{w ∈ {a,b}* | w termina en 'ab'},{aⁿb²ⁿ | n ≥ 0}",
+    "explanation": "{aⁿbⁿ} y {aⁿb²ⁿ} son LIC clásicos. Palíndromos son LIC. {termina en ab} es regular (⊆ LIC). {aⁿbⁿcⁿ} no es LIC (supera APD). {ww} tampoco es LIC.",
+    "hint": "👾 LIC: puede emparejar dos grupos. No LIC: tres grupos o copia exacta."
+  },
+  {
+    "id": "u6_ms2",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "easy",
+    "topic": "Diseño de APD",
+    "question": "¿Cuáles de las siguientes operaciones puede realizar la pila de un APD? (Selecciona todas las correctas)",
+    "options": [
+      "Empujar un símbolo (push)",
+      "Sacar el símbolo del tope (pop)",
+      "Acceder al segundo elemento sin sacar el primero",
+      "Reemplazar el tope por una cadena de símbolos",
+      "Vaciar toda la pila en un solo paso",
+      "Ver el tope sin sacarlo (peek) para decidir la transición"
+    ],
+    "correctAnswer": "Empujar un símbolo (push),Sacar el símbolo del tope (pop),Reemplazar el tope por una cadena de símbolos,Ver el tope sin sacarlo (peek) para decidir la transición",
+    "explanation": "El APD puede leer el tope (peek: usar en la condición de δ), sacar el tope (pop: reemplazar por λ), empujar (reemplazar por Aγ), o reemplazar el tope por cualquier cadena. No puede acceder directamente a elementos no-tope.",
+    "hint": "👾 La pila es LIFO: solo se accede al tope directamente."
+  },
+  {
+    "id": "u6_mp1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Modos de aceptación",
+    "question": "Relaciona cada modo de aceptación del APD con su descripción.",
+    "pairs": {
+      "Aceptación por estado final": "Se acepta si al leer toda la entrada q ∈ F",
+      "Aceptación por pila vacía": "Se acepta si al leer toda la entrada la pila queda vacía",
+      "Equivalencia de modos": "Ambos modos reconocen la misma clase de lenguajes LIC",
+      "Z₀ (símbolo inicial de pila)": "Marcador inicial que señala el fondo de la pila"
+    },
+    "correctAnswer": "",
+    "explanation": "Ambos modos de aceptación son equivalentes. La elección depende de la conveniencia del diseño.",
+    "hint": "👾 Estado final o pila vacía: misma clase de lenguajes."
+  },
+  {
+    "id": "u6_mp2",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "hard",
+    "topic": "GIC a APD",
+    "question": "Relaciona cada construcción en la conversión GIC → APD.",
+    "pairs": {
+      "Símbolo inicial S de la GIC": "Se coloca inicialmente en la pila del APD",
+      "Producción A → aBC (FNG)": "Transición δ(q, a, A) = {(q, BC)}",
+      "Producción A → a (FNG)": "Transición δ(q, a, A) = {(q, λ)}",
+      "La pila queda vacía": "La cadena es aceptada (modo pila vacía)"
+    },
+    "correctAnswer": "",
+    "explanation": "La conversión GIC→APD en FNG es directa: cada producción se convierte en una transición del APD.",
+    "hint": "👾 GIC en FNG → APD: S inicial en pila, cada A→aα da δ(q,a,A)={(q,α)}."
+  },
+  {
+    "id": "u6_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Diseño de APD",
+    "question": "En el APD para {aⁿbⁿ | n≥0}, al leer la cadena 'aab', después de leer 'aa' la pila contiene (de tope a fondo): ______Z₀.",
+    "correctAnswer": "AA",
+    "alternativeAnswers": [
+      "A,A",
+      "A A"
+    ],
+    "explanation": "Por cada 'a' leída se empuja un símbolo A. Después de 'aa': pila = AAZ₀ (tope A, luego A, luego Z₀).",
+    "hint": "👾 Cada 'a' empuja una 'A'. Después de n a's: nA's sobre Z₀."
+  },
+  {
+    "id": "u6_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Traza de APD",
+    "question": "Para el APD de {aⁿbⁿ} con pila vacía: al procesar 'ab' completamente, la pila queda ______.",
+    "correctAnswer": "vacía",
+    "alternativeAnswers": [
+      "vacia",
+      "empty",
+      "∅"
+    ],
+    "explanation": "'ab': leer 'a' → push A → pila=AZ₀; leer 'b' → pop A → pila=Z₀; si el APD vacía Z₀ también en este punto, la pila queda vacía y 'ab' es ACEPTADA.",
+    "hint": "👾 Cada 'b' saca una 'A'. Después de n b's (igualando n a's) + vaciar Z₀: pila vacía."
+  },
+  {
+    "id": "u6_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Conversión GIC a APD",
+    "question": "En la conversión GIC→APD para la gramática S→aSb|λ, la transición para S→aSb (donde 'a' es el primer terminal) es δ(q, a, S) = {(q, ______)}.",
+    "correctAnswer": "Sb",
+    "alternativeAnswers": [
+      "S b"
+    ],
+    "explanation": "S→aSb en FNG ya tiene la forma A→aα con α=Sb. La transición del APD es δ(q, a, S) = {(q, Sb)}: al leer 'a' con S en la pila, reemplazar S por Sb.",
+    "hint": "👾 Transición = δ(q, terminal, NT) = {(q, resto_de_producción)}."
+  },
+  {
+    "id": "u6_ds1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Traza de APD",
+    "question": "Ordena los pasos del APD para {aⁿbⁿ} al procesar 'aabb' (usando pila vacía).",
+    "dragItems": [
+      "Leer 'a': push A → pila=AZ₀",
+      "Leer 'a': push A → pila=AAZ₀",
+      "Leer 'b': pop A → pila=AZ₀",
+      "Leer 'b': pop A → pila=Z₀",
+      "Vaciamos Z₀ con λ-transición → pila vacía → ACEPTADA"
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "El APD empuja por cada 'a' y saca por cada 'b'. Al final, si la pila está vacía, la cadena tiene igual número de a's y b's.",
+    "hint": "👾 Fase 1: push por cada a. Fase 2: pop por cada b."
+  },
+  {
+    "id": "u6_ds2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Conversión entre modos",
+    "question": "Ordena los pasos para convertir un APD que acepta por PILA VACÍA a uno que acepta por ESTADO FINAL.",
+    "dragItems": [
+      "Agregar un nuevo símbolo Z'₀ al alfabeto de pila.",
+      "Agregar una λ-transición inicial: desde q'₀, ir a q₀ y poner Z'₀ bajo Z₀.",
+      "Agregar un nuevo estado qf (estado de aceptación).",
+      "Agregar λ-transiciones: desde cada estado q, cuando la pila tiene solo Z'₀, ir a qf.",
+      "qf es el único estado de aceptación del nuevo APD."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La conversión añade un 'fondo' extra Z'₀ para detectar cuándo la pila original estaría vacía, sin que el APD nuevo llegue realmente a pila vacía.",
+    "hint": "👾 El truco: nuevo fondo de pila Z'₀ señala el 'fondo original', y verlo activa la aceptación."
+  },
+  {
+    "id": "u6_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "APD para paréntesis",
+    "question": "Clasifica cada cadena de paréntesis como BALANCEADA o NO BALANCEADA.",
+    "categories": [
+      "Balanceada",
+      "No balanceada"
+    ],
+    "items": [
+      {
+        "text": "()",
+        "category": "Balanceada"
+      },
+      {
+        "text": "(())",
+        "category": "Balanceada"
+      },
+      {
+        "text": ")(",
+        "category": "No balanceada"
+      },
+      {
+        "text": "(()",
+        "category": "No balanceada"
+      },
+      {
+        "text": "()()",
+        "category": "Balanceada"
+      },
+      {
+        "text": "((()))",
+        "category": "Balanceada"
+      },
+      {
+        "text": "()(",
+        "category": "No balanceada"
+      },
+      {
+        "text": "λ",
+        "category": "Balanceada"
+      }
+    ],
+    "correctAnswer": "():Balanceada,(()):Balanceada,)(:No balanceada,(():No balanceada,()()):Balanceada,((())):Balanceada,()(: No balanceada,λ:Balanceada",
+    "explanation": "Una cadena de paréntesis es balanceada si: (1) el número de '(' es igual al de ')', y (2) en ningún prefijo hay más ')' que '('. La cadena vacía λ está balanceada trivialmente.",
+    "hint": "👾 Procesa de izquierda a derecha con un contador. Si el contador baja de 0: no balanceada."
+  },
+  {
+    "id": "u6_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "APD determinista",
+    "question": "Clasifica cada lenguaje como reconocible por APD DETERMINISTA o solo por APD NO DETERMINISTA.",
+    "categories": [
+      "APD Determinista",
+      "Solo APD No Determinista"
+    ],
+    "items": [
+      {
+        "text": "{aⁿbⁿ | n ≥ 0}",
+        "category": "APD Determinista"
+      },
+      {
+        "text": "Palíndromos pares sobre {a,b}",
+        "category": "Solo APD No Determinista"
+      },
+      {
+        "text": "Paréntesis balanceados",
+        "category": "APD Determinista"
+      },
+      {
+        "text": "{wcwᴿ | w ∈ {a,b}*} (palíndromo con marcador)",
+        "category": "APD Determinista"
+      },
+      {
+        "text": "{wwᴿ | w ∈ {a,b}*} (palíndromo par sin marcador)",
+        "category": "Solo APD No Determinista"
+      },
+      {
+        "text": "{aⁿb²ⁿ | n ≥ 0}",
+        "category": "APD Determinista"
+      }
+    ],
+    "correctAnswer": "{aⁿbⁿ | n ≥ 0}:APD Determinista,Palíndromos pares sobre {a,b}:Solo APD No Determinista,Paréntesis balanceados:APD Determinista,{wcwᴿ | w ∈ {a,b}*} (palíndromo con marcador):APD Determinista,{wwᴿ | w ∈ {a,b}*} (palíndromo par sin marcador):Solo APD No Determinista,{aⁿb²ⁿ | n ≥ 0}:APD Determinista",
+    "explanation": "El marcador 'c' permite al APD determinista saber dónde está el centro. Sin marcador, el APD no puede determinar el centro y necesita no-determinismo.",
+    "hint": "👾 Con marcador: determinista. Sin marcador en palíndromos: no determinista."
+  },
+  {
+    "id": "u6_seq1",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de APD",
+    "question": "APD para {aⁿbⁿ}: traza la configuración procesando 'ab'.",
+    "steps": [
+      {
+        "label": "Config. inicial",
+        "value": "(q₀, ab, Z₀)"
+      },
+      {
+        "label": "Leer 'a', push A",
+        "value": "(q₀, b, AZ₀)"
+      },
+      {
+        "label": "Leer 'b', pop A",
+        "value": "(q₁, λ, Z₀)"
+      },
+      {
+        "label": "λ-trans: vaciar Z₀",
+        "value": "(q₁, λ, λ)"
+      }
+    ],
+    "correctAnswer": "ACEPTADA (pila vacía)",
+    "explanation": "La pila queda vacía al final, así que 'ab' es ACEPTADA por el APD que acepta por pila vacía.",
+    "hint": "👾 Sigue el formato (estado, entrada_restante, pila)."
+  },
+  {
+    "id": "u6_seq2",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Cerradura de LIC",
+    "question": "Para demostrar que {aⁿbⁿ} ∪ {aⁿb²ⁿ} es LIC, ¿cuáles son los pasos?",
+    "steps": [
+      {
+        "label": "Paso 1",
+        "value": "L₁ = {aⁿbⁿ} es LIC (GIC: S₁→aS₁b|λ)"
+      },
+      {
+        "label": "Paso 2",
+        "value": "L₂ = {aⁿb²ⁿ} es LIC (GIC: S₂→aS₂bb|λ)"
+      },
+      {
+        "label": "Paso 3",
+        "value": "LIC cerrado bajo unión: L₁∪L₂ es LIC"
+      },
+      {
+        "label": "Conclusión",
+        "value": "GIC: S→S₁|S₂ genera L₁∪L₂"
+      }
+    ],
+    "correctAnswer": "L₁∪L₂ es LIC",
+    "explanation": "La demostración de que una unión de LICs es LIC usa la propiedad de cerradura: se construye una nueva gramática con S→S₁|S₂.",
+    "hint": "👾 Cerradura bajo unión: S→S₁|S₂ donde S₁,S₂ son los iniciales de cada gramática."
+  },
+  {
+    "id": "u6_p4",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "APD para paréntesis",
+    "question": "El APD mínimo que reconoce paréntesis balanceados tiene ______ estado(s) (sin contar estado de error).",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos"
+    ],
+    "explanation": "2 estados: q₀ (procesando) y q_acepta (estado de aceptación). Las transiciones de la pila hacen el trabajo. En modo aceptación por pila vacía, se puede usar solo 1 estado.",
+    "hint": "👾 El 'conteo' lo hace la pila, no los estados. Pocos estados son suficientes."
+  },
+  {
+    "id": "u6_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Conversión GIC a APD",
+    "question": "Para la gramática S→aSb|λ, el APD equivalente (aceptación por pila vacía) comienza con la pila conteniendo ______.",
+    "correctAnswer": "SZ₀",
+    "alternativeAnswers": [
+      "S Z₀",
+      "S,Z₀"
+    ],
+    "explanation": "El APD para GIC comienza con S (el símbolo inicial de la gramática) en la pila sobre Z₀. El APD 'simula' las derivaciones de la gramática usando la pila.",
+    "hint": "👾 La pila inicial contiene el símbolo inicial S de la gramática sobre Z₀."
+  },
+  {
+    "id": "u6_t26",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Definición formal de APD",
+    "question": "En un APD, al realizar una λ-transición, la cabeza lectora avanza una posición en la entrada.",
+    "correctAnswer": "false",
+    "explanation": "En una λ-transición, la cabeza lectora NO avanza. La transición cambia el estado y posiblemente la pila, pero NO consume ningún símbolo de la entrada. Por eso se llama 'λ-transición'.",
+    "hint": "👾 λ-transición = sin consumir entrada. La cabeza se queda en el mismo lugar."
+  },
+  {
+    "id": "u6_t27",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "APD determinista",
+    "question": "El lenguaje de los palíndromos de longitud par sobre {a,b} puede ser reconocido por un APD determinista.",
+    "correctAnswer": "false",
+    "explanation": "No. Los palíndromos de longitud par como {wwᴿ | w∈{a,b}*} no pueden ser reconocidos por un APD determinista. El APD no puede determinar cuándo ha leído la mitad de la cadena sin un marcador explícito.",
+    "hint": "👾 Sin marcador de centro: el APD no puede saber cuándo termina la primera mitad → no determinista."
+  },
+  {
+    "id": "u6_t28",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "APD para paréntesis",
+    "question": "El APD para paréntesis balanceados puede verificar correctamente '((()))' en tiempo O(n).",
+    "correctAnswer": "true",
+    "explanation": "El APD procesa la cadena símbolo a símbolo: push por '(' y pop por ')'. Si la pila está vacía al final y nunca tuvo un pop con pila vacía, la cadena está balanceada. Cada símbolo se procesa exactamente una vez → O(n).",
+    "hint": "👾 APD = una pasada lineal. Cada símbolo se procesa una sola vez."
+  },
+  {
+    "id": "u6_mc7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Traza de APD",
+    "question": "En el APD para paréntesis balanceados, ¿qué ocurre al leer ')' con la pila vacía?",
+    "options": [
+      "El APD rechaza (transición no definida)",
+      "El APD acepta (la pila queda vacía)",
+      "El APD empuja ')' en la pila",
+      "El APD reinicia desde q₀"
+    ],
+    "correctAnswer": "El APD rechaza (transición no definida)",
+    "explanation": "Si la pila está vacía y se lee ')', no hay símbolo para hacer pop. La transición no está definida → el APD rechaza. Esto corresponde a una secuencia de paréntesis no balanceada.",
+    "hint": "👾 Pop con pila vacía = transición no definida = rechazo."
+  },
+  {
+    "id": "u6_mc8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Equivalencia APD-GIC",
+    "question": "¿Qué lenguaje reconoce el APD construido desde la GIC S → aSb | λ?",
+    "options": [
+      "{aⁿbⁿ | n ≥ 0}",
+      "{aⁿbᵐ | n,m ≥ 0}",
+      "{ww | w ∈ {a,b}*}",
+      "{aⁿ | n ≥ 0}"
+    ],
+    "correctAnswer": "{aⁿbⁿ | n ≥ 0}",
+    "explanation": "S → aSb | λ genera exactamente {aⁿbⁿ | n ≥ 0}. El APD construido desde esta GIC reconoce el mismo lenguaje.",
+    "hint": "👾 Cada aplicación de S→aSb agrega una 'a' y una 'b' simétricamente."
+  },
+  {
+    "id": "u6_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "APD para 0n1n",
+    "question": "En el APD para {0ⁿ1ⁿ}, la cadena '0011' tiene n = ______ (el valor de n en 0ⁿ1ⁿ).",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos"
+    ],
+    "explanation": "'0011' = 0²1² = 00·11. Tiene n=2 ceros seguidos de n=2 unos. El APD empujará 2 A's y luego las sacará con los 2 unos.",
+    "hint": "👾 Cuenta los 0s (o los 1s): ambos grupos deben tener el mismo tamaño."
+  },
+  {
+    "id": "u6_p7",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "APD para palíndromos",
+    "question": "El APD no determinista para palíndromos sobre {a,b} tiene como mínimo ______ estado(s).",
+    "correctAnswer": "3",
+    "alternativeAnswers": [
+      "tres"
+    ],
+    "explanation": "Mínimo 3 estados: q₀ (fase 1: empujar), q₁ (fase 2: comparar), q_acepta. El APD no determinista 'adivina' cuándo empieza la fase 2.",
+    "hint": "👾 APD para palíndromos: fase empujar + fase comparar + estado de aceptación."
+  },
+  {
+    "id": "u6_ms3",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Diseño de APD",
+    "question": "¿Cuáles de las siguientes son acciones posibles de la pila del APD en una transición? (Selecciona todas)",
+    "options": [
+      "Reemplazar el tope A por BC (push equivalente)",
+      "Reemplazar el tope A por λ (pop)",
+      "Reemplazar el tope A por A (no cambiar la pila)",
+      "Reemplazar el tope A por BCD (apilar múltiples símbolos)",
+      "Ver el segundo elemento de la pila directamente",
+      "Vaciar toda la pila de golpe"
+    ],
+    "correctAnswer": "Reemplazar el tope A por BC (push equivalente),Reemplazar el tope A por λ (pop),Reemplazar el tope A por A (no cambiar la pila),Reemplazar el tope A por BCD (apilar múltiples símbolos)",
+    "explanation": "El APD puede reemplazar el tope por cualquier cadena de Γ*: λ (pop), A (sin cambio), B (reemplazo simple), BC, BCD, etc. No puede acceder directamente a elementos no-tope.",
+    "hint": "👾 La pila es LIFO: solo opera sobre el tope. Pero puede reemplazarlo por cualquier cadena."
+  },
+  {
+    "id": "u6_cl3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Cerradura de LIC",
+    "question": "Clasifica cada par de lenguajes según si su intersección es necesariamente LIC.",
+    "categories": [
+      "Intersección siempre LIC",
+      "Intersección puede no ser LIC"
+    ],
+    "items": [
+      {
+        "text": "LIC ∩ Regular",
+        "category": "Intersección siempre LIC"
+      },
+      {
+        "text": "LIC ∩ LIC",
+        "category": "Intersección puede no ser LIC"
+      },
+      {
+        "text": "Regular ∩ Regular",
+        "category": "Intersección siempre LIC"
+      },
+      {
+        "text": "Decidible ∩ LIC",
+        "category": "Intersección puede no ser LIC"
+      }
+    ],
+    "correctAnswer": "LIC ∩ Regular:Intersección siempre LIC,LIC ∩ LIC:Intersección puede no ser LIC,Regular ∩ Regular:Intersección siempre LIC,Decidible ∩ LIC:Intersección puede no ser LIC",
+    "explanation": "LIC son cerrados bajo intersección con regulares, pero no bajo intersección general. Regulares sí son cerrados bajo intersección.",
+    "hint": "👾 LIC ∩ Regular = LIC (siempre). LIC ∩ LIC = puede no ser LIC."
+  },
+  {
+    "id": "u6_seq3",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de APD",
+    "question": "APD para paréntesis: push para '(', pop para ')'. Traza la configuración procesando '(())'.",
+    "steps": [
+      {
+        "label": "Inicio",
+        "value": "(q₀, (()),  Z₀)"
+      },
+      {
+        "label": "Leer '(': push A",
+        "value": "(q₀, ()), AZ₀)"
+      },
+      {
+        "label": "Leer '(': push A",
+        "value": "(q₀, )), AAZ₀)"
+      },
+      {
+        "label": "Leer ')': pop A",
+        "value": "(q₀, ), AZ₀)"
+      },
+      {
+        "label": "Leer ')': pop A",
+        "value": "(q₀, λ, Z₀) → ACEPTA"
+      }
+    ],
+    "correctAnswer": "ACEPTADA",
+    "explanation": "Los paréntesis '(())' están correctamente anidados. El APD empuja dos A's y luego las saca. La pila vuelve a Z₀ al final → ACEPTADA.",
+    "hint": "👾 La pila refleja el nivel de anidamiento de paréntesis."
+  },
+  {
+    "id": "u6_ext_t1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Definición formal de APD",
+    "question": "La 7-tupla del APD es M=(Q,Σ,Γ,δ,q₀,Z₀,F). ¿Qué es Γ?",
+    "options": [
+      "El alfabeto de la pila (puede incluir símbolos no presentes en Σ)",
+      "El alfabeto de entrada",
+      "El conjunto de estados de aceptación",
+      "La función de transición"
+    ],
+    "correctAnswer": "El alfabeto de la pila (puede incluir símbolos no presentes en Σ)",
+    "explanation": "Γ es el alfabeto de la pila. Debe incluir Z₀ (el símbolo inicial de la pila) y puede tener símbolos auxiliares no presentes en la entrada.",
+    "hint": "👾 Γ = alfabeto de la pila. Contiene Z₀ y los marcadores de pila."
+  },
+  {
+    "id": "u6_ext_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Modos de aceptación",
+    "question": "Un APD que acepta por ESTADO FINAL puede convertirse a uno que acepta por PILA VACÍA, y viceversa.",
+    "correctAnswer": "true",
+    "explanation": "Los dos modos de aceptación son equivalentes en poder. Se pueden construir algoritmos para convertir entre ellos (añadiendo un nuevo fondo de pila Z'₀ o nuevos estados finales).",
+    "hint": "👾 Equivalencia de modos: estado final ↔ pila vacía."
+  },
+  {
+    "id": "u6_ext_t3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "APD determinista",
+    "question": "¿Por qué los palíndromos sobre {a,b} no pueden reconocerse con un APD DETERMINISTA?",
+    "correctAnswer": "El APD no puede determinar cuándo termina la primera mitad y empieza la segunda. Sin un marcador explícito de 'centro', el APD necesita 'adivinar' no-determinísticamente dónde invertir la lectura. Sin esa información, el APD determinista no puede identificar el punto de inversión.",
+    "explanation": "Con un marcador (wcwᴿ), el APD determinista puede: empujar hasta ver 'c', luego comparar. Sin marcador (wwᴿ), necesita no-determinismo.",
+    "hint": "👾 Palíndromos sin marcador de centro = no deterministas."
+  },
+  {
+    "id": "u6_ext_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Equivalencia APD-GIC",
+    "question": "El teorema de equivalencia APD-GIC establece que una cadena w pertenece a L(G) (para alguna GIC G) si y solo si existe un APD que la reconoce. ¿Esto implica que...?",
+    "options": [
+      "Los LIC son exactamente los lenguajes reconocidos por APDs",
+      "Los LIC son subconjuntos de los regulares",
+      "Todo APD es equivalente a un AFD",
+      "Los APDs son más poderosos que las MTs"
+    ],
+    "correctAnswer": "Los LIC son exactamente los lenguajes reconocidos por APDs",
+    "explanation": "La equivalencia GIC ↔ APD define la clase de lenguajes independientes del contexto: son exactamente los lenguajes que tienen GIC = exactamente los que tienen APD reconocedor.",
+    "hint": "👾 GIC ↔ APD ↔ LIC. Triángulo de equivalencia."
+  },
+  {
+    "id": "u6_ext_t5",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "APD para 0n1n",
+    "question": "El APD para {0ⁿ1ⁿ} necesita dos fases: una de 'empujar' (push) y una de 'sacar' (pop).",
+    "correctAnswer": "true",
+    "explanation": "Fase 1: leer 0s y empujar un símbolo por cada uno. Fase 2: leer 1s y sacar un símbolo por cada uno. Si la pila queda vacía (o con solo Z₀) al terminar la entrada, la cadena es aceptada.",
+    "hint": "👾 Dos fases: push (0s) → pop (1s)."
+  },
+  {
+    "id": "u6_ext_t6",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "¿Cuáles de los siguientes lenguajes son reconocibles por algún APD? (Selecciona todos)",
+    "options": [
+      "{aⁿbⁿ|n≥0}",
+      "{aⁿbⁿcⁿ|n≥0}",
+      "Paréntesis balanceados",
+      "{ww|w∈{a,b}*}",
+      "{wcwᴿ|w∈{a,b}*}",
+      "{aⁿb²ⁿ|n≥0}"
+    ],
+    "correctAnswer": "{aⁿbⁿ|n≥0},Paréntesis balanceados,{wcwᴿ|w∈{a,b}*},{aⁿb²ⁿ|n≥0}",
+    "explanation": "APD reconoce todos los LIC. {aⁿbⁿcⁿ} y {ww} no son LIC (más allá del poder del APD).",
+    "hint": "👾 LIC: emparejar dos grupos o comparar con marcador. No LIC: tres grupos, copia sin marcador."
+  },
+  {
+    "id": "u6_ext_t7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "GIC a APD",
+    "question": "En la conversión GIC (en FNG) → APD, la producción A→aBC se traduce como:",
+    "options": [
+      "δ(q, a, A) ∋ (q, BC)",
+      "δ(q, B, C) ∋ (q, a)",
+      "δ(q, λ, A) ∋ (q, aBC)",
+      "δ(q, a, B) ∋ (q, C)"
+    ],
+    "correctAnswer": "δ(q, a, A) ∋ (q, BC)",
+    "explanation": "En FNG, A→aα: al leer 'a' con A en el tope, se reemplaza A por α (=BC). La transición del APD consume el terminal 'a' y reemplaza el tope A por BC.",
+    "hint": "👾 FNG→APD: δ(q, a, A) ∋ (q, α) para cada producción A→aα."
+  },
+  {
+    "id": "u6_ext_t8",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "APD determinista",
+    "question": "El lenguaje {aⁿbⁿ | n≥0} puede reconocerse con un APD DETERMINISTA.",
+    "correctAnswer": "true",
+    "explanation": "Sí. El APD determinista: en estado q₀, al leer 'a' empuja A. Al leer 'b' (en q₀), cambia a q₁ y saca A. En q₁, solo lee 'b' y saca A. Al leer B con pila vacía: acepta. Es completamente determinista.",
+    "hint": "👾 {aⁿbⁿ} = APD determinista. El punto de inflexión es determinable."
+  },
+  {
+    "id": "u6_ext_t9",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Configuraciones de APD",
+    "question": "¿Cómo se escribe la configuración inicial de un APD M sobre la entrada w?",
+    "correctAnswer": "La configuración inicial es (q₀, w, Z₀): estado inicial q₀, toda la entrada w sin leer, y Z₀ como contenido de la pila. La relación ⊢ describe cómo avanza la configuración con cada transición aplicada.",
+    "explanation": "Las configuraciones del APD son tripletas (estado, entrada_restante, contenido_pila). Modelan el estado completo del cómputo.",
+    "hint": "👾 Conf. inicial: (q₀, w, Z₀). Luego ⊢ avanza paso a paso."
+  },
+  {
+    "id": "u6_ext_t10",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Modos de aceptación",
+    "question": "Relaciona cada modo de aceptación con la condición que lo activa.",
+    "pairs": {
+      "Aceptación por estado final": "Al procesar toda la entrada, el APD está en q∈F (sin importar la pila)",
+      "Aceptación por pila vacía": "Al procesar toda la entrada, la pila está completamente vacía",
+      "Modo mixto (estado final Y pila vacía)": "El APD está en q∈F Y la pila está vacía al terminar",
+      "Equivalencia de modos": "Cualquier lenguaje aceptado por un modo es aceptado por el otro"
+    },
+    "correctAnswer": "",
+    "explanation": "Los tres modos son equivalentes en poder, pero la condición exacta varía.",
+    "hint": "👾 Modo estado final: pila no importa. Modo pila vacía: estado no importa."
+  },
+  {
+    "id": "u6_ext_t11",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "APD para paréntesis",
+    "question": "Para el APD de paréntesis balanceados ({(), (()), ()(), ...}), ¿cuántos estados mínimos se necesitan en modo de aceptación por pila vacía?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "1",
+    "explanation": "Un solo estado q₀ es suficiente: δ(q₀,(,Z₀)={(q₀,AZ₀)}, δ(q₀,(,A)={(q₀,AA)}, δ(q₀,),A)={(q₀,λ)}, δ(q₀,λ,Z₀)={(q₀,λ)} (vaciar Z₀ al final). Todo el trabajo lo hace la pila.",
+    "hint": "👾 La pila hace el trabajo de contar. Un estado puede ser suficiente."
+  },
+  {
+    "id": "u6_ext_t12",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Cerradura de LIC",
+    "question": "Los LIC son cerrados bajo la operación de concatenación: si L₁ y L₂ son LIC, entonces L₁·L₂ es LIC.",
+    "correctAnswer": "true",
+    "explanation": "Sí. Si G₁ genera L₁ y G₂ genera L₂ (con variables disjuntas), la GIC con S→S₁S₂ genera L₁·L₂. Es LIC.",
+    "hint": "👾 GIC para L₁·L₂: nuevo S con S→S₁S₂."
+  },
+  {
+    "id": "u6_ext_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "APD para 0n1n",
+    "question": "En el APD para {0ⁿ1ⁿ}, al leer '000111', después de leer '000' la pila contiene (de tope a fondo): ______Z₀.",
+    "correctAnswer": "AAA",
+    "alternativeAnswers": [
+      "A,A,A",
+      "A A A",
+      "3A"
+    ],
+    "explanation": "Por cada '0' se empuja un símbolo A. Después de leer '000': pila = AAAZ₀ (tope=A, luego A, luego A, fondo=Z₀).",
+    "hint": "👾 Cada '0' empuja una 'A'. 3 ceros → 3 A's."
+  },
+  {
+    "id": "u6_ext_p2",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "APD para paréntesis",
+    "question": "La cadena ')(' es rechazada por el APD de paréntesis balanceados porque se intenta hacer pop con la pila vacía al leer el primer ')'.",
+    "correctAnswer": "true",
+    "explanation": "El ')' inicial intenta sacar A de la pila, pero la pila solo tiene Z₀. La transición δ(q,),A) no aplica cuando el tope es Z₀. La transición no está definida → el APD rechaza.",
+    "hint": "👾 Pop con pila vacía = transición no definida = rechazo."
+  },
+  {
+    "id": "u6_ext_p3",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "APD para 0n1n",
+    "question": "Ordena los pasos del APD para {0ⁿ1ⁿ} procesando la cadena '0011' (modo pila vacía).",
+    "dragItems": [
+      "Conf. inicial: (q₀, 0011, Z₀)",
+      "Leer '0': push A → (q₀, 011, AZ₀)",
+      "Leer '0': push A → (q₀, 11, AAZ₀)",
+      "Leer '1': pop A (cambiar a q₁) → (q₁, 1, AZ₀)",
+      "Leer '1': pop A → (q₁, λ, Z₀)",
+      "λ-transición: vaciar Z₀ → (q₁, λ, λ) → ACEPTADA"
+    ],
+    "correctAnswer": "0,1,2,3,4,5",
+    "explanation": "El APD empuja por cada 0 y saca por cada 1. Al vaciar la pila con la entrada terminada, acepta.",
+    "hint": "👾 push×n + pop×n = balanceado = aceptado."
+  },
+  {
+    "id": "u6_ext_p4",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "APD determinista",
+    "question": "Clasifica cada lenguaje como reconocible por APD DETERMINISTA o solo por APD NO DETERMINISTA.",
+    "categories": [
+      "APD Determinista",
+      "Solo APD No Determinista"
+    ],
+    "items": [
+      {
+        "text": "{0ⁿ1ⁿ | n≥0}",
+        "category": "APD Determinista"
+      },
+      {
+        "text": "{wwᴿ | w∈{a,b}*} (palíndromos par sin marcador)",
+        "category": "Solo APD No Determinista"
+      },
+      {
+        "text": "{wcwᴿ | w∈{a,b}*} (con marcador c)",
+        "category": "APD Determinista"
+      },
+      {
+        "text": "Paréntesis bien balanceados",
+        "category": "APD Determinista"
+      },
+      {
+        "text": "{w | w = wᴿ} (todos los palíndromos)",
+        "category": "Solo APD No Determinista"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Con marcador explícito de centro, el APD determinista puede operar. Sin marcador, necesita 'adivinar' el centro → no determinismo.",
+    "hint": "👾 Marcador c = determinista. Sin marcador en palíndromos = no determinista."
+  },
+  {
+    "id": "u6_ext_p5",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de APD",
+    "question": "APD paréntesis: push A para '(', pop A para ')'. Traza la configuración de '(())'.",
+    "steps": [
+      {
+        "label": "Inicio",
+        "value": "(q₀, (()), Z₀)"
+      },
+      {
+        "label": "Leer '(': push A",
+        "value": "(q₀, ()), AZ₀)"
+      },
+      {
+        "label": "Leer '(': push A",
+        "value": "(q₀, )), AAZ₀)"
+      },
+      {
+        "label": "Leer ')': pop A",
+        "value": "(q₀, ), AZ₀)"
+      },
+      {
+        "label": "Leer ')': pop A → pila queda Z₀",
+        "value": "(q₀, λ, Z₀) → ACEPTADA"
+      }
+    ],
+    "correctAnswer": "ACEPTADA",
+    "explanation": "'(())' tiene paréntesis balanceados. El APD empuja 2 A's y luego las saca. La pila vuelve a Z₀ → acepta.",
+    "hint": "👾 La pila refleja el nivel de anidamiento."
+  },
+  {
+    "id": "u6_ext_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Conversión GIC a APD",
+    "question": "En la conversión GIC→APD para la gramática S→aSb|λ, la transición para S→aSb es δ(q,a,S)={(q,______)}.",
+    "correctAnswer": "Sb",
+    "alternativeAnswers": [
+      "S b",
+      "S·b"
+    ],
+    "explanation": "La producción S→aSb tiene FNG como S→a(Sb). La transición APD: al leer 'a' con S en el tope, reemplazar S por Sb (se pone S sobre la pila, con b debajo del nuevo S pero encima del anterior contenido).",
+    "hint": "👾 S→aSb en FNG: δ(q,a,S)={(q,Sb)}."
+  },
+  {
+    "id": "u6_ext_p7",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "APD para paréntesis",
+    "question": "¿Cuáles cadenas de paréntesis son ACEPTADAS por el APD de paréntesis balanceados?",
+    "options": [
+      "()",
+      "(())",
+      ")(",
+      "(()",
+      "()()",
+      ")",
+      "((()))()"
+    ],
+    "correctAnswer": "(),(()),()()，((()))()",
+    "explanation": "Balanceadas: () ✓, (()) ✓, ()() ✓, ((())) () ✓. No balanceadas: )( (empieza con ')'), (() (falta ')'), ) (pila vacía al pop).",
+    "hint": "👾 Balanceada: nunca más ')' que '(' en ningún prefijo, e igual número al final."
+  },
+  {
+    "id": "u6_ext_p8",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Equivalencia APD-GIC",
+    "question": "Para convertir un APD que acepta por pila vacía a uno que acepta por estado final, se agrega un nuevo símbolo especial de pila llamado ______ (en la parte inferior de la nueva pila).",
+    "correctAnswer": "Z'₀",
+    "alternativeAnswers": [
+      "Z0'",
+      "Z'",
+      "nuevo Z₀",
+      "Z prima"
+    ],
+    "explanation": "Se agrega Z'₀ como nuevo fondo de pila. Cuando el APD ve Z'₀ (que significaría que la pila original estaría vacía), se dispara una transición hacia el nuevo estado final qf.",
+    "hint": "👾 Z'₀ = señal del 'fondo virtual'. Verlo → nuevo estado final."
+  },
+  {
+    "id": "u6_ext_p9",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "Clasifica cada operación sobre LIC como 'LIC cerrado' o 'LIC NO cerrado'.",
+    "categories": [
+      "LIC cerrado",
+      "LIC NO cerrado"
+    ],
+    "items": [
+      {
+        "text": "L₁ ∪ L₂ (unión de dos LIC)",
+        "category": "LIC cerrado"
+      },
+      {
+        "text": "L₁ ∩ L₂ (intersección de dos LIC)",
+        "category": "LIC NO cerrado"
+      },
+      {
+        "text": "L̄ (complemento de un LIC)",
+        "category": "LIC NO cerrado"
+      },
+      {
+        "text": "L* (clausura de Kleene)",
+        "category": "LIC cerrado"
+      },
+      {
+        "text": "L₁ · L₂ (concatenación)",
+        "category": "LIC cerrado"
+      },
+      {
+        "text": "L₁ ∩ R (LIC intersectado con Regular)",
+        "category": "LIC cerrado"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "LIC son cerrados: ∪, ·, *, ∩ con regular. NO cerrados: ∩ general, complemento.",
+    "hint": "👾 ∪, ·, *, ∩R = cerrado. ∩, ¬ = no cerrado."
+  },
+  {
+    "id": "u6_ext_p10",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "APD para 0n1n",
+    "question": "El APD para {0ⁿ1ⁿ} rechaza la cadena '01' SOLO si la pila queda no vacía al terminar.",
+    "correctAnswer": "false",
+    "explanation": "'01' (n=1) ES aceptada por el APD de {0ⁿ1ⁿ}: empuja A por el '0', saca A por el '1', la pila queda con Z₀, y si hay λ-transición para vaciar Z₀, termina con pila vacía → aceptada. '01' es VÁLIDA para el lenguaje.",
+    "hint": "👾 '01' = 0¹1¹ ∈ {0ⁿ1ⁿ}. ¡Sí se acepta!"
+  },
+  {
+    "id": "u6_ext_p11",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "GIC a APD",
+    "question": "En la conversión GIC→APD usando FNG, ¿cuántos estados tiene el APD resultante?",
+    "options": [
+      "Exactamente 1 (un solo estado q procesando todo)",
+      "Igual que el número de no-terminales de la GIC",
+      "Igual que el número de producciones",
+      "Depende de si se usa modo estado final o pila vacía"
+    ],
+    "correctAnswer": "Exactamente 1 (un solo estado q procesando todo)",
+    "explanation": "El APD de la construcción GIC-en-FNG→APD tiene un solo estado q. Toda la 'lógica' está en la pila. La transición es δ(q,a,A)={(q,α)} para cada producción A→aα, y δ(q,λ,a)={(q,λ)} para cada terminal.",
+    "hint": "👾 GIC→APD con FNG: 1 estado. La pila simula la derivación."
+  },
+  {
+    "id": "u6_ext_p12",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Conversión entre modos",
+    "question": "Para convertir APD(estado final) a APD(pila vacía): ordena los pasos.",
+    "dragItems": [
+      "Agregar nuevo estado q'₀ y nuevo símbolo Z'₀.",
+      "λ-transición: (q'₀, λ, Z'₀) → (q₀, Z₀Z'₀) (poner el Z₀ original sobre Z'₀).",
+      "Para cada estado qf∈F: agregar λ-transiciones para vaciar la pila hasta Z'₀.",
+      "Agregar (q_vacía, λ, Z'₀) → (q_vacía, λ) para vaciar el fondo."
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "La conversión añade un nuevo fondo Z'₀ y drena la pila cuando el APD original aceptaría por estado final.",
+    "hint": "👾 Nuevo fondo Z'₀ señala cuándo el APD original habría aceptado."
+  },
+  {
+    "id": "u6_r01",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Definición formal de APD",
+    "question": "En la 7-tupla del APD, ¿qué representa Z₀?",
+    "options": [
+      "El símbolo especial que siempre está al fondo de la pila al inicio",
+      "El estado inicial",
+      "El primer símbolo de la entrada",
+      "El conjunto de estados de aceptación"
+    ],
+    "correctAnswer": "El símbolo especial que siempre está al fondo de la pila al inicio",
+    "explanation": "Z₀ ∈ Γ es el símbolo inicial de la pila. Al comenzar el cómputo, la pila contiene solo Z₀. Se usa como 'centinela' para detectar pila vacía (cuando se ve Z₀ como tope).",
+    "hint": "👾 Z₀ = fondo inicial de la pila. Señal de pila 'casi vacía'."
+  },
+  {
+    "id": "u6_r02",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "APD para 0n1n",
+    "question": "El APD para {0ⁿ1ⁿ} rechaza la cadena '001' porque hay más 0s que 1s.",
+    "correctAnswer": "true",
+    "explanation": "Para '001': el APD empuja 2 A's (por los dos 0s) y luego saca 1 A (por el único 1). La pila no queda vacía al terminar (queda A,Z₀) → no acepta. Rechaza correctamente porque 0²1¹ ∉ {0ⁿ1ⁿ}.",
+    "hint": "👾 '001': 2 ceros, 1 uno. Pila con una A sin sacar → rechazo."
+  },
+  {
+    "id": "u6_r03",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Configuraciones de APD",
+    "question": "En el APD para {0ⁿ1ⁿ} procesando '0011', después de leer '00', la configuración de la pila (tope primero) es ______Z₀.",
+    "correctAnswer": "AA",
+    "alternativeAnswers": [
+      "A,A",
+      "A A"
+    ],
+    "explanation": "Por cada '0' se empuja A. Después de leer '00': tope=A, debajo A, fondo Z₀. Escrito de tope a fondo: AAZ₀.",
+    "hint": "👾 Dos '0's → dos A's. Pila (tope→fondo): A,A,Z₀."
+  },
+  {
+    "id": "u6_r04",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Equivalencia APD-GIC",
+    "question": "Dada la GIC S→aSb|ab en FNG equivalente, ¿qué produce la transición APD para S→ab?",
+    "options": [
+      "δ(q, a, S) ∋ (q, b)",
+      "δ(q, b, S) ∋ (q, a)",
+      "δ(q, λ, S) ∋ (q, ab)",
+      "δ(q, a, b) ∋ (q, S)"
+    ],
+    "correctAnswer": "δ(q, a, S) ∋ (q, b)",
+    "explanation": "S→ab en FNG: leer 'a', el tope es S, reemplazar S por b. Transición: δ(q, a, S) ∋ (q, b). La 'a' se consume de la entrada y S se reemplaza por 'b' en la pila.",
+    "hint": "👾 FNG→APD: δ(q, a, S) → (q, β) para S→aβ."
+  },
+  {
+    "id": "u6_r05",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "APD para paréntesis",
+    "question": "La cadena '()((' es rechazada por el APD de paréntesis balanceados porque quedan elementos en la pila al terminar la entrada.",
+    "correctAnswer": "true",
+    "explanation": "'()((' : () → pila vacía, luego (( → pila con AA. Al terminar la entrada, la pila tiene AA (sin vaciar). Para aceptación por pila vacía, la pila debe estar vacía → rechazada.",
+    "hint": "👾 Pila no vacía al final = no balanceado = rechazo."
+  },
+  {
+    "id": "u6_r06",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "APD determinista",
+    "question": "¿Por qué {ww | w∈{a,b}*} (copia exacta sin marcador) no puede reconocerse con ningún APD (ni siquiera no determinista)?",
+    "options": [
+      "No es LIC (está más allá del poder del APD)",
+      "Es LIC pero solo reconocible por APD determinista",
+      "Es regular",
+      "Es LIC pero el APD necesita 3 pilas"
+    ],
+    "correctAnswer": "No es LIC (está más allá del poder del APD)",
+    "explanation": "{ww} no es LIC: se puede probar con el Lema de Bombeo para LIC. Como APD = LIC, ningún APD lo reconoce. Nótese la diferencia con {wwᴿ} (palíndromos) que SÍ es LIC.",
+    "hint": "👾 {ww} ≠ {wwᴿ}. La copia exacta no es LIC; la reflexión sí."
+  },
+  {
+    "id": "u6_r07",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "easy",
+    "topic": "APD para 0n1n",
+    "question": "Ordena las partes de la 7-tupla M=(Q,Σ,Γ,δ,q₀,Z₀,F) del APD para {0ⁿ1ⁿ}.",
+    "dragItems": [
+      "Q = {q₀, q₁, q_acepta} (estados)",
+      "Σ = {0, 1} (alfabeto de entrada)",
+      "Γ = {A, Z₀} (alfabeto de pila)",
+      "q₀ (estado inicial)",
+      "Z₀ (símbolo inicial de pila)",
+      "F = {q_acepta} (estados de aceptación)"
+    ],
+    "correctAnswer": "0,1,2,3,4,5",
+    "explanation": "La 7-tupla describe completamente el APD. Para {0ⁿ1ⁿ}: 3 estados, Σ={0,1}, Γ={A,Z₀}, q₀ inicial, Z₀ en la pila, {q_acepta} como F.",
+    "hint": "👾 7-tupla: Q, Σ, Γ, δ, q₀, Z₀, F. Memorizar orden."
+  },
+  {
+    "id": "u6_r08",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Modos de aceptación",
+    "question": "Clasifica cada condición como modo de aceptación por ESTADO FINAL o por PILA VACÍA.",
+    "categories": [
+      "Aceptación por estado final",
+      "Aceptación por pila vacía"
+    ],
+    "items": [
+      {
+        "text": "Al terminar la entrada, q∈F (sin importar la pila)",
+        "category": "Aceptación por estado final"
+      },
+      {
+        "text": "Al terminar la entrada, pila = λ (sin importar el estado)",
+        "category": "Aceptación por pila vacía"
+      },
+      {
+        "text": "Más natural para lenguajes sin marcador de fin claro",
+        "category": "Aceptación por pila vacía"
+      },
+      {
+        "text": "Más natural cuando el APD tiene estados de 'éxito' explícitos",
+        "category": "Aceptación por estado final"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Los dos modos son equivalentes en poder. Se elige el más conveniente para el diseño.",
+    "hint": "👾 Estado final: q∈F decide. Pila vacía: la pila decide."
+  },
+  {
+    "id": "u6_r09",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "APD determinista",
+    "question": "Los APDs deterministas son MENOS poderosos que los APDs no deterministas (los APDs det. reconocen una subclase estricta de los LIC).",
+    "correctAnswer": "true",
+    "explanation": "A diferencia de los AFDs/AFNs (equivalentes), los APDs deterministas son ESTRICTAMENTE menos poderosos que los no deterministas. El lenguaje de palíndromos sin marcador {wwᴿ} es LIC (APD no-det.) pero no es reconocible por APD determinista.",
+    "hint": "👾 APD-det ⊊ APD-nodet (diferente de AFD ≡ AFN)."
+  },
+  {
+    "id": "u6_r10",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Equivalencia APD-GIC",
+    "question": "El teorema de equivalencia GIC ↔ APD demuestra que los LIC son exactamente los lenguajes reconocidos por ______.",
+    "correctAnswer": "APDs",
+    "alternativeAnswers": [
+      "autómatas con pila",
+      "autómatas de pila",
+      "APD"
+    ],
+    "explanation": "GIC y APD definen exactamente la misma clase de lenguajes: los LIC (Lenguajes Independientes del Contexto). Esta equivalencia es análoga a la de AFD/AFN con los lenguajes regulares.",
+    "hint": "👾 GIC ↔ APD ↔ LIC. Triángulo de equivalencia."
+  },
+  {
+    "id": "u6_r11",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Traza de APD",
+    "question": "APD para S→aSb|ab (FNG): δ(q,a,S)={(q,Sb)}, δ(q,b,b)={(q,λ)}. Traza 'aabb'.",
+    "steps": [
+      {
+        "label": "Config. inicial: (q, aabb, SZ₀)",
+        "value": "(q, aabb, SZ₀)"
+      },
+      {
+        "label": "Leer 'a', tope S: δ(q,a,S)→(q,Sb) → pila=SbZ₀",
+        "value": "(q, abb, SbZ₀)"
+      },
+      {
+        "label": "Leer 'a', tope S: δ(q,a,S)→(q,Sb) → pila=SbbZ₀",
+        "value": "(q, bb, SbbZ₀)"
+      },
+      {
+        "label": "Leer 'a' en S→ab: δ(q,a,S)→(q,b) → pila=bbbZ₀",
+        "value": "(q, b, bbbZ₀)"
+      },
+      {
+        "label": "Leer 'b', tope b: δ(q,b,b)→(q,λ) × 3 veces → pila=Z₀",
+        "value": "(q, λ, Z₀) → ACEPTADA"
+      }
+    ],
+    "correctAnswer": "ACEPTADA",
+    "explanation": "'aabb' ∈ L(S→aSb|ab): a(ab)b → aabb ✓. La traza del APD confirma la aceptación vaciando la pila (excepto Z₀).",
+    "hint": "👾 Seguir la GIC: aSb con S→ab da a(ab)b = aabb."
+  },
+  {
+    "id": "u6_r12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "¿Cuál de los siguientes resultados sobre LIC es FALSO?",
+    "options": [
+      "Todo lenguaje regular es LIC",
+      "Los LIC son cerrados bajo la unión",
+      "Los LIC son cerrados bajo el complemento",
+      "Los LIC son cerrados bajo la concatenación"
+    ],
+    "correctAnswer": "Los LIC son cerrados bajo el complemento",
+    "explanation": "Los LIC NO son cerrados bajo el complemento. Si L es LIC, L̄ puede no ser LIC. En cambio, sí son cerrados bajo ∪, ·, * y ∩ con Regular.",
+    "hint": "👾 NO cerrado: complemento y ∩ general. SÍ cerrado: ∪, ·, *, ∩ Regular."
+  },
+  {
+    "id": "u6_r13",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "APD para paréntesis",
+    "question": "El APD de paréntesis balanceados puede diseñarse con un solo estado en modo de aceptación por pila vacía.",
+    "correctAnswer": "true",
+    "explanation": "Un APD de 1 estado es suficiente: push A para '(' y pop A para ')'. Al vaciarse la pila al leer Z₀ con λ-transición, acepta. Todo el control está en la pila.",
+    "hint": "👾 Paréntesis: pila maneja todo. 1 estado suficiente."
+  },
+  {
+    "id": "u6_r14",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "GIC a APD",
+    "question": "En la conversión GIC→APD, si la GIC tiene 5 producciones y el alfabeto de entrada tiene 3 símbolos, el número de transiciones del APD es como mínimo ______ (por las producciones) más 3 (por los terminales).",
+    "correctAnswer": "5",
+    "alternativeAnswers": [
+      "cinco"
+    ],
+    "explanation": "Hay una transición δ(q, a, A)={(q, α)} por cada producción A→aα en FNG. Con 5 producciones → 5 transiciones. Más las transiciones δ(q, a, a)={(q, λ)} para cada terminal a∈Σ (3 símbolos → 3 transiciones más).",
+    "hint": "👾 1 transición por producción FNG + 1 por cada terminal."
+  },
+  {
+    "id": "u6_r15",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "easy",
+    "topic": "Definición formal de APD",
+    "question": "¿Cuáles son los componentes de una CONFIGURACIÓN del APD durante el cómputo? (Selecciona todos)",
+    "options": [
+      "El estado actual q∈Q",
+      "El contenido actual de la pila (como cadena)",
+      "La entrada restante sin leer",
+      "El símbolo de la cinta (no existe en APD)",
+      "El número de pasos realizados"
+    ],
+    "correctAnswer": "El estado actual q∈Q,El contenido actual de la pila (como cadena),La entrada restante sin leer",
+    "explanation": "Una configuración del APD es una tripleta (q, w', γ): estado actual, entrada no leída, contenido de la pila. Captura el estado completo del cómputo.",
+    "hint": "👾 Configuración APD = (estado, entrada_restante, pila). Tres componentes."
+  },
+  {
+    "id": "u6_r16",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "APD para 0n1n",
+    "question": "¿Qué indica que la pila del APD para {0ⁿ1ⁿ} contiene solo Z₀ después de leer toda la entrada?",
+    "options": [
+      "La cadena tenía igual número de 0s y 1s → ACEPTADA",
+      "La cadena tenía más 0s que 1s",
+      "La cadena estaba mal formada",
+      "El APD tuvo un error de transición"
+    ],
+    "correctAnswer": "La cadena tenía igual número de 0s y 1s → ACEPTADA",
+    "explanation": "En el APD para {0ⁿ1ⁿ}: cada 0 empuja A, cada 1 saca A. Si al terminar la pila tiene solo Z₀ (vacía lógicamente), se emparejaron exactamente n ceros y n unos → la cadena es 0ⁿ1ⁿ → aceptada.",
+    "hint": "👾 Pila solo con Z₀ al final = n pushes = n pops = n ceros = n unos = aceptado."
+  },
+  {
+    "id": "u6_patch_01",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "easy",
+    "topic": "Aceptación por estado final",
+    "question": "En un APD que acepta por estado final, una cadena w es aceptada si:",
+    "options": [
+      "La pila queda vacía al terminar",
+      "El APD llega a un estado final al consumir toda la entrada",
+      "El APD puede vaciar la pila en algún momento",
+      "El estado inicial es también final"
+    ],
+    "correctAnswer": "El APD llega a un estado final al consumir toda la entrada",
+    "explanation": "Aceptación por estado final: al consumir w completo, el APD debe estar en un estado q ∈ F (independientemente del contenido de la pila)."
+  },
+  {
+    "id": "u6_patch_02",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "easy",
+    "topic": "Aceptación por pila vacía",
+    "question": "En un APD que acepta por pila vacía, una cadena w es aceptada si:",
+    "options": [
+      "El APD termina en un estado final",
+      "La pila queda vacía exactamente al consumir toda la entrada",
+      "El APD nunca queda bloqueado",
+      "La pila tiene exactamente Z₀ al terminar"
+    ],
+    "correctAnswer": "La pila queda vacía exactamente al consumir toda la entrada",
+    "explanation": "Aceptación por pila vacía: al leer el último símbolo de w, la pila debe quedar completamente vacía."
+  },
+  {
+    "id": "u6_patch_03",
+    "type": "trueOrFalse",
+    "category": "theoretical",
+    "difficulty": "easy",
+    "topic": "Equivalencia entre modos",
+    "question": "Para todo APD que acepta por estado final existe un APD equivalente que acepta por pila vacía.",
+    "correctAnswer": "true",
+    "explanation": "Los dos modos son equivalentes en potencia expresiva. La conversión se hace añadiendo un símbolo especial de fondo de pila y estados auxiliares."
+  },
+  {
+    "id": "u6_patch_04",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "Equivalencia entre modos",
+    "question": "¿Por qué la conversión de aceptación por pila vacía a aceptación por estado final requiere agregar un nuevo símbolo de fondo de pila?",
+    "options": [
+      "Para evitar que el APD se bloquee",
+      "Para detectar cuándo la pila original quedaría vacía sin que la pila real quede vacía",
+      "Para reducir el número de estados",
+      "Para eliminar los estados no finales"
+    ],
+    "correctAnswer": "Para detectar cuándo la pila original quedaría vacía sin que la pila real quede vacía",
+    "explanation": "Se inserta Z₀' debajo de todo. Cuando el APD 've' Z₀', sabe que la pila lógica está vacía y transita a un estado final."
+  },
+  {
+    "id": "u6_patch_05",
+    "type": "trueOrFalse",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "Aceptación por estado final",
+    "question": "Un APD que acepta por estado final puede tener contenido en la pila al momento de aceptar.",
+    "correctAnswer": "true",
+    "explanation": "En aceptación por estado final, solo importa el estado al terminar la entrada. El contenido de la pila no importa."
+  },
+  {
+    "id": "u6_patch_06",
+    "type": "fillBlank",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "Aceptación por pila vacía",
+    "question": "La aceptación por pila vacía es ventajosa para diseñar APDs para lenguajes como {aⁿbⁿ} porque la pila naturalmente queda vacía cuando el número de ___ y ___ se igualan.",
+    "correctAnswer": "a, b",
+    "explanation": "Se apilan las 'a' y se desapilan con cada 'b'. Cuando el número es igual, la pila queda vacía."
+  },
+  {
+    "id": "u6_patch_07",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "Equivalencia entre modos",
+    "question": "Dado un APD M₁ que acepta L por pila vacía, ¿qué se agrega para construir M₂ que acepta L por estado final?",
+    "options": [
+      "Un nuevo estado inicial q₀' con transición ε a q₀ de M₁",
+      "Un nuevo estado final qf con transiciones ε cuando la pila quedaría vacía",
+      "Un nuevo símbolo Z₀' en fondo de pila y estado final cuando se ve Z₀'",
+      "Solo se marcan los estados finales existentes"
+    ],
+    "correctAnswer": "Un nuevo símbolo Z₀' en fondo de pila y estado final cuando se ve Z₀'",
+    "explanation": "Se inserta Z₀' al inicio. Cuando el APD pop Z₀', sabe que la pila original estaría vacía y transita al nuevo estado final."
+  },
+  {
+    "id": "u6_patch_08",
+    "type": "trueOrFalse",
+    "category": "theoretical",
+    "difficulty": "hard",
+    "topic": "Aceptación por pila vacía",
+    "question": "Todo lenguaje regular puede ser aceptado por un APD que acepta por pila vacía.",
+    "correctAnswer": "true",
+    "explanation": "Los lenguajes regulares son un subconjunto de los LC. Un AFD se puede simular con un APD que ignora la pila; la conversión a pila vacía agrega un marcador de fondo."
+  },
+  {
+    "id": "u6_patch_09",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "hard",
+    "topic": "Equivalencia entre modos",
+    "question": "¿Por qué la equivalencia entre los dos modos de aceptación NO se cumple para APDs no deterministas (APNDs) en general?",
+    "options": [
+      "Los APNDs no tienen estados finales",
+      "Para APNDs, pila vacía es estrictamente menos poderoso que estado final",
+      "Son equivalentes también para APNDs",
+      "Los APNDs no tienen pila"
+    ],
+    "correctAnswer": "Para APNDs, pila vacía es estrictamente menos poderoso que estado final",
+    "explanation": "Para APDs deterministas la equivalencia se cumple, pero para APNDs la aceptación por estado final puede aceptar lenguajes que la pila vacía no puede."
+  },
+  {
+    "id": "u6_patch_10",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "hard",
+    "topic": "Aceptación por estado final",
+    "question": "Si L es un LIC y L contiene ε, ¿cuál modo de aceptación es más directo para diseñar el APD?",
+    "options": [
+      "Pila vacía, porque ε se acepta naturalmente cuando la pila queda vacía",
+      "Estado final, porque se puede hacer que q₀ ∈ F",
+      "Ambos son igualmente directos",
+      "Ninguno acepta ε directamente"
+    ],
+    "correctAnswer": "Pila vacía, porque ε se acepta naturalmente cuando la pila queda vacía",
+    "explanation": "Con pila vacía, si la entrada es ε y la pila queda vacía en el estado inicial, se acepta. Con estado final se necesita q₀ ∈ F o una transición ε al estado final."
+  },
+  {
+    "id": "u6_patch_11",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "APD con pila vacía",
+    "question": "Para diseñar un APD que acepte {aⁿbⁿ | n ≥ 1} por pila vacía, ¿qué se apila al leer una 'a'?",
+    "options": [
+      "Una 'b'",
+      "Una 'a'",
+      "El símbolo Z₀",
+      "Nada"
+    ],
+    "correctAnswer": "Una 'a'",
+    "explanation": "Se apila una 'a' por cada 'a' leída; al leer 'b' se desapila. Cuando terminan las 'b', la pila queda vacía (si n iguales)."
+  },
+  {
+    "id": "u6_patch_12",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "APD con estado final",
+    "question": "Un APD para {aⁿbⁿ | n ≥ 0} que acepta por estado final puede tener el estado inicial como estado final para aceptar ε.",
+    "correctAnswer": "true",
+    "explanation": "ε ∈ L (n=0), y al no leer nada el APD permanece en q₀. Si q₀ ∈ F, ε es aceptada."
+  },
+  {
+    "id": "u6_patch_13",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Conversión entre modos",
+    "question": "Al convertir un APD de aceptación por pila vacía a estado final, el nuevo estado final qf es alcanzado cuando:",
+    "options": [
+      "Se consume toda la entrada",
+      "Se vacía la pila del APD original (detectado via Z₀')",
+      "Se alcanza el antiguo estado final",
+      "La entrada y la pila se vacían simultáneamente"
+    ],
+    "correctAnswer": "Se vacía la pila del APD original (detectado via Z₀')",
+    "explanation": "Cuando el APD 've' Z₀' en el tope, sabe que la pila lógica estaría vacía → transita ε a qf."
+  },
+  {
+    "id": "u6_patch_14",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "APD con pila vacía",
+    "question": "Para el APD que acepta {wcwᴿ | w ∈ {a,b}*} por pila vacía, al leer el símbolo central 'c' se realiza la operación de pila: ___",
+    "correctAnswer": "no se modifica la pila",
+    "explanation": "'c' es el separador. Al leerlo no se apila ni desapila nada; simplemente se transita al modo de desapilado."
+  },
+  {
+    "id": "u6_patch_15",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "APD con estado final",
+    "question": "¿Cuántos estados necesita mínimamente un APD determinista que acepta {aⁿbⁿ | n ≥ 1} por estado final?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "3",
+    "explanation": "q₀: leyendo a's (apilando), q₁: leyendo b's (desapilando), q₂: estado final (pila vacía). Mínimo 3 estados."
+  },
+  {
+    "id": "u6_patch_16",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Conversión entre modos",
+    "question": "Al convertir de aceptación por estado final a pila vacía, los estados finales del APD original se eliminan.",
+    "correctAnswer": "false",
+    "explanation": "Los estados finales originales no se eliminan; se agregan transiciones ε desde ellos hacia un nuevo estado de vaciado de pila."
+  },
+  {
+    "id": "u6_patch_17",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Conversión GIC a APD",
+    "question": "En la conversión de GIC a APD (método de expansión de no terminales), ¿qué operación de pila corresponde a la producción A → BC?",
+    "options": [
+      "Pop A, push B",
+      "Pop A, push CB (C arriba, B abajo — o el orden que el APD expande izq a der)",
+      "Push A sobre BC",
+      "Pop B y push A"
+    ],
+    "correctAnswer": "Pop A, push CB (C arriba, B abajo — o el orden que el APD expande izq a der)",
+    "explanation": "Se reemplaza A en la pila por su derivación derecha (izq arriba): se hace pop de A y push de la forma sentencial BC con B arriba."
+  },
+  {
+    "id": "u6_patch_18",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Cerradura de LIC",
+    "question": "Los lenguajes libres de contexto son cerrados bajo la operación de unión.",
+    "correctAnswer": "true",
+    "explanation": "Si L₁ y L₂ son LC con gramáticas G₁ y G₂, se construye G con símbolo inicial S → S₁ | S₂. L(G) = L₁ ∪ L₂."
+  },
+  {
+    "id": "u6_patch_19",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Cerradura de LIC",
+    "question": "¿Cuál operación NO está garantizada como cerrada en la clase de los lenguajes libres de contexto?",
+    "options": [
+      "Unión",
+      "Concatenación",
+      "Clausura de Kleene",
+      "Intersección"
+    ],
+    "correctAnswer": "Intersección",
+    "explanation": "La intersección de dos LIC no es necesariamente LC. Ejemplo: L₁={aⁿbⁿcᵐ} ∩ L₂={aᵐbⁿcⁿ} = {aⁿbⁿcⁿ} que no es LC."
+  }
+]

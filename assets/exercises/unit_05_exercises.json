@@ -1,0 +1,1918 @@
+[
+  {
+    "id": "u5_fc1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Gramáticas IC",
+    "question": "¿Qué distingue a una Gramática Independiente del Contexto (GIC) de una gramática regular?",
+    "correctAnswer": "En una GIC, las producciones son de la forma A → α donde A es un no terminal y α ∈ (V∪T)*. En una gramática regular, α está restringido a ser wB o w (lineal por la derecha) o Bw o w (lineal por la izquierda), donde w ∈ T*.",
+    "explanation": "Las GICs permiten producciones más generales como S → aSb, lo que les da poder para generar lenguajes como {aⁿbⁿ} que no son regulares.",
+    "hint": "👽 Las GICs pueden 'anidar' estructuras recursivas; las gramáticas regulares no."
+  },
+  {
+    "id": "u5_t1",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Derivaciones",
+    "question": "En una derivación más a la izquierda, siempre se expande el no terminal más a la izquierda de la forma sentencial actual.",
+    "correctAnswer": "true",
+    "explanation": "La derivación más a la izquierda (leftmost derivation) siempre sustituye el no terminal ubicado más a la izquierda en la forma sentencial actual. De forma análoga, la derivación más a la derecha sustituye el no terminal más a la derecha.",
+    "hint": "👽 'Más a la izquierda' → busca el primer no terminal desde la izquierda y expándelo."
+  },
+  {
+    "id": "u5_t2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Árbol de derivación",
+    "question": "¿Qué propiedad tiene el árbol de derivación (árbol de análisis sintáctico) de una GIC?",
+    "options": [
+      "Cada nodo interno es un terminal y cada hoja es un no terminal",
+      "La raíz es el símbolo inicial S, los nodos internos son no terminales y las hojas son terminales o λ",
+      "El árbol siempre es binario",
+      "Solo existe un árbol por cada cadena del lenguaje"
+    ],
+    "correctAnswer": "La raíz es el símbolo inicial S, los nodos internos son no terminales y las hojas son terminales o λ",
+    "explanation": "En el árbol de derivación: la raíz es S, cada nodo interno es un no terminal, cada hijo de un nodo A representa la producción A → α aplicada, y las hojas son terminales (o λ). La cadena generada se lee concatenando las hojas de izquierda a derecha.",
+    "hint": "👽 El árbol 'muestra' cómo se construye la cadena desde arriba (S) hacia abajo (terminales)."
+  },
+  {
+    "id": "u5_t3",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Ambigüedad",
+    "question": "Una gramática es ambigua si existe al menos una cadena en L(G) con dos o más árboles de derivación distintos.",
+    "correctAnswer": "true",
+    "explanation": "La ambigüedad se define por la existencia de múltiples árboles de derivación (equivalentemente, múltiples derivaciones más a la izquierda) para una misma cadena. Esto es problemático en compiladores pues la cadena tendría múltiples interpretaciones.",
+    "hint": "👽 Ambigüedad = la misma cadena tiene múltiples 'historias' de cómo fue generada."
+  },
+  {
+    "id": "u5_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Ambigüedad",
+    "question": "Para la gramática S → S+S | S*S | (S) | id, ¿la cadena 'id+id*id' es ambigua?",
+    "options": [
+      "No, porque la suma siempre tiene prioridad",
+      "Sí, porque puede analizarse como (id+id)*id o id+(id*id)",
+      "No, porque solo hay un árbol de derivación",
+      "Sí, pero solo en la derivación más a la derecha"
+    ],
+    "correctAnswer": "Sí, porque puede analizarse como (id+id)*id o id+(id*id)",
+    "explanation": "S⇒S+S⇒id+S⇒id+S*S⇒... y S⇒S*S⇒S+S*S⇒... dan árboles distintos. Esto refleja la ambigüedad de no definir precedencia y asociatividad entre + y *.",
+    "hint": "👽 Sin reglas de precedencia explícitas, los operadores compiten por los operandos."
+  },
+  {
+    "id": "u5_fc2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Forma Normal de Chomsky (CNF)",
+    "question": "¿Cuáles son las dos formas permitidas en la Forma Normal de Chomsky (CNF)?",
+    "correctAnswer": "En CNF, cada producción es de la forma: (1) A → BC (dos no terminales), o (2) A → a (un terminal). Se permite S → λ solo si λ ∈ L(G). Todo lenguaje CFL tiene una gramática en CNF equivalente.",
+    "explanation": "La CNF es útil para el algoritmo CYK de reconocimiento en O(n³). Toda GIC puede convertirse a CNF mediante eliminación de λ-producciones, producciones unitarias y sustitución de terminales.",
+    "hint": "👽 CNF = solo dos no terminales O un solo terminal. Nada más en el lado derecho."
+  },
+  {
+    "id": "u5_t5",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Forma Normal de Chomsky",
+    "question": "Para convertir una GIC a CNF, se deben eliminar primero las λ-producciones (producciones de la forma A → λ).",
+    "correctAnswer": "true",
+    "explanation": "El procedimiento de conversión a CNF sigue un orden: (1) eliminar λ-producciones, (2) eliminar producciones unitarias (A → B), (3) eliminar producciones mixtas (terminales junto a no terminales en el lado derecho), (4) eliminar producciones con más de 2 no terminales.",
+    "hint": "👽 La eliminación de λ-producciones es el primer paso del proceso de normalización."
+  },
+  {
+    "id": "u5_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Chomsky",
+    "question": "Para poner S → aAbB en CNF (donde a,b son terminales), se necesita introduicr variables auxiliares. ¿Cuántas nuevas variables se necesitan como mínimo?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "3",
+    "explanation": "S → aAbB requiere: Tₐ → a, T_b → b, y una variable auxiliar C₁ para dividir: S → TₐC₁, C₁ → AC₂, C₂ → T_bB. Se necesitan 2 terminales (Tₐ, T_b) y 2 auxiliares (C₁, C₂), total 4 nuevas variables. La respuesta puede variar según el método exacto.",
+    "hint": "👽 Cada terminal en una producción mixta necesita su propia variable; cada grupo de más de 2 símbolos necesita binarizarse."
+  },
+  {
+    "id": "u5_fc3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Greibach (GNF)",
+    "question": "¿Qué forma tienen las producciones en la Forma Normal de Greibach (GNF)?",
+    "correctAnswer": "En GNF, cada producción es de la forma A → aα, donde a es un terminal y α ∈ V* (cero o más no terminales). El lado derecho siempre comienza con un terminal.",
+    "explanation": "La GNF garantiza que cada paso de derivación consume exactamente un terminal. Esto es útil para construir autómatas con pila a partir de gramáticas: cada producción corresponde a un paso de transición del APD.",
+    "hint": "👽 GNF: cada producción empieza con un terminal. Una producción = un símbolo consumido."
+  },
+  {
+    "id": "u5_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Greibach",
+    "question": "Toda GIC sin λ puede transformarse a una GIC equivalente en Forma Normal de Greibach.",
+    "correctAnswer": "true",
+    "explanation": "Siempre que la gramática no genere λ (o se elimine S → λ si λ ∈ L(G)), es posible transformarla a GNF. El proceso incluye eliminación de recursión por la izquierda y sustitución adecuada de producciones.",
+    "hint": "👽 La condición necesaria es que la gramática no tenga recursión izquierda; si la tiene, se elimina primero."
+  },
+  {
+    "id": "u5_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "GIC para lenguajes",
+    "question": "Una GIC para L = {aʲbᵏ : j = k} con j,k ≥ 0 tiene como producción principal: S → ______",
+    "correctAnswer": "aSb | λ",
+    "alternativeAnswers": [
+      "aSb|λ",
+      "aSb | ε"
+    ],
+    "explanation": "S → aSb genera una 'a' a la izquierda y una 'b' a la derecha en cada paso, manteniendo el balance j = k. S → λ permite la cadena vacía (j = k = 0).",
+    "hint": "👽 ¿Qué producción añade una 'a' y una 'b' simultáneamente preservando el balance?"
+  },
+  {
+    "id": "u5_p2",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "GIC para lenguajes",
+    "question": "Para L = {aʲbᵏ : j ≠ k}, ¿cuáles producciones son necesarias en la GIC? (Prob. 298)",
+    "options": [
+      "S → A | B",
+      "A → aAb | a (más a's que b's)",
+      "B → aBb | b (más b's que a's)",
+      "S → aSb | λ",
+      "A → aA | a",
+      "B → Bb | b"
+    ],
+    "correctAnswer": "S → A | B,A → aAb | a (más a's que b's),B → aBb | b (más b's que a's)",
+    "explanation": "L = {aʲbᵏ : j ≠ k} se divide en j > k y j < k. Para j > k: A genera j a's y menos b's. Para j < k: B genera menos a's y más b's. S elige entre ambos casos.",
+    "hint": "👽 Separa el problema en dos casos: más a's que b's, y más b's que a's."
+  },
+  {
+    "id": "u5_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Forma de Backus-Naur (BNF)",
+    "question": "¿Cuál es la notación BNF equivalente a la producción S → aAB, A → Bba, B → bB | c?",
+    "options": [
+      "<S> ::= a<A><B>; <A> ::= <B>ba; <B> ::= b<B> | c",
+      "<S> → aAB; <A> → Bba; <B> → bB | c",
+      "S := aAB; A := Bba; B := bB | c",
+      "<S> ::= a<A><B> | <A>ba | b<B> | c"
+    ],
+    "correctAnswer": "<S> ::= a<A><B>; <A> ::= <B>ba; <B> ::= b<B> | c",
+    "explanation": "En BNF, los no terminales se encierran en < > y el símbolo ::= reemplaza a →. Las opciones de la misma variable se separan con |. La notación es equivalente a las producciones originales.",
+    "hint": "👽 BNF: no terminales con < >, el operador es ::=, las alternativas con |."
+  },
+  {
+    "id": "u5_p3",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Conversión a CNF",
+    "question": "Ordena los pasos para convertir S → aAb, A → aA | a a la Forma Normal de Chomsky.",
+    "dragItems": [
+      "Introducir variables para terminales: Tₐ → a, T_b → b.",
+      "Reescribir S → aAb como S → TₐATb.",
+      "Binarizar S → TₐAT_b: introducir C₁, S → TₐC₁, C₁ → AT_b.",
+      "A → aA queda como A → TₐA (ya tiene forma terminal + no terminal).",
+      "A → a queda como A → Tₐ (forma A → a, válida en CNF)."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "El proceso de CNF requiere: (1) variables para terminales en producciones mixtas, (2) binarización de producciones con más de 2 símbolos. El resultado tiene solo producciones A→BC o A→a.",
+    "hint": "👽 Primero reemplaza los terminales en producciones largas, luego binariza."
+  },
+  {
+    "id": "u5_t9",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "APD y GICs",
+    "question": "Para toda GIC G, existe un Autómata con Pila (APD) tal que L(G) = L(APD).",
+    "correctAnswer": "true",
+    "explanation": "Los Autómatas con Pila son equivalentes en poder expresivo a las Gramáticas Independientes del Contexto. Todo LIC puede ser reconocido por un APD, y viceversa.",
+    "hint": "👽 GIC ↔ APD es la equivalencia fundamental de los Lenguajes Independientes del Contexto."
+  },
+  {
+    "id": "u5_p4",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Gramáticas y lenguajes",
+    "question": "Clasifica cada lenguaje según si puede ser generado por una GIC pero NO por una gramática regular.",
+    "categories": [
+      "Solo GIC (no regular)",
+      "Regular (y también GIC)"
+    ],
+    "items": [
+      {
+        "text": "{aⁿbⁿ : n ≥ 0}",
+        "category": "Solo GIC (no regular)"
+      },
+      {
+        "text": "{w ∈ {a,b}* : w contiene 'aba'}",
+        "category": "Regular (y también GIC)"
+      },
+      {
+        "text": "{aⁿbⁿcⁿ : n ≥ 0}",
+        "category": "Solo GIC (no regular)"
+      },
+      {
+        "text": "{w ∈ {a,b}* : |w| es par}",
+        "category": "Regular (y también GIC)"
+      },
+      {
+        "text": "{ww^R : w ∈ {a,b}*}",
+        "category": "Solo GIC (no regular)"
+      },
+      {
+        "text": "{aⁿ : n ≥ 0}",
+        "category": "Regular (y también GIC)"
+      }
+    ],
+    "correctAnswer": "{aⁿbⁿ : n ≥ 0}:Solo GIC (no regular),{w ∈ {a,b}* : w contiene 'aba'}:Regular (y también GIC),{aⁿbⁿcⁿ : n ≥ 0}:Solo GIC (no regular),{w ∈ {a,b}* : |w| es par}:Regular (y también GIC),{ww^R : w ∈ {a,b}*}:Solo GIC (no regular),{aⁿ : n ≥ 0}:Regular (y también GIC)",
+    "explanation": "Nota: {aⁿbⁿcⁿ} tampoco es CFL (se demuestra con el Lema de Bombeo para LICs). Los regulares son subconjunto de los LICs.",
+    "hint": "👽 Los lenguajes que requieren 'contar y comparar' dos o más pares suelen no ser regulares."
+  },
+  {
+    "id": "u5_t10",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Lenguaje generado por GIC",
+    "question": "¿Cuál es el lenguaje generado por G con producciones S → aSb | bSa | SS | λ?",
+    "options": [
+      "{aⁿbⁿ : n ≥ 0}",
+      "Todas las cadenas sobre {a,b} con igual número de a's y b's",
+      "Todas las cadenas palindrómicas sobre {a,b}",
+      "Todas las cadenas sobre {a,b}"
+    ],
+    "correctAnswer": "Todas las cadenas sobre {a,b} con igual número de a's y b's",
+    "explanation": "S → aSb agrega una a y una b (preserva |w|_a = |w|_b). S → bSa también. S → SS combina dos cadenas con igual número de a's y b's. S → λ da la cadena vacía. Cualquier cadena con |w|_a = |w|_b puede derivarse.",
+    "hint": "👽 Cada producción conserva el balance entre a's y b's; la concatenación de balanceadas también es balanceada."
+  },
+  {
+    "id": "u5_fc4",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Lenguajes Independientes del Contexto",
+    "question": "¿Cuáles son las operaciones bajo las que los Lenguajes Independientes del Contexto son cerrados?",
+    "correctAnswer": "Los LICs son cerrados bajo unión (L₁∪L₂), concatenación (L₁·L₂) y clausura de Kleene (L*). NO son cerrados bajo intersección ni complemento en general.",
+    "explanation": "A diferencia de los lenguajes regulares, los LICs no son cerrados bajo intersección. Por ejemplo, {aⁿbⁿcᵐ} y {aⁿbᵐcᵐ} son LICs, pero su intersección {aⁿbⁿcⁿ} no lo es.",
+    "hint": "👽 Los LICs 'fallan' en intersección y complemento, a diferencia de los regulares."
+  },
+  {
+    "id": "u5_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "GIC para palíndromos",
+    "question": "La gramática que genera L = {w ∈ {a,b}* : w = w^R} (palíndromos) tiene como producciones: S → ______",
+    "correctAnswer": "aSa | bSb | a | b | λ",
+    "alternativeAnswers": [
+      "aSa | bSb | a | b | ε",
+      "aSa|bSb|a|b|λ"
+    ],
+    "explanation": "S → aSa genera palíndromos con a en ambos extremos. S → bSb con b. S → a y S → b son palíndromos de longitud 1. S → λ es el palíndromo vacío. Todas las cadenas palindrómicas se generan así.",
+    "hint": "👽 Un palíndromo se lee igual de izquierda a derecha que de derecha a izquierda."
+  },
+  {
+    "id": "u5_fc5",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Gramáticas IC",
+    "question": "¿Qué es formalmente una Gramática Independiente del Contexto (GIC)?",
+    "correctAnswer": "G = (V, Σ, R, S) donde V = no-terminales, Σ = terminales (V∩Σ=∅), R ⊆ V×(V∪Σ)* son las producciones de la forma A→α, y S ∈ V es el símbolo inicial. Las producciones A→α no dependen del 'contexto' de A.",
+    "explanation": "'Independiente del contexto' significa que A puede reemplazarse por α sin importar qué símbolos rodean a A. Esto contrasta con las gramáticas sensibles al contexto.",
+    "hint": "👾 GIC: A → α, sin importar el contexto de A."
+  },
+  {
+    "id": "u5_fc6",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Árboles de derivación",
+    "question": "¿Qué es un árbol de derivación y qué información proporciona?",
+    "correctAnswer": "Un árbol de derivación (parse tree) es una representación gráfica de una derivación. La raíz es S, los nodos internos son no-terminales, las hojas son terminales. La lectura en preorden de las hojas da la cadena generada. Refleja la ESTRUCTURA SINTÁCTICA de la cadena.",
+    "explanation": "El árbol de derivación es más informativo que la secuencia de derivación porque muestra la estructura jerárquica sin depender del orden de reemplazos.",
+    "hint": "👾 Árbol de derivación = estructura sintáctica visualizada."
+  },
+  {
+    "id": "u5_fc7",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Forma Normal de Chomsky",
+    "question": "¿Qué forma tienen las producciones en la Forma Normal de Chomsky (FNC)?",
+    "correctAnswer": "En FNC, todas las producciones son de la forma A → BC (dos no-terminales) o A → a (un terminal). Adicionalmente, si λ ∈ L(G), se permite S → λ pero S no aparece en ninguna parte derecha. Toda GIC puede convertirse a FNC.",
+    "explanation": "La FNC es muy útil: facilita el algoritmo CYK de parsing (O(n³)) y simplifica demostraciones. Los árboles de derivación en FNC son binarios.",
+    "hint": "👾 FNC: A→BC o A→a. Árbol binario."
+  },
+  {
+    "id": "u5_fc8",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Greibach",
+    "question": "¿Qué ventaja ofrece la Forma Normal de Greibach (FNG) para construir APDs?",
+    "correctAnswer": "En FNG, toda producción es A → aα donde a ∈ Σ y α ∈ V*. Cada paso de derivación consume exactamente un terminal. Esto permite construir un APD directamente: al leer el símbolo 'a', reemplazar A por α en la pila. Una derivación de w tiene exactamente |w| pasos.",
+    "explanation": "La FNG es ideal para APDs deterministas top-down. Cada producción corresponde directamente a una transición del APD.",
+    "hint": "👾 FNG: cada producción consume un terminal → fácil construir APD."
+  },
+  {
+    "id": "u5_fc9",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Ambigüedad en GIC",
+    "question": "¿Qué es una gramática ambigua y por qué es problemática en compiladores?",
+    "correctAnswer": "Una gramática G es ambigua si existe alguna cadena w ∈ L(G) con MÁS DE UN árbol de derivación distinto (o más de una derivación leftmost). En compiladores, la ambigüedad implica que el mismo código fuente puede interpretarse de múltiples maneras, causando resultados impredecibles.",
+    "explanation": "Por ejemplo, 'if a then if b then s1 else s2' tiene dos interpretaciones posibles según a qué 'if' pertenece el 'else'. Los compiladores resuelven esto con reglas adicionales o usando gramáticas no ambiguas.",
+    "hint": "👾 Ambigua = una cadena tiene múltiples árboles. Problema para parsers."
+  },
+  {
+    "id": "u5_t20",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Definición de GIC",
+    "question": "En una GIC, la parte izquierda de cada producción es exactamente un símbolo no-terminal.",
+    "correctAnswer": "true",
+    "explanation": "Por definición, las producciones de una GIC tienen la forma A → α donde A ∈ V (un único no-terminal). Esto es lo que las hace 'independientes del contexto': A puede reemplazarse por α sin importar el contexto.",
+    "hint": "👾 GIC: la parte izquierda siempre es un único no-terminal A."
+  },
+  {
+    "id": "u5_t21",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Lenguaje de GIC",
+    "question": "Todo lenguaje regular es también un lenguaje independiente del contexto (LIC).",
+    "correctAnswer": "true",
+    "explanation": "Los LIC incluyen a los lenguajes regulares como caso especial: toda gramática regular (Tipo 3) es también una GIC (Tipo 2). Por tanto, Regulares ⊆ LIC. La inclusión es estricta: {aⁿbⁿ} es LIC pero no regular.",
+    "hint": "👾 La jerarquía es: Regulares ⊂ LIC ⊂ Sensibles al Contexto."
+  },
+  {
+    "id": "u5_t22",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Derivaciones",
+    "question": "La derivación más a la izquierda (leftmost) y la derivación más a la derecha (rightmost) de la misma cadena siempre producen el mismo árbol de derivación.",
+    "correctAnswer": "true",
+    "explanation": "Aunque las SECUENCIAS de pasos difieren (una reemplaza el no-terminal más a la izquierda, la otra el más a la derecha), el ÁRBOL de derivación resultante es el mismo si la gramática no es ambigua. El árbol captura la estructura independientemente del orden de reemplazos.",
+    "hint": "👾 El árbol es único (en gramáticas no ambiguas), independientemente del orden de derivación."
+  },
+  {
+    "id": "u5_t23",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Ambigüedad en GIC",
+    "question": "Si una gramática G es ambigua, el lenguaje L(G) es necesariamente un lenguaje intrínsecamente ambiguo.",
+    "correctAnswer": "false",
+    "explanation": "Una gramática puede ser ambigua pero el lenguaje puede tener otra gramática no ambigua que lo genere. Un lenguaje es intrínsecamente ambiguo solo si TODAS las gramáticas que lo generan son ambiguas. La ambigüedad es una propiedad de la gramática, no necesariamente del lenguaje.",
+    "hint": "👾 Gramática ambigua ≠ lenguaje intrínsecamente ambiguo."
+  },
+  {
+    "id": "u5_t24",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Chomsky",
+    "question": "Toda GIC puede convertirse a Forma Normal de Chomsky sin cambiar el lenguaje generado.",
+    "correctAnswer": "true",
+    "explanation": "El proceso de conversión a FNC es sistemático y preserva el lenguaje: (1) eliminar λ-producciones, (2) eliminar producciones unitarias, (3) convertir producciones largas en binarias, (4) separar terminales. Cada paso preserva L(G) (con un ajuste menor si λ ∈ L).",
+    "hint": "👾 FNC es una forma normal: cualquier GIC puede escribirse así."
+  },
+  {
+    "id": "u5_t25",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "Los lenguajes independientes del contexto son cerrados bajo intersección.",
+    "correctAnswer": "false",
+    "explanation": "Los LIC NO son cerrados bajo intersección. Contraejemplo clásico: L₁={aⁿbⁿcᵐ|n,m≥0} y L₂={aᵐbⁿcⁿ|n,m≥0} son ambos LIC, pero L₁∩L₂={aⁿbⁿcⁿ|n≥0} NO es LIC.",
+    "hint": "👾 LIC son cerrados bajo ∪, concat, *, pero NO bajo ∩ ni complemento."
+  },
+  {
+    "id": "u5_t26",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Lenguajes IC",
+    "question": "El lenguaje de los palíndromos sobre {a,b} es un lenguaje independiente del contexto.",
+    "correctAnswer": "true",
+    "explanation": "Sí. La GIC: S → aSa | bSb | a | b | λ genera exactamente los palíndromos sobre {a,b}. Esta es una GIC válida (no una gramática regular), así que palíndromos ∈ LIC. Pero no es regular.",
+    "hint": "👾 GIC para palíndromos: S → aSa | bSb | a | b | λ."
+  },
+  {
+    "id": "u5_t27",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Construcción de GIC",
+    "question": "La GIC S → aSb | λ genera el lenguaje {aⁿbⁿ | n ≥ 0}.",
+    "correctAnswer": "true",
+    "explanation": "S → aSb | λ. Derivación: S ⇒ λ (caso n=0), S ⇒ aSb ⇒ ab (n=1), S ⇒ aSb ⇒ aaSbb ⇒ aabb (n=2), etc. En general: S ⇒ⁿ aⁿSbⁿ ⇒ aⁿλbⁿ = aⁿbⁿ. ✓",
+    "hint": "👾 Cada aplicación de S→aSb agrega una 'a' al inicio y una 'b' al final."
+  },
+  {
+    "id": "u5_mc1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Derivaciones",
+    "question": "En la gramática S → AB, A → a, B → b: la derivación S ⇒ AB ⇒ aB ⇒ ab es de tipo:",
+    "options": [
+      "Más a la izquierda (leftmost)",
+      "Más a la derecha (rightmost)",
+      "Aleatoria",
+      "No es una derivación válida"
+    ],
+    "correctAnswer": "Más a la izquierda (leftmost)",
+    "explanation": "En cada paso se reemplaza el no-terminal MÁS A LA IZQUIERDA: S→AB (S es el único), AB→aB (A está más a la izquierda), aB→ab (B es el único). Es una derivación leftmost.",
+    "hint": "👾 Leftmost: reemplazar siempre el no-terminal más a la izquierda primero."
+  },
+  {
+    "id": "u5_mc2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Árboles de derivación",
+    "question": "¿Qué indica que una cadena tiene DOS árboles de derivación distintos en la misma gramática?",
+    "options": [
+      "La gramática es ambigua",
+      "La cadena no pertenece al lenguaje",
+      "La gramática está en Forma Normal de Chomsky",
+      "La gramática tiene producciones λ"
+    ],
+    "correctAnswer": "La gramática es ambigua",
+    "explanation": "Si una cadena tiene dos árboles de derivación distintos en la misma gramática, por definición la gramática ES AMBIGUA. Esto no dice nada sobre si la cadena pertenece o no al lenguaje (claramente sí, porque tiene al menos un árbol).",
+    "hint": "👾 Dos árboles distintos = definición de gramática ambigua."
+  },
+  {
+    "id": "u5_mc3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Formas Normales",
+    "question": "¿Cuántos pasos de derivación tiene cualquier derivación de una cadena w en FNG?",
+    "options": [
+      "|w|",
+      "2|w|",
+      "|w|²",
+      "Depende de la gramática"
+    ],
+    "correctAnswer": "|w|",
+    "explanation": "En FNG, cada producción A → aα consume exactamente un terminal 'a'. Por tanto, para derivar una cadena de longitud |w|, se necesitan exactamente |w| pasos de derivación.",
+    "hint": "👾 FNG: 1 terminal por paso → |w| pasos para cadena de longitud |w|."
+  },
+  {
+    "id": "u5_mc4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Propiedades de LIC",
+    "question": "¿Cuál de los siguientes pares de lenguajes, ambos LIC, tiene una intersección que también es LIC?",
+    "options": [
+      "{aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ}",
+      "{aⁿbⁿ} ∩ {aⁿbⁿ} = {aⁿbⁿ}",
+      "{aⁿbⁿ} ∩ {a*} = {λ}",
+      "{a*b*} ∩ {(ab)*} = {(ab)*}"
+    ],
+    "correctAnswer": "{aⁿbⁿ} ∩ {aⁿbⁿ} = {aⁿbⁿ}",
+    "explanation": "{aⁿbⁿ} ∩ {aⁿbⁿ} = {aⁿbⁿ}, que es LIC. No todos los ejemplos fallan; la intersección de dos LIC puede ser LIC o no. El punto es que los LIC no son CERRADOS bajo intersección (hay contraejemplos), no que siempre falle.",
+    "hint": "👾 Los LIC no son cerrados bajo intersección, pero no todos los casos fallan."
+  },
+  {
+    "id": "u5_mc5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Construcción de GIC",
+    "question": "¿Cuál de las siguientes GICs genera el lenguaje de los paréntesis balanceados?",
+    "options": [
+      "S → (S) | SS | λ",
+      "S → () | (S)",
+      "S → (S) | λ",
+      "S → () | ()S"
+    ],
+    "correctAnswer": "S → (S) | SS | λ",
+    "explanation": "S → (S) genera pares anidados; SS permite concatenación de dos expresiones balanceadas; λ es la base. Juntos generan todas las secuencias de paréntesis balanceados. S → (S) | λ sola no genera '()()', que requiere SS.",
+    "hint": "👾 Se necesita tanto anidamiento (S) como concatenación SS."
+  },
+  {
+    "id": "u5_mc6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "BNF",
+    "question": "¿Cuál es la diferencia principal entre BNF y la notación estándar de GIC?",
+    "options": [
+      "BNF usa ::= en lugar de → y < > para no-terminales",
+      "BNF no puede describir lenguajes independientes del contexto",
+      "BNF solo se usa para lenguajes de programación orientados a objetos",
+      "BNF requiere que todas las producciones estén en Forma Normal de Chomsky"
+    ],
+    "correctAnswer": "BNF usa ::= en lugar de → y < > para no-terminales",
+    "explanation": "BNF (Backus-Naur Form) es simplemente una notación alternativa para GICs: usa ::= para las producciones y < > para los no-terminales. El poder expresivo es idéntico al de las GICs estándar.",
+    "hint": "👾 BNF es solo una notación diferente para GICs, usada en especificaciones de lenguajes."
+  },
+  {
+    "id": "u5_ms1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "¿Bajo cuáles operaciones son cerrados los lenguajes independientes del contexto? (Selecciona todos)",
+    "options": [
+      "Unión (L₁∪L₂)",
+      "Intersección (L₁∩L₂)",
+      "Concatenación (L₁·L₂)",
+      "Complemento (L̄)",
+      "Clausura de Kleene (L*)",
+      "Intersección con lenguaje regular"
+    ],
+    "correctAnswer": "Unión (L₁∪L₂),Concatenación (L₁·L₂),Clausura de Kleene (L*),Intersección con lenguaje regular",
+    "explanation": "LIC son cerrados bajo: unión, concatenación, clausura de Kleene, e intersección con lenguajes regulares. NO son cerrados bajo intersección general ni complemento.",
+    "hint": "👾 LIC cerrados: ∪, concat, *, ∩ con regular. NO cerrados: ∩ general, complemento."
+  },
+  {
+    "id": "u5_ms2",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "easy",
+    "topic": "Gramáticas IC",
+    "question": "¿Cuáles de las siguientes son propiedades de las GICs que las distinguen de las gramáticas regulares? (Selecciona todas)",
+    "options": [
+      "Pueden tener recursión en la parte derecha de las producciones",
+      "Solo tienen producciones de la forma A→aB o A→a",
+      "Pueden generar lenguajes no regulares como {aⁿbⁿ}",
+      "Pueden tener producciones con múltiples no-terminales en la parte derecha",
+      "Son equivalentes en poder a los AFDs"
+    ],
+    "correctAnswer": "Pueden tener recursión en la parte derecha de las producciones,Pueden generar lenguajes no regulares como {aⁿbⁿ},Pueden tener producciones con múltiples no-terminales en la parte derecha",
+    "explanation": "Las GICs son más poderosas que las gramáticas regulares: pueden tener producciones como A→BC, A→aSb (recursión en el medio), etc. Las gramáticas regulares solo tienen A→aB o A→a.",
+    "hint": "👾 GIC > gramática regular: producciones más generales."
+  },
+  {
+    "id": "u5_mp1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Formas Normales",
+    "question": "Relaciona cada forma normal con su característica principal.",
+    "pairs": {
+      "FNC (Chomsky)": "Producciones A→BC o A→a; árboles binarios",
+      "FNG (Greibach)": "Producciones A→aα; cada paso consume un terminal",
+      "BNF": "Notación con ::= y <no-terminal>; usada en especificaciones",
+      "FNC + CYK": "Permite parsing en tiempo O(n³)"
+    },
+    "correctAnswer": "",
+    "explanation": "Cada forma normal tiene una característica y un uso específicos en teoría de lenguajes y compiladores.",
+    "hint": "👾 FNC=binario, FNG=un terminal por paso, BNF=notación, CYK=parsing eficiente."
+  },
+  {
+    "id": "u5_mp2",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "easy",
+    "topic": "Lenguajes IC",
+    "question": "Relaciona cada lenguaje con la GIC más simple que lo genera.",
+    "pairs": {
+      "{aⁿbⁿ | n ≥ 0}": "S → aSb | λ",
+      "Palíndromos sobre {a,b}": "S → aSa | bSb | a | b | λ",
+      "Paréntesis balanceados": "S → (S)S | λ",
+      "Expresiones aritméticas simples": "E → E+E | E*E | (E) | id"
+    },
+    "correctAnswer": "",
+    "explanation": "Estos son los ejemplos canónicos de lenguajes LIC con sus GICs características.",
+    "hint": "👾 Cada lenguaje tiene una estructura recursiva que refleja directamente la GIC."
+  },
+  {
+    "id": "u5_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Derivaciones leftmost",
+    "question": "Para la GIC S→AB, A→aa, B→bb: la derivación leftmost de 'aabb' es S⇒AB⇒______⇒aabb.",
+    "correctAnswer": "aaB",
+    "alternativeAnswers": [
+      "Aabb",
+      "aaB"
+    ],
+    "explanation": "Leftmost: siempre reemplazar el no-terminal más a la izquierda. S⇒AB (reemplaza S), ⇒aaB (reemplaza A, el más a la izquierda), ⇒aabb (reemplaza B).",
+    "hint": "👾 Leftmost = reemplazar siempre el no-terminal más a la izquierda."
+  },
+  {
+    "id": "u5_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Construcción de GIC",
+    "question": "La GIC S → SS | (S) | λ es ______ (ambigua/no ambigua) para la cadena '()()'.",
+    "correctAnswer": "ambigua",
+    "explanation": "'()()' puede derivarse como: (1) S⇒SS⇒(S)(S)⇒()(S)⇒()() con un árbol; (2) existe otro árbol también. La gramática es ambigua.",
+    "hint": "👾 Busca si existe más de una derivación leftmost para '()()'."
+  },
+  {
+    "id": "u5_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Conversión a FNC",
+    "question": "Al convertir S→ABC a FNC, se introduce una variable nueva D tal que S→AD y D→______.",
+    "correctAnswer": "BC",
+    "alternativeAnswers": [
+      "B C"
+    ],
+    "explanation": "En FNC, las producciones deben tener exactamente 2 no-terminales en la parte derecha. S→ABC se rompe en: S→AD y D→BC, donde D es una nueva variable auxiliar.",
+    "hint": "👾 FNC limita a 2 no-terminales por producción. Cadenas más largas se parten en parejas."
+  },
+  {
+    "id": "u5_ds1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Derivaciones leftmost",
+    "question": "Ordena los pasos de la derivación leftmost de 'aabb' con la GIC S→aSb|λ.",
+    "dragItems": [
+      "S ⇒ aSb  (aplicar S→aSb)",
+      "aSb ⇒ aaSbb  (aplicar S→aSb al S interior)",
+      "aaSbb ⇒ aaλbb = aabb  (aplicar S→λ)"
+    ],
+    "correctAnswer": "0,1,2",
+    "explanation": "La derivación construye la cadena 'desde afuera hacia adentro': primero pone el marco 'a_b', luego 'aa_bb', y finalmente aplica S→λ para completar.",
+    "hint": "👾 Cada aplicación de S→aSb añade un par (a,b) alrededor del S central."
+  },
+  {
+    "id": "u5_ds2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Conversión a FNC",
+    "question": "Ordena los pasos para convertir una GIC a Forma Normal de Chomsky.",
+    "dragItems": [
+      "Eliminar λ-producciones (A→λ, excepto S→λ si λ∈L).",
+      "Eliminar producciones unitarias (A→B donde A,B son no-terminales).",
+      "Convertir producciones largas (A→X₁X₂…Xₙ con n>2) introduciendo nuevas variables.",
+      "Convertir producciones mixtas (terminales en producciones con 2+ símbolos) añadiendo Ca→a."
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "El orden de los pasos es importante: primero limpiar λ-producciones y unitarias, luego normalizar el tamaño y los tipos de símbolos.",
+    "hint": "👾 El orden: λ-prod → unitarias → largas → mixtas."
+  },
+  {
+    "id": "u5_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "GIC para palíndromos",
+    "question": "Clasifica cada cadena indicando si es un palíndromo o no sobre {a,b}.",
+    "categories": [
+      "Palíndromo",
+      "No es palíndromo"
+    ],
+    "items": [
+      {
+        "text": "abba",
+        "category": "Palíndromo"
+      },
+      {
+        "text": "abab",
+        "category": "No es palíndromo"
+      },
+      {
+        "text": "a",
+        "category": "Palíndromo"
+      },
+      {
+        "text": "λ (cadena vacía)",
+        "category": "Palíndromo"
+      },
+      {
+        "text": "abcba",
+        "category": "Palíndromo"
+      },
+      {
+        "text": "aab",
+        "category": "No es palíndromo"
+      }
+    ],
+    "correctAnswer": "abba:Palíndromo,abab:No es palíndromo,a:Palíndromo,λ (cadena vacía):Palíndromo,abcba:Palíndromo,aab:No es palíndromo",
+    "explanation": "Un palíndromo se lee igual de izquierda a derecha que de derecha a izquierda. λ y cualquier símbolo solo son palíndromos triviales.",
+    "hint": "👾 Compara el carácter i con el carácter (n-i) para toda i."
+  },
+  {
+    "id": "u5_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Propiedades de LIC",
+    "question": "Clasifica cada lenguaje como LIC o no LIC.",
+    "categories": [
+      "Es LIC",
+      "No es LIC"
+    ],
+    "items": [
+      {
+        "text": "{aⁿbⁿ | n ≥ 0}",
+        "category": "Es LIC"
+      },
+      {
+        "text": "{aⁿbⁿcⁿ | n ≥ 0}",
+        "category": "No es LIC"
+      },
+      {
+        "text": "Palíndromos sobre {a,b}",
+        "category": "Es LIC"
+      },
+      {
+        "text": "{ww | w ∈ {a,b}*} (copia exacta)",
+        "category": "No es LIC"
+      },
+      {
+        "text": "{w ∈ {a,b}* | w termina en 'ab'}",
+        "category": "Es LIC"
+      },
+      {
+        "text": "{aⁿ | n es potencia de 2}",
+        "category": "No es LIC"
+      }
+    ],
+    "correctAnswer": "{aⁿbⁿ | n ≥ 0}:Es LIC,{aⁿbⁿcⁿ | n ≥ 0}:No es LIC,Palíndromos sobre {a,b}:Es LIC,{ww | w ∈ {a,b}*} (copia exacta):No es LIC,{w ∈ {a,b}* | w termina en 'ab'}:Es LIC,{aⁿ | n es potencia de 2}:No es LIC",
+    "explanation": "Los LIC pueden 'emparejar' dos grupos pero no tres. {aⁿbⁿcⁿ} y {ww} requieren más poder que una GIC.",
+    "hint": "👾 Los LIC no pueden 'contar tres grupos' ni 'copiar' strings arbitrariamente."
+  },
+  {
+    "id": "u5_seq1",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Derivaciones rightmost",
+    "question": "GIC: S→AB, A→a|aA, B→b. Derivación RIGHTMOST de 'aab'.",
+    "steps": [
+      {
+        "label": "Inicio",
+        "value": "S"
+      },
+      {
+        "label": "Aplicar S→AB (S es el único NT)",
+        "value": "AB"
+      },
+      {
+        "label": "Aplicar B→b (B más a la derecha)",
+        "value": "Ab"
+      },
+      {
+        "label": "Aplicar A→aA (A más a la derecha)",
+        "value": "aAb"
+      },
+      {
+        "label": "Aplicar A→a",
+        "value": "aab"
+      }
+    ],
+    "correctAnswer": "aab",
+    "explanation": "Derivación rightmost: S⇒AB⇒Ab⇒aAb⇒aab. Siempre se reemplaza el no-terminal más a la derecha.",
+    "hint": "👾 Rightmost: el no-terminal más a la derecha se reemplaza primero."
+  },
+  {
+    "id": "u5_seq2",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Construcción de árboles",
+    "question": "GIC: S→aSb|λ. Describe el árbol de derivación de 'aabb'.",
+    "steps": [
+      {
+        "label": "Raíz",
+        "value": "S"
+      },
+      {
+        "label": "S→aSb: hijos de la raíz S",
+        "value": "a, S, b"
+      },
+      {
+        "label": "S→aSb: hijos del S interior",
+        "value": "a, S, b"
+      },
+      {
+        "label": "S→λ: el S más interior",
+        "value": "λ"
+      },
+      {
+        "label": "Hojas de izquierda a derecha",
+        "value": "a, a, λ, b, b = aabb"
+      }
+    ],
+    "correctAnswer": "aabb",
+    "explanation": "El árbol tiene 2 niveles de S→aSb, con S→λ al final. Las hojas en orden son: a, a, b, b = 'aabb'. La estructura refleja el emparejamiento simétrico.",
+    "hint": "👾 Cada nivel del árbol añade un par (a,b) exterior."
+  },
+  {
+    "id": "u5_p4",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Diseño de GIC",
+    "question": "La GIC S→0S1|01 genera el lenguaje {0ⁿ1ⁿ | n ≥ 1}. ¿Cuántos pasos de derivación leftmost necesita para generar '0001'? (Nota: debería ser 000111, pero para 3 unos de cada uno)",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos"
+    ],
+    "explanation": "Para '0011' (n=2): S⇒0S1 (paso 1), 0S1⇒0011 (paso 2, usando S→01). Total: 2 pasos. Para '000111' (n=3): 3 pasos.",
+    "hint": "👾 Cada aplicación de S→0S1 añade un nivel. La base S→01 da '01'."
+  },
+  {
+    "id": "u5_mc7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Gramáticas IC",
+    "question": "En la GIC S → AB, A → aA | λ, B → bB | λ, ¿cuál de estas cadenas NO pertenece al lenguaje?",
+    "options": [
+      "λ",
+      "ab",
+      "ba",
+      "aabb"
+    ],
+    "correctAnswer": "ba",
+    "explanation": "La gramática genera a*b*: primero todas las a's (de A) luego todas las b's (de B). 'ba' tiene 'b' antes de 'a', que no es posible. λ ✓, ab ✓, aabb ✓.",
+    "hint": "👾 A genera a's, B genera b's. El orden es siempre a's primero, luego b's."
+  },
+  {
+    "id": "u5_t28",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Construcción de GIC",
+    "question": "Una GIC puede tener producciones de la forma A → BC donde A, B, C son no-terminales.",
+    "correctAnswer": "true",
+    "explanation": "Sí. A → BC es una producción perfectamente válida en una GIC. No hay terminal en la parte derecha, pero eso está permitido (a menos que estemos en FNC o FNG). La GIC solo requiere que la parte izquierda sea un único no-terminal.",
+    "hint": "👾 GIC: parte izquierda = un no-terminal. Parte derecha = cualquier cadena de V∪Σ."
+  },
+  {
+    "id": "u5_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Árboles de derivación",
+    "question": "¿Cuántas hojas tiene el árbol de derivación de 'ab' con la GIC S → AB, A → a, B → b?",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos"
+    ],
+    "explanation": "El árbol: raíz S, hijos A y B; A tiene hoja 'a', B tiene hoja 'b'. Total: 2 hojas (los terminales 'a' y 'b'). El número de hojas = longitud de la cadena generada.",
+    "hint": "👾 Las hojas del árbol de derivación son los terminales de la cadena."
+  },
+  {
+    "id": "u5_mc8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Ambigüedad en GIC",
+    "question": "La gramática E → E+E | E*E | (E) | id es ambigua. ¿Para qué cadena se puede demostrar la ambigüedad de forma más directa?",
+    "options": [
+      "id",
+      "id+id",
+      "id+id*id",
+      "(id+id)"
+    ],
+    "correctAnswer": "id+id*id",
+    "explanation": "'id+id*id' tiene dos árboles: uno donde '+' es raíz (suma de id con id*id) y otro donde '*' es raíz ((id+id) multiplicado por id). Esto refleja la ambigüedad de la precedencia de operadores.",
+    "hint": "👾 Dos operadores distintos sin precedencia definida → ambigüedad."
+  },
+  {
+    "id": "u5_t29",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Formas Normales",
+    "question": "En la FNC, si λ ∈ L(G), solo se permite la producción S → λ, y S no puede aparecer en ninguna parte derecha.",
+    "correctAnswer": "true",
+    "explanation": "Esta es la convención estándar de FNC para manejar λ en el lenguaje. Si λ ∈ L, se agrega S → λ, pero se garantiza que S no aparece en partes derechas para no propagar λ-derivaciones indirectas.",
+    "hint": "👾 FNC y λ: se permite S→λ pero S no puede estar en ninguna parte derecha."
+  },
+  {
+    "id": "u5_ms3",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Derivaciones",
+    "question": "¿Cuáles de las siguientes son propiedades de la derivación leftmost? (Selecciona todas)",
+    "options": [
+      "Siempre reemplaza el no-terminal más a la izquierda",
+      "El árbol de derivación resultante es único (en gramáticas no ambiguas)",
+      "Es la base del parsing top-down",
+      "Es equivalente a la derivación rightmost en gramáticas no ambiguas",
+      "Siempre produce la cadena en menos pasos que la derivación rightmost"
+    ],
+    "correctAnswer": "Siempre reemplaza el no-terminal más a la izquierda,El árbol de derivación resultante es único (en gramáticas no ambiguas),Es la base del parsing top-down,Es equivalente a la derivación rightmost en gramáticas no ambiguas",
+    "explanation": "Leftmost y rightmost producen el mismo árbol en gramáticas no ambiguas. Leftmost es la base de parsers top-down. No hay diferencia en el número de pasos.",
+    "hint": "👾 Leftmost/rightmost: mismo árbol, diferente orden de reemplazos."
+  },
+  {
+    "id": "u5_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Conversión a FNC",
+    "question": "En la conversión a FNC, la producción A → a es ya una producción FNC válida. ¿Verdadero o falso? Escribe 'verdadero' o 'falso'.",
+    "correctAnswer": "verdadero",
+    "alternativeAnswers": [
+      "true",
+      "Verdadero",
+      "V"
+    ],
+    "explanation": "Sí. A → a es exactamente el tipo 'A → a' de FNC (producción con un único terminal). Ya está en FNC. Solo las producciones con 2+ símbolos o mezclas de terminales/no-terminales necesitan ajuste.",
+    "hint": "👾 FNC acepta A→a (terminal único). Solo necesita ajuste si hay mezclas o secuencias largas."
+  },
+  {
+    "id": "u5_ds3",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "easy",
+    "topic": "Árboles de derivación",
+    "question": "Para la GIC S → aSb | λ y la cadena 'ab', ordena las derivaciones leftmost.",
+    "dragItems": [
+      "S",
+      "aSb (aplicar S → aSb)",
+      "aλb = ab (aplicar S → λ)"
+    ],
+    "correctAnswer": "0,1,2",
+    "explanation": "Derivación: S ⇒ aSb ⇒ aλb = ab. Solo se necesitan 2 pasos para la cadena más corta no vacía del lenguaje.",
+    "hint": "👾 Cada aplicación de S→aSb añade los símbolos extremos. S→λ cierra la derivación."
+  },
+  {
+    "id": "u5_ext_t1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Gramáticas IC",
+    "question": "¿Cuál es la forma general de una producción de GIC?",
+    "options": [
+      "A → α (con A ∈ V, α ∈ (V∪Σ)*)",
+      "A → aB (con A,B∈V, a∈Σ)",
+      "α → β (con α,β ∈ (V∪Σ)+)",
+      "A → BC (con A,B,C∈V)"
+    ],
+    "correctAnswer": "A → α (con A ∈ V, α ∈ (V∪Σ)*)",
+    "explanation": "En una GIC, la parte izquierda es siempre un único no-terminal A, y la parte derecha es cualquier cadena de terminales y no-terminales.",
+    "hint": "👾 GIC: parte izquierda = 1 no-terminal. Parte derecha = cualquier cadena (V∪Σ)*."
+  },
+  {
+    "id": "u5_ext_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "Si L₁ es regular y L₂ es LIC, entonces L₁ ∩ L₂ es LIC.",
+    "correctAnswer": "true",
+    "explanation": "Los LIC son cerrados bajo intersección con lenguajes regulares. Esto se prueba construyendo un 'producto cartesiano' del APD de L₂ con el AFD de L₁.",
+    "hint": "👾 LIC ∩ Regular = LIC. (Pero LIC ∩ LIC puede no ser LIC.)"
+  },
+  {
+    "id": "u5_ext_t3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Chomsky",
+    "question": "¿Cuáles son los 4 pasos para convertir una GIC a FNC?",
+    "correctAnswer": "1) Eliminar λ-producciones (A→λ), excepto S→λ si λ∈L. 2) Eliminar producciones unitarias (A→B). 3) Romper producciones largas (A→X₁X₂…Xₙ, n>2) introduciendo nuevas variables. 4) Convertir producciones mixtas (terminales en producciones con ≥2 símbolos) con Ca→a.",
+    "explanation": "El resultado: producciones solo de la forma A→BC o A→a (y opcionalmente S→λ). Usada para el algoritmo CYK de parsing.",
+    "hint": "👾 FNC: 4 pasos. λ-prod → unitarias → largas → mixtas."
+  },
+  {
+    "id": "u5_ext_t4",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "¿Cuáles operaciones preservan los LIC (son cerradas)? (Selecciona todas)",
+    "options": [
+      "Unión L₁∪L₂",
+      "Intersección L₁∩L₂",
+      "Concatenación L₁·L₂",
+      "Complemento L̄",
+      "Clausura de Kleene L*",
+      "Intersección con lenguaje regular"
+    ],
+    "correctAnswer": "Unión L₁∪L₂,Concatenación L₁·L₂,Clausura de Kleene L*,Intersección con lenguaje regular",
+    "explanation": "LIC cerrados: ∪, ·, *, ∩ con regular. NO cerrados: ∩ general, complemento. Estas propiedades son clave para probar que un lenguaje es LIC.",
+    "hint": "👾 LIC: cerrado bajo ∪, concat, *, ∩regular. No bajo ∩ y ¬."
+  },
+  {
+    "id": "u5_ext_t5",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Construcción de GIC",
+    "question": "La GIC S → SS | (S) | λ genera el lenguaje de los paréntesis bien balanceados.",
+    "correctAnswer": "true",
+    "explanation": "S→SS: concatenar dos expresiones balanceadas. S→(S): meter una expresión balanceada entre paréntesis. S→λ: la cadena vacía está balanceada. Juntas generan exactamente las secuencias de paréntesis balanceados.",
+    "hint": "👾 S→SS (concat), S→(S) (anidamiento), S→λ (base)."
+  },
+  {
+    "id": "u5_ext_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Ambigüedad en GIC",
+    "question": "Una gramática G es ambigua si y solo si:",
+    "options": [
+      "Existe alguna cadena con dos derivaciones leftmost distintas",
+      "Toda cadena tiene exactamente una derivación",
+      "No existen producciones unitarias (A→B)",
+      "Las producciones están en FNC"
+    ],
+    "correctAnswer": "Existe alguna cadena con dos derivaciones leftmost distintas",
+    "explanation": "Equivalentemente: existe alguna cadena con dos árboles de derivación distintos. Una derivación leftmost única equivale a un único árbol de derivación (para gramáticas no ambiguas).",
+    "hint": "👾 Ambigua = dos árboles distintos para la misma cadena = dos deriv. leftmost distintas."
+  },
+  {
+    "id": "u5_ext_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Ambigüedad en GIC",
+    "question": "Si L es un lenguaje intrínsecamente ambiguo, entonces L no es LIC.",
+    "correctAnswer": "false",
+    "explanation": "Existen lenguajes LIC que son intrínsecamente ambiguos (toda gramática que los genera es ambigua). El LIC más famoso que es intrínsecamente ambiguo es el lenguaje de las expresiones aritméticas sin precedencia. La ambigüedad intrínseca no implica que el lenguaje no sea LIC.",
+    "hint": "👾 Intrínsecamente ambiguo ≠ no LIC. El lenguaje puede ser LIC aunque toda GIC sea ambigua."
+  },
+  {
+    "id": "u5_ext_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Árboles de derivación",
+    "question": "Las hojas del árbol de derivación, leídas de izquierda a derecha, forman:",
+    "options": [
+      "La cadena generada por la derivación",
+      "La lista de producciones aplicadas",
+      "Los no-terminales usados en la derivación",
+      "El símbolo inicial S"
+    ],
+    "correctAnswer": "La cadena generada por la derivación",
+    "explanation": "Las hojas del árbol de derivación son terminales (y posiblemente λ). Leerlos en orden (preorden de hojas) da la cadena generada.",
+    "hint": "👾 Hojas de izquierda a derecha = la cadena generada."
+  },
+  {
+    "id": "u5_ext_t9",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Forma Normal de Greibach",
+    "question": "¿En qué consiste la Forma Normal de Greibach (FNG) y para qué sirve?",
+    "correctAnswer": "En FNG, toda producción tiene la forma A → aα donde a∈Σ y α∈V*. Cada paso de derivación consume exactamente un terminal. Sirve para: (1) construir APDs directamente desde la GIC, (2) garantizar que una derivación de w tiene exactamente |w| pasos.",
+    "explanation": "La FNG facilita la construcción de APDs predictivos top-down: leer a → reemplazar A por α en la pila.",
+    "hint": "👾 FNG: A→aα. Un terminal por paso. APD directo."
+  },
+  {
+    "id": "u5_ext_t10",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Lenguajes IC",
+    "question": "El lenguaje {aⁿbⁿcⁿ | n ≥ 0} es un lenguaje independiente del contexto.",
+    "correctAnswer": "false",
+    "explanation": "No. Se puede demostrar con el Lema de Bombeo para LIC que {aⁿbⁿcⁿ} no es LIC. Un APD no puede verificar que los tres grupos son iguales (la pila solo puede llevar cuenta de dos grupos a la vez).",
+    "hint": "👾 {aⁿbⁿcⁿ} requiere verificar 3 grupos → más allá de LIC."
+  },
+  {
+    "id": "u5_ext_t11",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Lenguajes IC",
+    "question": "Relaciona cada lenguaje con su clasificación formal.",
+    "pairs": {
+      "{aⁿbⁿ | n≥0}": "LIC (no regular)",
+      "{w | w = wᴿ} (palíndromos)": "LIC (no regular)",
+      "{aⁿbⁿcⁿ | n≥0}": "No es LIC",
+      "Todo lenguaje regular": "También es LIC (LIC ⊃ Regulares)"
+    },
+    "correctAnswer": "",
+    "explanation": "La jerarquía es estricta: Regulares ⊂ LIC ⊂ Decidibles. Hay lenguajes LIC que no son regulares y lenguajes decidibles que no son LIC.",
+    "hint": "👾 Jerarquía: Regular ⊂ LIC ⊂ Decidible."
+  },
+  {
+    "id": "u5_ext_t12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Chomsky",
+    "question": "Al convertir la producción S → ABCD a FNC, ¿cuántas nuevas variables auxiliares se necesitan?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "2",
+    "explanation": "S→ABCD se descompone en: S→AD₁ (D₁ nueva), D₁→BD₂ (D₂ nueva), D₂→CD. Necesitamos 2 variables nuevas para reducir de longitud 4 a longitud 2.",
+    "hint": "👾 Longitud n → n-2 variables nuevas. ABCD (4) → 4-2=2 variables."
+  },
+  {
+    "id": "u5_ext_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Derivaciones leftmost",
+    "question": "GIC: S→aSb|ab. ¿Cuántos pasos de derivación leftmost necesita generar 'aabb'?",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos"
+    ],
+    "explanation": "S ⇒ aSb (paso 1) ⇒ aabb (paso 2, usando S→ab). Total: 2 pasos.",
+    "hint": "👾 Cada aplicación de S→aSb añade un nivel. La base S→ab cierra."
+  },
+  {
+    "id": "u5_ext_p2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Árboles de derivación",
+    "question": "Para la GIC S→AB, A→aa, B→bb: clasifica cada cadena según si pertenece o no al lenguaje.",
+    "categories": [
+      "Pertenece a L(G)",
+      "No pertenece a L(G)"
+    ],
+    "items": [
+      {
+        "text": "aabb",
+        "category": "Pertenece a L(G)"
+      },
+      {
+        "text": "abab",
+        "category": "No pertenece a L(G)"
+      },
+      {
+        "text": "abba",
+        "category": "No pertenece a L(G)"
+      },
+      {
+        "text": "aabb (cualquier otra permutación)",
+        "category": "No pertenece a L(G)"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "S→AB→aabb: la única cadena generada es 'aabb'. No hay producciones que generen permutaciones.",
+    "hint": "👾 S→AB→aaA reemplaza primero, luego bb. Solo 'aabb' posible."
+  },
+  {
+    "id": "u5_ext_p3",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Conversión a FNC",
+    "question": "Ordena los pasos para convertir S → aBC a FNC.",
+    "dragItems": [
+      "Verificar si hay λ-producciones o unitarias (no en este caso).",
+      "Crear variable nueva Cₐ con Cₐ → a (para separar el terminal).",
+      "Reemplazar S → aBC por S → CₐBC.",
+      "Descomponer S → CₐBC: S → CₐD₁, D₁ → BC.",
+      "Resultado en FNC: S→CₐD₁, D₁→BC, Cₐ→a."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "FNC: terminales con ≥2 símbolos → variable nueva. Producciones largas → cadena de binarias.",
+    "hint": "👾 FNC: paso terminal → paso longitud 2."
+  },
+  {
+    "id": "u5_ext_p4",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "El lenguaje {w | w tiene igual número de a's que de b's} es un LIC.",
+    "correctAnswer": "true",
+    "explanation": "Sí. GIC: S → aSbS | bSaS | λ genera exactamente las cadenas con igual número de a's y b's (todas las secuencias balanceadas de paréntesis generalizadas). Es LIC, aunque no regular.",
+    "hint": "👾 GIC: S→aSbS|bSaS|λ. Igual número de a's y b's = LIC."
+  },
+  {
+    "id": "u5_ext_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Ambigüedad en GIC",
+    "question": "Para la GIC E→E+E|E*E|id, la cadena 'id+id*id' tiene ______ árbol(es) de derivación distinto(s).",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos",
+      "al menos 2"
+    ],
+    "explanation": "Dos árboles: (1) raíz E→E+E con el E derecho = id*id (+ tiene menor precedencia), (2) raíz E→E*E con el E izquierdo = id+id (interpretación ambigua). Por eso la gramática es ambigua.",
+    "hint": "👾 Sin precedencia de operadores → dos interpretaciones posibles."
+  },
+  {
+    "id": "u5_ext_p6",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Construcción de GIC",
+    "question": "¿Cuál GIC genera exactamente el lenguaje {aⁿb²ⁿ | n ≥ 1}?",
+    "options": [
+      "S → aSbb | abb",
+      "S → ab | abb | aabb",
+      "S → aSbb | ab",
+      "S → aSb | ab"
+    ],
+    "correctAnswer": "S → aSbb | abb",
+    "explanation": "S→aSbb agrega una 'a' y dos 'b's. S→abb es la base (n=1: ab²). Derivación: S⇒aSbb⇒aaSbbbb⇒... Da aⁿb²ⁿ. ✓",
+    "hint": "👾 Por cada 'a' se agregan dos 'b's: S→aSbb con base abb."
+  },
+  {
+    "id": "u5_ext_p7",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Derivaciones rightmost",
+    "question": "GIC: S→AB, A→aA|a, B→bB|b. Derivación rightmost de 'ab'.",
+    "steps": [
+      {
+        "label": "Inicio",
+        "value": "S"
+      },
+      {
+        "label": "S→AB (S es el único NT)",
+        "value": "AB"
+      },
+      {
+        "label": "B→b (B es el NT más a la derecha)",
+        "value": "Ab"
+      },
+      {
+        "label": "A→a (A es el NT más a la derecha)",
+        "value": "ab"
+      }
+    ],
+    "correctAnswer": "ab",
+    "explanation": "Rightmost: siempre reemplazar el NT más a la DERECHA. S→AB→Ab→ab. La gramática genera a+b+ (una o más a's seguidas de una o más b's).",
+    "hint": "👾 Rightmost: el NT más a la derecha se reemplaza primero."
+  },
+  {
+    "id": "u5_ext_p8",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Propiedades de LIC",
+    "question": "Clasifica cada par de lenguajes según si su INTERSECCIÓN es necesariamente LIC.",
+    "categories": [
+      "Intersección siempre LIC",
+      "Intersección puede no ser LIC"
+    ],
+    "items": [
+      {
+        "text": "Dos lenguajes regulares",
+        "category": "Intersección siempre LIC"
+      },
+      {
+        "text": "Un LIC y un lenguaje regular",
+        "category": "Intersección siempre LIC"
+      },
+      {
+        "text": "Dos LIC cualesquiera",
+        "category": "Intersección puede no ser LIC"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Regular∩Regular=Regular(LIC). LIC∩Regular=LIC. LIC∩LIC puede no ser LIC (ej: {aⁿbⁿcᵐ}∩{aᵐbⁿcⁿ}={aⁿbⁿcⁿ} no es LIC).",
+    "hint": "👾 LIC cerrado bajo ∩ con regular, pero no bajo ∩ en general."
+  },
+  {
+    "id": "u5_ext_p9",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Árboles de derivación",
+    "question": "El número de hojas del árbol de derivación de una cadena w por la GIC es siempre ______ (en relación con la longitud de la cadena).",
+    "correctAnswer": "igual a la longitud de la cadena",
+    "alternativeAnswers": [
+      "|w|",
+      "la misma que |w|"
+    ],
+    "explanation": "Cada hoja del árbol es un terminal (o λ). La concatenación de todas las hojas en orden da la cadena generada. Por tanto, el número de hojas = |w|.",
+    "hint": "👾 Hojas = terminales = símbolos de la cadena = |w| hojas."
+  },
+  {
+    "id": "u5_ext_p10",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Construcción de GIC",
+    "question": "¿Cuáles de las siguientes GICs generan EXACTAMENTE el lenguaje de palíndromos sobre {a,b}? (Selecciona todas las correctas)",
+    "options": [
+      "S → aSa | bSb | a | b | λ",
+      "S → aSa | bSb | a | b",
+      "S → aSa | bSb | λ",
+      "S → ε | a | b | aSa | bSb"
+    ],
+    "correctAnswer": "S → aSa | bSb | a | b | λ,S → ε | a | b | aSa | bSb",
+    "explanation": "Un palíndromo puede ser: vacío (λ), un símbolo solo (a o b), o un símbolo + palíndromo + mismo símbolo (aSa/bSb). Sin 'a|b', se pierden palíndromos de longitud impar > 1. Sin λ, se pierde el palíndromo vacío.",
+    "hint": "👾 Palíndromos: λ, a, b, aSa, bSb. Todos son necesarios."
+  },
+  {
+    "id": "u5_ext_p11",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Derivaciones leftmost",
+    "question": "Ordena los pasos de la derivación leftmost de 'aaabbb' con la GIC S→aSb|λ.",
+    "dragItems": [
+      "S ⇒ aSb",
+      "aSb ⇒ aaSbb",
+      "aaSbb ⇒ aaaSbbb",
+      "aaaSbbb ⇒ aaaλbbb = aaabbb"
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "Tres aplicaciones de S→aSb y una de S→λ generan a³b³ = 'aaabbb'.",
+    "hint": "👾 Cada S→aSb agrega un par (a,b). Tres veces → aaa_bbb."
+  },
+  {
+    "id": "u5_ext_p12",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Greibach",
+    "question": "En FNG, la producción A→bBC ya está en forma normal. ¿Cuántos pasos de derivación tiene cualquier derivación de una cadena w de longitud 5 a partir de esta GIC en FNG?",
+    "correctAnswer": "5",
+    "alternativeAnswers": [
+      "cinco"
+    ],
+    "explanation": "En FNG, cada producción consume exactamente un terminal. Por tanto, para generar |w|=5 terminales, se necesitan exactamente 5 pasos de derivación.",
+    "hint": "👾 FNG: 1 terminal por paso. |w| pasos para generar w."
+  },
+  {
+    "id": "u5_r01",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Gramáticas IC",
+    "question": "¿Cuál de los siguientes lenguajes NO puede ser generado por ninguna GIC?",
+    "options": [
+      "{aⁿbⁿcⁿ | n≥0}",
+      "Palíndromos sobre {a,b}",
+      "{aⁿbⁿ | n≥0}",
+      "Expresiones aritméticas balanceadas"
+    ],
+    "correctAnswer": "{aⁿbⁿcⁿ | n≥0}",
+    "explanation": "{aⁿbⁿcⁿ} no es LIC (se puede demostrar con el Lema de Bombeo para LIC). Los otros tres sí son LIC con GICs conocidas.",
+    "hint": "👾 Tres grupos iguales = más allá de los LIC."
+  },
+  {
+    "id": "u5_r02",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Árboles de derivación",
+    "question": "Para una gramática NO ambigua, cada cadena del lenguaje tiene exactamente UN árbol de derivación.",
+    "correctAnswer": "true",
+    "explanation": "Por definición de gramática no ambigua: toda cadena w ∈ L(G) tiene exactamente un árbol de derivación (equivalentemente, exactamente una derivación leftmost).",
+    "hint": "👾 No ambigua ↔ árbol único. Ambigua ↔ existe cadena con 2+ árboles."
+  },
+  {
+    "id": "u5_r03",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Lenguajes IC",
+    "question": "¿Cuál es el Lema de Bombeo para LIC?",
+    "correctAnswer": "Si L es LIC, existe una constante n tal que para toda w∈L con |w|≥n, se puede escribir w=uvxyz con: (1)|vy|≥1, (2)|vxy|≤n, (3) para todo i≥0: uvⁱxyⁱz∈L. Las dos partes que se 'bombean' (v e y) mantienen la cadena en L cuando se repiten el mismo número de veces.",
+    "explanation": "A diferencia del Lema para regulares (bombea una parte), el Lema para LIC bombea DOS partes simultáneamente.",
+    "hint": "👾 LIC: bombea v e y juntas. w=uvxyz, condiciones (1)-(3)."
+  },
+  {
+    "id": "u5_r04",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "Clasifica cada lenguaje como LIC o no LIC.",
+    "categories": [
+      "LIC",
+      "No LIC"
+    ],
+    "items": [
+      {
+        "text": "{aⁿbᵐ | n≤m}",
+        "category": "LIC"
+      },
+      {
+        "text": "{aⁿbⁿcⁿ | n≥1}",
+        "category": "No LIC"
+      },
+      {
+        "text": "Expresiones aritméticas bien formadas",
+        "category": "LIC"
+      },
+      {
+        "text": "{ww | w∈{a,b}*} (copias)",
+        "category": "No LIC"
+      },
+      {
+        "text": "{aⁿb²ⁿ | n≥0}",
+        "category": "LIC"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "LIC: aⁿbᵐ con relación simple, expresiones aritméticas, aⁿb²ⁿ. No LIC: tres grupos iguales, copias exactas (requieren comparar dos mitades).",
+    "hint": "👾 LIC: emparejar 2 grupos. No LIC: emparejar 3+ grupos o copiar sin marcador."
+  },
+  {
+    "id": "u5_r05",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Forma Normal de Chomsky",
+    "question": "¿Cuál producción SÍ está en Forma Normal de Chomsky (FNC)?",
+    "options": [
+      "S → AB",
+      "S → aAB",
+      "S → ABC",
+      "S → a (salvo para el símbolo inicial si λ∈L)"
+    ],
+    "correctAnswer": "S → AB",
+    "explanation": "FNC permite: A→BC (dos no-terminales), A→a (un terminal), y opcionalmente S→λ si λ∈L(G). 'S→AB' con A,B∈V es forma válida de FNC.",
+    "hint": "👾 FNC: A→BC o A→a. No mezclar terminales con NT en el lado derecho (excepto solos)."
+  },
+  {
+    "id": "u5_r06",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Construcción de GIC",
+    "question": "La GIC S → aSa | bSb | a | b | λ genera el lenguaje de los ______ sobre {a,b}.",
+    "correctAnswer": "palíndromos",
+    "explanation": "S→aSa: añadir 'a' en ambos lados. S→bSb: añadir 'b' en ambos lados. S→a, S→b: palíndromo de longitud 1. S→λ: palíndromo vacío. Genera todos los palíndromos.",
+    "hint": "👾 Poner el mismo símbolo en ambos lados + caso base = palíndromos."
+  },
+  {
+    "id": "u5_r07",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Forma Normal de Chomsky",
+    "question": "Al convertir la GIC S→AB|a, A→aA|λ a FNC, ¿cuál es el primer paso necesario?",
+    "options": [
+      "Eliminar la λ-producción A→λ",
+      "Eliminar producciones unitarias",
+      "Convertir producciones mixtas",
+      "Agregar nuevas variables"
+    ],
+    "correctAnswer": "Eliminar la λ-producción A→λ",
+    "explanation": "El primer paso en la conversión a FNC es SIEMPRE eliminar λ-producciones (excepto S→λ). Aquí A→λ se elimina y se agregan nuevas producciones compensatorias donde A pueda ser vacía.",
+    "hint": "👾 Orden FNC: (1) λ-prod, (2) unitarias, (3) largas, (4) mixtas."
+  },
+  {
+    "id": "u5_r08",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Ambigüedad en GIC",
+    "question": "Si L es un LIC, siempre existe una GIC NO ambigua que genera L.",
+    "correctAnswer": "false",
+    "explanation": "Existen lenguajes LIC 'intrínsecamente ambiguos': todo GIC que los genera es ambigua. El LIC de cadenas que son unión de {aⁱbʲcᵏ|i=j} ∪ {aⁱbʲcᵏ|j=k} es intrínsecamente ambiguo.",
+    "hint": "👾 Intrínsecamente ambiguo: todo GIC es ambigua. Existen tales LIC."
+  },
+  {
+    "id": "u5_r09",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Conversión a FNC",
+    "question": "Ordena los pasos para eliminar la λ-producción A→λ de G (manteniendo el lenguaje igual, excepto posiblemente λ).",
+    "dragItems": [
+      "Identificar todos los 'nullable' (NT que pueden derivar λ).",
+      "Para cada producción B→αAβ con A nullable, agregar B→αβ (versión sin A).",
+      "Repetir para todas las combinaciones si hay múltiples nullable.",
+      "Eliminar A→λ (y otras λ-prod excepto S→λ si λ∈L)."
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "El proceso agrega todas las variantes de las producciones donde los nullable pueden estar o no presentes, compensando su eliminación.",
+    "hint": "👾 Nullable → agregar variantes sin nullable → eliminar A→λ."
+  },
+  {
+    "id": "u5_r10",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Construcción de GIC",
+    "question": "La gramática S→aSb|λ genera exactamente el lenguaje {aⁿbⁿ | n≥0}.",
+    "correctAnswer": "true",
+    "explanation": "S→aSb: cada aplicación agrega un par (a,b). S→λ: base (n=0). Derivación: S⇒aSb⇒aaSbb⇒...⇒aⁿbⁿ. ✓ La gramática es correcta para {aⁿbⁿ}.",
+    "hint": "👾 S→aSb|λ: la GIC canónica para aⁿbⁿ."
+  },
+  {
+    "id": "u5_r11",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Gramáticas IC",
+    "question": "¿Cuáles de las siguientes producciones están en la Forma Normal de Greibach (FNG)?",
+    "options": [
+      "A → aBC",
+      "A → bA",
+      "A → λ (si A=S y λ∈L)",
+      "A → AB",
+      "A → a",
+      "A → bcAD"
+    ],
+    "correctAnswer": "A → aBC,A → bA,A → λ (si A=S y λ∈L),A → a,A → bcAD",
+    "explanation": "FNG: A→aα donde a∈Σ y α∈V*. A→aBC ✓ (a+dos NT), A→bA ✓ (b+un NT), A→a ✓ (solo terminal), A→bcAD ✓ (b... espera, bc son dos terminales). En FNG solo UN terminal al inicio. A→bcAD ✗.",
+    "hint": "👾 FNG: un terminal al inicio, luego cero o más NT. Solo UN terminal inicial."
+  },
+  {
+    "id": "u5_r12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Propiedades de LIC",
+    "question": "¿Qué se puede concluir si L = L₁∩L₂ donde L₁ es LIC y L₂ es regular?",
+    "options": [
+      "L es LIC",
+      "L es regular",
+      "L puede no ser LIC",
+      "L es decidible pero posiblemente no LIC"
+    ],
+    "correctAnswer": "L es LIC",
+    "explanation": "Los LIC son cerrados bajo intersección con lenguajes regulares. Si L₁ ∈ LIC y L₂ ∈ Regular, entonces L₁∩L₂ ∈ LIC.",
+    "hint": "👾 LIC ∩ Regular = LIC (cierre). Esto no vale para LIC ∩ LIC."
+  },
+  {
+    "id": "u5_r13",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Árboles de derivación",
+    "question": "Una GIC en FNC que genera una cadena w con |w|=n tiene un árbol de derivación con exactamente ______ nodos internos (no-terminales, excluyendo hojas).",
+    "correctAnswer": "2n-1",
+    "alternativeAnswers": [
+      "2·n-1",
+      "2n - 1"
+    ],
+    "explanation": "En FNC, cada producción interna es A→BC (2 hijos) o A→a (1 hijo, hoja). Un árbol binario con n hojas tiene exactamente n-1 nodos internos de tipo A→BC. Total nodos internos = n-1+n = 2n-1 (contando los que producen terminales). Fórmula: 2n-1.",
+    "hint": "👾 FNC → árbol binario: n hojas → 2n-1 nodos internos. Fórmula clásica."
+  },
+  {
+    "id": "u5_r14",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "easy",
+    "topic": "Derivaciones leftmost",
+    "question": "Clasifica cada acción como propia de la derivación LEFTMOST o RIGHTMOST.",
+    "categories": [
+      "Derivación Leftmost",
+      "Derivación Rightmost"
+    ],
+    "items": [
+      {
+        "text": "Reemplazar el no-terminal más a la IZQUIERDA",
+        "category": "Derivación Leftmost"
+      },
+      {
+        "text": "Reemplazar el no-terminal más a la DERECHA",
+        "category": "Derivación Rightmost"
+      },
+      {
+        "text": "Corresponde al parsing 'top-down predictivo'",
+        "category": "Derivación Leftmost"
+      },
+      {
+        "text": "Corresponde al parsing LR (bottom-up)",
+        "category": "Derivación Rightmost"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Leftmost: siempre el NT más a la izquierda (top-down). Rightmost: siempre el NT más a la derecha (bottom-up, reversa de reducción LR).",
+    "hint": "👾 Leftmost = izquierda = top-down. Rightmost = derecha = bottom-up."
+  },
+  {
+    "id": "u5_r15",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Lenguajes IC",
+    "question": "El complemento de un LIC es siempre LIC.",
+    "correctAnswer": "false",
+    "explanation": "Los LIC NO son cerrados bajo complemento. Existen LIC cuyo complemento no es LIC. (Por contraejemplo: si el complemento de un LIC siempre fuera LIC, los LIC serían cerrados bajo complemento e intersección, pero no lo son bajo intersección.)",
+    "hint": "👾 LIC no cerrado bajo complemento. Usar cerradura de ∩ por contradicción."
+  },
+  {
+    "id": "u5_r16",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Construcción de GIC",
+    "question": "¿Cuál GIC genera el lenguaje {aⁿbᵐ | n ≥ m ≥ 0}?",
+    "options": [
+      "S → aSb | aS | λ",
+      "S → aSb | bS | λ",
+      "S → aSb | λ | a",
+      "S → aS | aSb | λ"
+    ],
+    "correctAnswer": "S → aSb | aS | λ",
+    "explanation": "S→aSb: agrega un par (a,b) balanceado. S→aS: agrega solo una 'a' extra (n puede ser mayor que m). S→λ: base. Genera {aⁿbᵐ | n≥m≥0}. ✓",
+    "hint": "👾 n≥m: pares balanceados (aSb) + a's extras (aS) + base (λ)."
+  },
+  {
+    "id": "u5_patch_01",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Construcción de árboles",
+    "question": "¿Qué representa la raíz del árbol de derivación de una GIC?",
+    "options": [
+      "Un símbolo terminal",
+      "El símbolo inicial S",
+      "Una producción de la gramática",
+      "Una hoja del árbol"
+    ],
+    "correctAnswer": "El símbolo inicial S",
+    "explanation": "La raíz siempre es el símbolo inicial S. Las hojas son terminales y la frontera del árbol forma la cadena derivada."
+  },
+  {
+    "id": "u5_patch_02",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Construcción de árboles",
+    "question": "En un árbol de derivación, los nodos hoja siempre son símbolos terminales o ε.",
+    "correctAnswer": "true",
+    "explanation": "Los nodos internos son no terminales y los nodos hoja son terminales (o ε para producciones A → ε)."
+  },
+  {
+    "id": "u5_patch_03",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Eliminación de ambigüedad",
+    "question": "Una gramática G es ambigua si:",
+    "options": [
+      "Tiene producciones recursivas",
+      "Existe alguna cadena con dos árboles de derivación distintos",
+      "Genera un lenguaje infinito",
+      "Tiene más de un símbolo inicial"
+    ],
+    "correctAnswer": "Existe alguna cadena con dos árboles de derivación distintos",
+    "explanation": "Ambigüedad = múltiples árboles de derivación (o equivalentemente, múltiples derivaciones leftmost) para alguna cadena."
+  },
+  {
+    "id": "u5_patch_04",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Eliminación de ambigüedad",
+    "question": "Todo lenguaje libre de contexto ambiguo tiene una gramática no ambigua equivalente.",
+    "correctAnswer": "false",
+    "explanation": "Existen lenguajes inherentemente ambiguos (como aⁿbⁿcⁿ... no, ese no es LC; como {aⁱbʲcᵏ | i=j o j=k}) que no admiten ninguna gramática no ambigua."
+  },
+  {
+    "id": "u5_patch_05",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Construcción de árboles",
+    "question": "Dada G: S → SS | aSb | ε. ¿Cuántos árboles de derivación distintos tiene la cadena 'aabb'?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "1",
+    "explanation": "aabb se deriva únicamente como S → aSb → aaSbb → aabb (con S→ε). Solo hay un árbol."
+  },
+  {
+    "id": "u5_patch_06",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Eliminación de ambigüedad",
+    "question": "Para la gramática S → S+S | S*S | id, la cadena id+id*id tiene ___ árboles de derivación distintos.",
+    "correctAnswer": "2",
+    "explanation": "Dos árboles: uno que prioriza '+' y otro que prioriza '*'. La gramática es ambigua."
+  },
+  {
+    "id": "u5_patch_07",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Eliminación de ambigüedad",
+    "question": "¿Cuál técnica elimina la ambigüedad en expresiones aritméticas con + y *?",
+    "options": [
+      "Agregar más producciones",
+      "Estratificar la gramática en niveles de precedencia",
+      "Convertir a FNC",
+      "Eliminar la recursión izquierda"
+    ],
+    "correctAnswer": "Estratificar la gramática en niveles de precedencia",
+    "explanation": "Se separa en E → E+T | T y T → T*F | F para darle mayor precedencia a *."
+  },
+  {
+    "id": "u5_patch_08",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Construcción de árboles",
+    "question": "Toda derivación leftmost de una cadena corresponde exactamente a un árbol de derivación.",
+    "correctAnswer": "true",
+    "explanation": "La derivación leftmost expande siempre el no terminal más a la izquierda. Esto produce un único árbol (la biyección entre derivaciones leftmost y árboles de derivación es válida para gramáticas sin ambigüedad, y en general cada árbol tiene exactamente una derivación leftmost)."
+  },
+  {
+    "id": "u5_patch_09",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Eliminación de ambigüedad",
+    "question": "La gramática S → iSeS | iS | ε (if-then-else) es ambigua. El problema se resuelve:",
+    "options": [
+      "Eliminando la producción S → iS",
+      "Asociando el 'else' al 'if' más cercano (regla most-close-if)",
+      "Convirtiendo a AFD",
+      "Aplicando la propiedad de Ogden"
+    ],
+    "correctAnswer": "Asociando el 'else' al 'if' más cercano (regla most-close-if)",
+    "explanation": "La ambigüedad del dangling-else se resuelve con la regla de que cada 'else' pertenece al 'if' más reciente sin emparejar."
+  },
+  {
+    "id": "u5_patch_10",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Conversión a FNC",
+    "question": "En la Forma Normal de Chomsky (FNC), las producciones permitidas son:",
+    "options": [
+      "A → BC | a",
+      "A → BC | a | ε solo para S",
+      "A → BC | a, y S → ε si ε ∈ L(G)",
+      "A → a | AB | ε"
+    ],
+    "correctAnswer": "A → BC | a, y S → ε si ε ∈ L(G)",
+    "explanation": "FNC: A → BC (dos no terminales) o A → a (un terminal). Se permite S → ε solo si ε pertenece al lenguaje."
+  },
+  {
+    "id": "u5_patch_11",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Eliminación de λ-producciones",
+    "question": "El primer paso para convertir a FNC es eliminar las producciones unitarias (A → B).",
+    "correctAnswer": "false",
+    "explanation": "El orden correcto es: 1) eliminar ε-producciones, 2) eliminar producciones unitarias, 3) convertir producciones largas, 4) convertir terminales mezclados."
+  },
+  {
+    "id": "u5_patch_12",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Conversión a FNG",
+    "question": "En la Forma Normal de Greibach (FNG), toda producción tiene la forma:",
+    "options": [
+      "A → BC",
+      "A → aα donde a es terminal y α ∈ V*",
+      "A → a | BC",
+      "A → aA | a"
+    ],
+    "correctAnswer": "A → aα donde a es terminal y α ∈ V*",
+    "explanation": "En FNG cada producción comienza exactamente con un terminal seguido de cero o más no terminales."
+  },
+  {
+    "id": "u5_patch_13",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Eliminación de λ-producciones",
+    "question": "Para eliminar la producción A → ε de la gramática S → AB, A → aA | ε, B → b, se deben agregar las producciones: S → ___ y A → ___",
+    "correctAnswer": "B, a",
+    "explanation": "Al eliminar A→ε: para S→AB se agrega S→B (A puede ser ε). Para A→aA se agrega A→a (la A interior puede ser ε)."
+  },
+  {
+    "id": "u5_patch_14",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Conversión a FNC",
+    "question": "La producción S → abCD se convierte a FNC añadiendo variables auxiliares. ¿Cuántas producciones nuevas se necesitan?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "3",
+    "explanation": "S→abCD: primero X_a→a, luego S→X_a Y₁, Y₁→X_b Y₂, Y₂→CD. Se necesitan X_a, X_b, Y₁, Y₂ — 4 variables, pero S→X_a Y₁ + Y₁→X_b Y₂ + Y₂→CD = 3 producciones nuevas (más las 2 para terminales)."
+  },
+  {
+    "id": "u5_patch_15",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "GIC para palíndromos",
+    "question": "¿Cuál gramática genera el lenguaje de los palíndromos sobre {a,b}?",
+    "options": [
+      "S → aSa | bSb | a | b | ε",
+      "S → aSb | bSa | ε",
+      "S → ab | ba | ε",
+      "S → aS | Sb | ε"
+    ],
+    "correctAnswer": "S → aSa | bSb | a | b | ε",
+    "explanation": "Los palíndromos se construyen simétricamente: envuelve el centro con la misma letra a ambos lados, o el centro es ε, a, o b."
+  },
+  {
+    "id": "u5_patch_16",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "GIC para paréntesis balanceados",
+    "question": "La gramática S → SS | (S) | ε genera exactamente las cadenas de paréntesis balanceados.",
+    "correctAnswer": "true",
+    "explanation": "SS permite concatenar bloques balanceados; (S) envuelve con paréntesis; ε es la cadena vacía (0 paréntesis)."
+  },
+  {
+    "id": "u5_patch_17",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Diseño de GIC",
+    "question": "Una GIC para el lenguaje {aⁿbᵐ | n ≤ m} puede escribirse como: S → ___ | aSb | Sb",
+    "correctAnswer": "ε",
+    "explanation": "S→ε acepta la cadena vacía. S→aSb agrega un 'a' y una 'b' juntos. S→Sb agrega solo una 'b', permitiendo m > n."
+  },
+  {
+    "id": "u5_patch_18",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "GIC para palíndromos",
+    "question": "¿Qué cadena NO genera la gramática S → aSa | bSb | a | b | ε?",
+    "options": [
+      "abba",
+      "aabaa",
+      "ab",
+      "a"
+    ],
+    "correctAnswer": "ab",
+    "explanation": "'ab' no es palíndromo (aᴿb ≠ ab leído al revés = ba). La gramática solo genera palíndromos."
+  },
+  {
+    "id": "u5_patch_19",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Diseño de GIC",
+    "question": "¿Cuál GIC genera {aⁿb²ⁿ | n ≥ 0}?",
+    "options": [
+      "S → aSbb | ε",
+      "S → aaSb | ε",
+      "S → aSb | ε",
+      "S → abS | ε"
+    ],
+    "correctAnswer": "S → aSbb | ε",
+    "explanation": "Por cada 'a' se agregan dos 'b': S→aSbb (uno a más, dos b más) | ε."
+  },
+  {
+    "id": "u5_patch_20",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "GIC para paréntesis balanceados",
+    "question": "La gramática S → (S)S | ε genera el mismo lenguaje que S → SS | (S) | ε.",
+    "correctAnswer": "true",
+    "explanation": "Ambas generan exactamente los strings de paréntesis balanceados. Son gramáticas distintas para el mismo lenguaje."
+  },
+  {
+    "id": "u5_patch_21",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Diseño de GIC",
+    "question": "¿Cuál lenguaje NO puede ser generado por ninguna GIC?",
+    "options": [
+      "{aⁿbⁿcⁿ | n ≥ 1}",
+      "{aⁿbⁿ | n ≥ 0}",
+      "Palíndromos sobre {a,b}",
+      "Paréntesis balanceados"
+    ],
+    "correctAnswer": "{aⁿbⁿcⁿ | n ≥ 1}",
+    "explanation": "aⁿbⁿcⁿ requiere contar tres grupos con la misma n, lo que supera la capacidad de una gramática libre de contexto (no es un lenguaje LC)."
+  }
+]

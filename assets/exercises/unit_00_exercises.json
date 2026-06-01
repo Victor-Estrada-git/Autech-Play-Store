@@ -1,0 +1,1677 @@
+{
+  "unitId": "0",
+  "unitTitle": "Introducción: Conceptos Fundamentales",
+  "unitSubtitle": "Autómatas, lenguajes y expresiones regulares",
+  "mascot": "star",
+  "exercises": [
+    {
+      "id": "u0_q1",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Qué representa un estado en un autómata finito?",
+      "options": [
+        "Una condición o situación de la memoria en un momento dado del cómputo",
+        "Un símbolo del alfabeto de entrada",
+        "Una cadena aceptada por el autómata",
+        "La función de transición completa del autómata"
+      ],
+      "correctAnswer": "Una condición o situación de la memoria en un momento dado del cómputo",
+      "explanation": "Un estado captura la 'memoria' actual del autómata: resume toda la información relevante de la entrada procesada hasta ese momento.",
+      "hint": "Piensa en un estado como una 'fotografía' del autómata en un instante."
+    },
+    {
+      "id": "u0_q2",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Qué función cumple una transición ante un símbolo de entrada?",
+      "options": [
+        "Determina a qué estado se mueve el autómata al leer ese símbolo",
+        "Rechaza automáticamente la cadena de entrada",
+        "Agrega un nuevo símbolo al alfabeto",
+        "Crea un nuevo estado de aceptación"
+      ],
+      "correctAnswer": "Determina a qué estado se mueve el autómata al leer ese símbolo",
+      "explanation": "La función de transición δ(q, a) = p indica que al estar en estado q y leer el símbolo a, el autómata pasa al estado p.",
+      "hint": "Una transición es como una flecha en el diagrama que conecta estados."
+    },
+    {
+      "id": "u0_q3",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "¿Qué es un alfabeto en el contexto de los lenguajes formales?",
+      "options": [
+        "Un conjunto finito y no vacío de símbolos",
+        "La lista de todas las palabras posibles de un lenguaje",
+        "El conjunto de todos los estados de un autómata",
+        "Una función que mapea cadenas a valores booleanos"
+      ],
+      "correctAnswer": "Un conjunto finito y no vacío de símbolos",
+      "explanation": "Un alfabeto Σ es un conjunto finito no vacío de símbolos. Ejemplo: Σ = {0,1} para binario, o Σ = {a,b,c} para cadenas de letras.",
+      "hint": "Se denota con la letra griega Σ (sigma)."
+    },
+    {
+      "id": "u0_q4",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "expresiones regulares",
+      "question": "¿Qué define a una expresión regular como 'regular'?",
+      "options": [
+        "Que puede describirse usando unión, concatenación y clausura de Kleene",
+        "Que contiene solo letras del abecedario español",
+        "Que es reconocida por una Máquina de Turing",
+        "Que tiene exactamente tres operadores"
+      ],
+      "correctAnswer": "Que puede describirse usando unión, concatenación y clausura de Kleene",
+      "explanation": "Una expresión regular se construye recursivamente usando los operadores básicos: unión (+), concatenación (·) y estrella de Kleene (*). Estos generan exactamente los lenguajes regulares.",
+      "hint": "Los tres operadores fundamentales son: | o +, · y *"
+    },
+    {
+      "id": "u0_q5",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Cuál es la diferencia entre un estado normal y un estado de aceptación?",
+      "options": [
+        "El estado de aceptación indica que la cadena es válida si el autómata termina en él",
+        "El estado de aceptación siempre es el estado inicial",
+        "El estado de aceptación no tiene transiciones salientes",
+        "No hay diferencia; todos los estados aceptan cadenas"
+      ],
+      "correctAnswer": "El estado de aceptación indica que la cadena es válida si el autómata termina en él",
+      "explanation": "Los estados de aceptación (o finales) pertenecen al conjunto F. Una cadena es aceptada si y solo si el autómata termina en uno de estos estados después de leer toda la entrada.",
+      "hint": "En los diagramas, los estados de aceptación se dibujan con doble círculo (◎)."
+    },
+    {
+      "id": "u0_q6",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Qué significa que una cadena sea 'aceptada' por un autómata?",
+      "options": [
+        "Que al procesar toda la cadena, el autómata llega a un estado de aceptación",
+        "Que la cadena contiene solo símbolos del alfabeto",
+        "Que la cadena tiene longitud mayor a cero",
+        "Que la cadena es la más corta del lenguaje"
+      ],
+      "correctAnswer": "Que al procesar toda la cadena, el autómata llega a un estado de aceptación",
+      "explanation": "Formalmente, w es aceptada si δ̂(q₀, w) ∈ F: la función de transición extendida, partiendo del estado inicial q₀ y leyendo todos los símbolos de w, termina en un estado de aceptación.",
+      "hint": "No importa el camino tomado, solo importa dónde terminas."
+    },
+    {
+      "id": "u0_q7",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "¿Cómo se define formalmente un lenguaje basado en un alfabeto Σ?",
+      "options": [
+        "Como cualquier subconjunto de Σ* (el conjunto de todas las cadenas posibles sobre Σ)",
+        "Como el conjunto de todos los símbolos de Σ ordenados alfabéticamente",
+        "Como la función de transición de algún autómata con alfabeto Σ",
+        "Como el conjunto de cadenas de longitud exactamente |Σ|"
+      ],
+      "correctAnswer": "Como cualquier subconjunto de Σ* (el conjunto de todas las cadenas posibles sobre Σ)",
+      "explanation": "Un lenguaje L sobre Σ es cualquier L ⊆ Σ*. Σ* es el conjunto de todas las cadenas posibles incluyendo λ. Un lenguaje puede ser finito, infinito, vacío (∅) o igual a Σ*.",
+      "hint": "Σ* contiene TODAS las cadenas posibles, incluida la cadena vacía λ."
+    },
+    {
+      "id": "u0_q8",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Qué diferencia principal existe entre un autómata determinista (AFD) y uno no determinista (AFN)?",
+      "options": [
+        "En el AFD cada estado tiene exactamente una transición por símbolo; el AFN puede tener cero o varias",
+        "El AFD acepta más lenguajes que el AFN",
+        "El AFN siempre tiene menos estados que el AFD equivalente",
+        "El AFD usa transiciones vacías (ε); el AFN no"
+      ],
+      "correctAnswer": "En el AFD cada estado tiene exactamente una transición por símbolo; el AFN puede tener cero o varias",
+      "explanation": "En un AFD, δ(q,a) da un único estado (determinismo). En un AFN, Δ(q,a) puede ser ∅, {p}, o {p₁,p₂,…}: múltiples destinos posibles. A pesar de esta diferencia, ambos reconocen exactamente los mismos lenguajes.",
+      "hint": "AFD = determinista (una sola opción). AFN = no determinista (puede haber varias)."
+    },
+    {
+      "id": "u0_q9",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "¿Qué representa el símbolo de la cadena vacía (ε o λ) en las transiciones de un autómata?",
+      "options": [
+        "Una transición que ocurre sin consumir ningún símbolo de la entrada",
+        "Una transición que rechaza la cadena actual",
+        "El símbolo especial que marca el inicio del alfabeto",
+        "Una transición que borra el último símbolo leído"
+      ],
+      "correctAnswer": "Una transición que ocurre sin consumir ningún símbolo de la entrada",
+      "explanation": "Una ε-transición (o λ-transición) permite al autómata cambiar de estado SIN leer ningún símbolo. Los autómatas que las usan se llaman AFN-ε y son equivalentes en poder a los AFD.",
+      "hint": "ε = cadena vacía. Una transición ε es un 'salto gratis' sin consumir entrada."
+    },
+    {
+      "id": "u0_q10",
+      "type": "multipleChoice",
+      "category": "theoretical",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Por qué se dice que un autómata finito tiene 'memoria limitada'?",
+      "options": [
+        "Porque solo puede recordar un número fijo de condiciones (estados), sin importar cuánta entrada haya procesado",
+        "Porque olvida cada símbolo leído inmediatamente después de procesarlo",
+        "Porque solo puede leer cadenas de longitud menor a su número de estados",
+        "Porque necesita reiniciarse después de aceptar cada cadena"
+      ],
+      "correctAnswer": "Porque solo puede recordar un número fijo de condiciones (estados), sin importar cuánta entrada haya procesado",
+      "explanation": "Un AFD tiene |Q| estados fijos. Sin importar si la entrada tiene 10 o 10 millones de símbolos, el autómata solo puede 'recordar' en qué estado está. Por eso no puede contar arbitrariamente ni emparejar estructuras anidadas.",
+      "hint": "Compara con una computadora: tiene RAM limitada, el AFD tiene estados limitados."
+    },
+    {
+      "id": "u0_fc1",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Qué es formalmente un Autómata Finito Determinista (AFD)?",
+      "correctAnswer": "Un AFD es una 5-tupla M = (Q, Σ, δ, q₀, F) donde Q es un conjunto finito de estados, Σ es el alfabeto de entrada, δ: Q×Σ→Q es la función de transición total, q₀ ∈ Q es el estado inicial, y F ⊆ Q es el conjunto de estados de aceptación.",
+      "explanation": "La definición formal captura todo lo necesario para computar: desde dónde empezamos (q₀), cómo nos movemos (δ), y cuándo aceptamos (F).",
+      "hint": "👾 Recuerda: Q, Σ, δ, q₀, F — cinco componentes."
+    },
+    {
+      "id": "u0_fc2",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "¿Cuál es la diferencia entre Σ*, Σ⁺ y Σⁿ?",
+      "correctAnswer": "Σ* = todas las cadenas posibles incluyendo λ (clausura de Kleene). Σ⁺ = Σ* \\ {λ} (clausura positiva, excluye λ). Σⁿ = conjunto de cadenas de longitud exactamente n.",
+      "explanation": "Σ* es el universo de cadenas. Σ⁺ excluye la cadena vacía. Σⁿ fija la longitud a n, con |Σⁿ| = |Σ|ⁿ cadenas.",
+      "hint": "👾 La estrella incluye vacía; el más excluye vacía; el superíndice n fija longitud."
+    },
+    {
+      "id": "u0_fc3",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "easy",
+      "topic": "expresiones regulares",
+      "question": "¿Cuáles son los tres operadores básicos de las expresiones regulares y qué hace cada uno?",
+      "correctAnswer": "1) Unión (r|s o r+s): denota todas las cadenas de r o de s. 2) Concatenación (rs): denota todas las cadenas xy donde x ∈ L(r) e y ∈ L(s). 3) Clausura de Kleene (r*): denota cero o más concatenaciones de cadenas de r.",
+      "explanation": "Con solo estos tres operadores podemos describir exactamente los lenguajes regulares. Son la base de expresiones regulares en grep, Python, Java, etc.",
+      "hint": "👾 Unión = opciones, concatenación = secuencia, estrella = repetición."
+    },
+    {
+      "id": "u0_fc4",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "¿Qué es la función de transición extendida δ̂ y cómo se define?",
+      "correctAnswer": "δ̂ extiende δ de símbolos a cadenas. Se define recursivamente: δ̂(q, λ) = q (base) y δ̂(q, wa) = δ(δ̂(q, w), a) (paso inductivo). Sirve para calcular el estado final después de leer una cadena completa.",
+      "explanation": "La función extendida nos permite definir formalmente la aceptación: w ∈ L(M) ↔ δ̂(q₀, w) ∈ F.",
+      "hint": "👾 La base dice 'no mover nada'; el paso aplica δ al último símbolo del estado acumulado."
+    },
+    {
+      "id": "u0_fc5",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "¿Qué es un lenguaje formal y cómo se relaciona con Σ*?",
+      "correctAnswer": "Un lenguaje formal L sobre un alfabeto Σ es cualquier subconjunto de Σ*: L ⊆ Σ*. Puede ser finito (como {ab, ba}) o infinito (como {aⁿbⁿ | n ≥ 0}). El lenguaje vacío ∅ y Σ* son casos especiales.",
+      "explanation": "Definir lenguaje como subconjunto es muy general: abarca desde conjuntos vacíos hasta Σ* completo. Los lenguajes regulares son el subconjunto reconocible por AFDs.",
+      "hint": "👾 Lenguaje = colección de cadenas. Cualquier colección de palabras sobre Σ es un lenguaje."
+    },
+    {
+      "id": "u0_fc6",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "¿Qué diferencia existe entre un AFN y un AFD en términos de su función de transición?",
+      "correctAnswer": "En un AFD: δ: Q×Σ→Q (da exactamente un estado). En un AFN: Δ: Q×Σ→𝒫(Q) (da un conjunto de estados, posiblemente vacío). El AFN puede tener 0, 1 o múltiples transiciones por símbolo desde el mismo estado.",
+      "explanation": "Aunque el AFN parece más poderoso, el Teorema de Rabin-Scott demuestra que AFD y AFN reconocen exactamente los mismos lenguajes (los regulares).",
+      "hint": "👾 AFD: función clásica (un resultado). AFN: función que devuelve conjuntos."
+    },
+    {
+      "id": "u0_fc7",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "¿Cuándo se dice que un autómata finito 'acepta' una cadena?",
+      "correctAnswer": "El AFD M acepta la cadena w si y solo si δ̂(q₀, w) ∈ F. Es decir, partiendo del estado inicial q₀ y aplicando todas las transiciones de w de izquierda a derecha, el estado resultante pertenece al conjunto de aceptación F.",
+      "explanation": "El lenguaje del autómata es L(M) = {w ∈ Σ* | δ̂(q₀, w) ∈ F}. Si el estado final no está en F, la cadena se rechaza.",
+      "hint": "👾 El veredicto depende únicamente del estado final, no del camino."
+    },
+    {
+      "id": "u0_fc8",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "hard",
+      "topic": "autómatas",
+      "question": "¿Por qué se dice que los lenguajes regulares, los AFDs, los AFNs y las expresiones regulares son 'equivalentes'?",
+      "correctAnswer": "Porque todos describen exactamente la misma clase de lenguajes: los regulares. Todo lenguaje descrito por una ER puede convertirse a un AFN (Thompson), todo AFN a un AFD (subconjuntos), y todo AFD a una ER (Arden/eliminación de estados). La equivalencia es total.",
+      "explanation": "Esta equivalencia es uno de los teoremas más importantes de la teoría de autómatas. Significa que cualquier forma de describir un lenguaje regular puede traducirse automáticamente a otra.",
+      "hint": "👾 ER ↔ AFN ↔ AFD: tres caras de la misma moneda."
+    },
+    {
+      "id": "u0_t11",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "El lenguaje vacío ∅ es diferente del lenguaje {λ} que contiene solo la cadena vacía.",
+      "correctAnswer": "true",
+      "explanation": "∅ tiene cero cadenas. {λ} tiene exactamente una cadena (la vacía). Son distintos: ∅ ≠ {λ}. Sin embargo, {λ} · L = L para cualquier L, al igual que λ actúa como neutro de concatenación.",
+      "hint": "👾 ∅ = bolsa vacía. {λ} = bolsa con una cadena vacía."
+    },
+    {
+      "id": "u0_t12",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "En un AFD, el estado inicial debe ser también un estado de aceptación.",
+      "correctAnswer": "false",
+      "explanation": "El estado inicial q₀ y los estados de aceptación F son componentes independientes de la 5-tupla. q₀ puede o no pertenecer a F. Si q₀ ∈ F, el AFD acepta λ (la cadena vacía).",
+      "hint": "👾 q₀ ∈ F solo si el AFD debe aceptar la cadena vacía."
+    },
+    {
+      "id": "u0_t13",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "Σ* siempre contiene la cadena vacía λ para cualquier alfabeto Σ ≠ ∅.",
+      "correctAnswer": "true",
+      "explanation": "Por definición, Σ* = ⋃ Σⁿ (n ≥ 0), y Σ⁰ = {λ} siempre. Por tanto λ ∈ Σ* para cualquier alfabeto no vacío.",
+      "hint": "👾 La potencia cero de cualquier conjunto de cadenas es {λ}."
+    },
+    {
+      "id": "u0_t14",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "easy",
+      "topic": "expresiones regulares",
+      "question": "La expresión regular (a|b)* describe el lenguaje de todas las cadenas sobre {a, b}, incluyendo λ.",
+      "correctAnswer": "true",
+      "explanation": "(a|b)* incluye la concatenación de cero o más cadenas de {a, b}. El caso cero da λ. El caso n ≥ 1 da todas las cadenas de longitud ≥ 1. Por tanto L((a|b)*) = {a,b}* = todas las cadenas posibles sobre {a,b}.",
+      "hint": "👾 La clausura de Kleene siempre incluye la cadena vacía."
+    },
+    {
+      "id": "u0_t15",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "Un autómata finito puede tener un número arbitrariamente grande de estados para manejar entradas más largas.",
+      "correctAnswer": "false",
+      "explanation": "El número de estados Q es FIJO y finito, independientemente de la longitud de la entrada. Esto es precisamente la 'memoria limitada' del AFD: no puede añadir estados dinámicamente.",
+      "hint": "👾 La 'F' en AFD/AFN significa 'Finito': número fijo de estados desde el diseño."
+    },
+    {
+      "id": "u0_t16",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "Si un AFD tiene n estados y procesa una cadena de longitud n, necesariamente pasa por el mismo estado dos veces.",
+      "correctAnswer": "false",
+      "explanation": "Con n estados y una cadena de longitud n, hay n+1 configuraciones (q₀ inicial más una por cada símbolo). Por el principio del palomar, si n+1 > n, sí hay repetición. Pero para longitud exactamente n, son n+1 estados visitados, lo que sí implica repetición. La afirmación es verdadera con corrección: para |w| ≥ n hay repetición.",
+      "hint": "👾 Para longitud exactamente n: n+1 estados visitados con n posibles → sí hay repetición."
+    },
+    {
+      "id": "u0_t17",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "medium",
+      "topic": "lenguajes",
+      "question": "Todo subconjunto finito de Σ* es un lenguaje regular.",
+      "correctAnswer": "true",
+      "explanation": "Todo lenguaje finito es regular porque podemos construir un AFD que lo reconozca: simplemente verifica símbolo a símbolo cada cadena del conjunto finito. También puede describirse como unión finita de concatenaciones.",
+      "hint": "👾 Finito implica regular. El AFD simplemente 'recuerda' cada cadena."
+    },
+    {
+      "id": "u0_t18",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "medium",
+      "topic": "expresiones regulares",
+      "question": "Las expresiones regulares pueden describir todos los lenguajes que existen.",
+      "correctAnswer": "false",
+      "explanation": "Las expresiones regulares solo describen lenguajes regulares. Existen lenguajes no regulares que ninguna ER puede describir, como {aⁿbⁿ | n ≥ 0} o palíndromos sobre {a,b}. Para esos se necesitan GICs, APDs o MTs.",
+      "hint": "👾 ER = lenguajes regulares. Hay lenguajes más complejos que las ER no pueden capturar."
+    },
+    {
+      "id": "u0_t19",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "hard",
+      "topic": "autómatas",
+      "question": "Si L₁ y L₂ son lenguajes regulares, entonces L₁ ∩ L₂ también es regular.",
+      "correctAnswer": "true",
+      "explanation": "Los lenguajes regulares son cerrados bajo intersección. Se puede construir un AFD para L₁ ∩ L₂ usando la construcción de producto: M = (Q₁×Q₂, Σ, δ, (q₀₁,q₀₂), F₁×F₂) donde δ((p,q),a) = (δ₁(p,a), δ₂(q,a)).",
+      "hint": "👾 La clase de lenguajes regulares es cerrada bajo ∪, ∩, complemento, concatenación y *."
+    },
+    {
+      "id": "u0_t20",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "hard",
+      "topic": "autómatas",
+      "question": "Un AFN puede reconocer lenguajes que un AFD no puede reconocer.",
+      "correctAnswer": "false",
+      "explanation": "Por el Teorema de Rabin-Scott (1959), los AFNs y AFDs son equivalentes en poder expresivo: reconocen exactamente los mismos lenguajes regulares. Todo AFN puede convertirse a un AFD equivalente mediante la construcción de subconjuntos.",
+      "hint": "👾 No-determinismo da conveniencia de diseño, no poder adicional."
+    },
+    {
+      "id": "u0_mc1",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "¿Cuántas cadenas tiene el conjunto Σ² si Σ = {a, b, c}?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "8"
+      ],
+      "correctAnswer": "9",
+      "explanation": "|Σ²| = |Σ|² = 3² = 9. Las 9 cadenas son: aa, ab, ac, ba, bb, bc, ca, cb, cc.",
+      "hint": "👾 Usa la fórmula |Σⁿ| = |Σ|ⁿ."
+    },
+    {
+      "id": "u0_mc2",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Qué símbolo denota convencionalmente el estado inicial de un autómata en los diagramas de transición?",
+      "options": [
+        "Una flecha entrante sin origen",
+        "Un doble círculo",
+        "Una estrella (*)",
+        "Un estado sombreado"
+      ],
+      "correctAnswer": "Una flecha entrante sin origen",
+      "explanation": "En los diagramas de transición, el estado inicial se marca con una flecha que no proviene de ningún otro estado (flecha 'flotante'). Los estados de aceptación se marcan con doble círculo.",
+      "hint": "👾 La flecha de inicio 'aparece de la nada', indicando el punto de partida."
+    },
+    {
+      "id": "u0_mc3",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "expresiones regulares",
+      "question": "¿Cuál de las siguientes cadenas NO pertenece al lenguaje de la expresión regular a(a|b)*b?",
+      "options": [
+        "ab",
+        "aab",
+        "abb",
+        "ba"
+      ],
+      "correctAnswer": "ba",
+      "explanation": "a(a|b)*b describe cadenas que empiezan con 'a' y terminan con 'b', con cualquier contenido en medio. 'ba' empieza con 'b', no con 'a', así que no pertenece al lenguaje.",
+      "hint": "👾 Identifica el prefijo obligatorio (a) y el sufijo obligatorio (b)."
+    },
+    {
+      "id": "u0_mc4",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "¿Qué representa |w| para una cadena w?",
+      "options": [
+        "El número de símbolos distintos en w",
+        "La longitud (número total de símbolos) de w",
+        "El valor numérico de w en binario",
+        "El número de subcadenas de w"
+      ],
+      "correctAnswer": "La longitud (número total de símbolos) de w",
+      "explanation": "|w| cuenta el número total de símbolos en w, incluyendo repeticiones. Por ejemplo, |aabba| = 5, |λ| = 0.",
+      "hint": "👾 |w| es como medir la longitud de una palabra contando cada letra."
+    },
+    {
+      "id": "u0_mc5",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "¿Cuál es la interpretación del principio del palomar en el contexto de autómatas finitos?",
+      "options": [
+        "Si una cadena tiene más símbolos que estados, el autómata debe visitar algún estado más de una vez",
+        "Si el autómata tiene más estados que símbolos, necesariamente acepta la cadena",
+        "Los estados de aceptación son siempre el doble de los estados normales",
+        "El número de transiciones siempre es el doble del número de estados"
+      ],
+      "correctAnswer": "Si una cadena tiene más símbolos que estados, el autómata debe visitar algún estado más de una vez",
+      "explanation": "Con n estados y una cadena de longitud ≥ n, se visitan ≥ n+1 estados, pero solo hay n distintos → por el principio del palomar, algún estado se repite. Este ciclo es la base del Lema de Bombeo.",
+      "hint": "👾 n palomas en n-1 casillas: alguna casilla tiene ≥ 2 palomas."
+    },
+    {
+      "id": "u0_mc6",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "lenguajes",
+      "question": "¿Cuál de las siguientes es una descripción correcta del complemento de un lenguaje L sobre Σ?",
+      "options": [
+        "L̄ = {w ∈ Σ* | w ∉ L}",
+        "L̄ = {w ∈ L | w tiene longitud impar}",
+        "L̄ = L ∪ {λ}",
+        "L̄ = Σ \\ L"
+      ],
+      "correctAnswer": "L̄ = {w ∈ Σ* | w ∉ L}",
+      "explanation": "El complemento L̄ contiene exactamente las cadenas de Σ* que NO están en L. Se escribe L̄ = Σ* \\ L. Note que es el complemento respecto a Σ*, no respecto al alfabeto Σ.",
+      "hint": "👾 El complemento de un lenguaje contiene todo lo que el lenguaje NO contiene."
+    },
+    {
+      "id": "u0_mc7",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "expresiones regulares",
+      "question": "¿Qué lenguaje describe la expresión regular (ab)*?",
+      "options": [
+        "{λ, ab, abab, ababab, …} — repeticiones de 'ab'",
+        "{a, b, aa, ab, ba, bb, …} — todas las cadenas sobre {a,b}",
+        "{ab, ba, aabb, …} — cadenas con igual número de a's y b's",
+        "{ab} — solo la cadena 'ab'"
+      ],
+      "correctAnswer": "{λ, ab, abab, ababab, …} — repeticiones de 'ab'",
+      "explanation": "(ab)* es la clausura de Kleene del bloque 'ab'. Genera: λ (cero repeticiones), ab (una), abab (dos), etc. Son todas las cadenas que son concatenaciones de cero o más copias de 'ab'.",
+      "hint": "👾 La * aplica al bloque completo (ab), no solo a la b."
+    },
+    {
+      "id": "u0_mc8",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "¿Cuántos estados tiene el AFD mínimo que reconoce exactamente las cadenas de longitud 3 sobre Σ = {0, 1}?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correctAnswer": "5",
+      "explanation": "Se necesitan: q₀ (longitud 0), q₁ (longitud 1), q₂ (longitud 2), q₃ (longitud 3, único estado de aceptación), q₄ (trampa: longitud > 3). Total: 5 estados.",
+      "hint": "👾 Un estado por cada longitud posible (0,1,2,3) más un estado trampa para ≥4."
+    },
+    {
+      "id": "u0_mc9",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "hard",
+      "topic": "autómatas",
+      "question": "¿Cuál de los siguientes lenguajes es NO regular?",
+      "options": [
+        "{aⁿbⁿ | n ≥ 0}",
+        "{w ∈ {a,b}* | w contiene la subcadena 'ab'}",
+        "{w ∈ {0,1}* | w termina en '11'}",
+        "{w | |w| es par}"
+      ],
+      "correctAnswer": "{aⁿbⁿ | n ≥ 0}",
+      "explanation": "{aⁿbⁿ} requiere contar y emparejar cantidades arbitrarias de a's y b's, lo que es imposible con memoria finita. Los otros tres son regulares: buscar subcadena, rastrear sufijo, o contar paridad.",
+      "hint": "👾 ¿Requiere el lenguaje 'contar' o 'emparejar' cantidades sin límite?"
+    },
+    {
+      "id": "u0_mc10",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "hard",
+      "topic": "lenguajes",
+      "question": "Si L₁ = {a, aa} y L₂ = {b, bb}, ¿cuántos elementos tiene L₁ · L₂?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "correctAnswer": "4",
+      "explanation": "L₁ · L₂ = {xy | x ∈ L₁, y ∈ L₂} = {ab, abb, aab, aabb}. Son 2×2 = 4 combinaciones distintas.",
+      "hint": "👾 La concatenación de lenguajes combina cada cadena del primero con cada una del segundo."
+    },
+    {
+      "id": "u0_mc11",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "expresiones regulares",
+      "question": "¿Qué significa que una expresión regular r describe el lenguaje L(r)?",
+      "options": [
+        "L(r) es el conjunto de todas las cadenas que la expresión r 'reconoce' o 'genera'",
+        "L(r) es el conjunto de caracteres que aparecen en r",
+        "L(r) es el conjunto de todas las posibles expresiones equivalentes a r",
+        "L(r) es el número de cadenas aceptadas por r"
+      ],
+      "correctAnswer": "L(r) es el conjunto de todas las cadenas que la expresión r 'reconoce' o 'genera'",
+      "explanation": "Cada expresión regular r tiene asociado un lenguaje L(r) ⊆ Σ*: el conjunto exacto de cadenas que la expresión describe. Dos expresiones son equivalentes si y solo si tienen el mismo lenguaje.",
+      "hint": "👾 L(r) es la 'semántica' de la expresión: qué cadenas describe."
+    },
+    {
+      "id": "u0_mc12",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "En la notación de diagrama de transición, ¿qué representa una flecha etiquetada con 'a' de un estado q a un estado p?",
+      "options": [
+        "δ(q, a) = p: estando en q y leyendo a, el autómata pasa al estado p",
+        "El autómata puede estar en q o en p al leer a",
+        "q y p son estados equivalentes bajo el símbolo a",
+        "La cadena 'a' es aceptada si comenzamos en q"
+      ],
+      "correctAnswer": "δ(q, a) = p: estando en q y leyendo a, el autómata pasa al estado p",
+      "explanation": "En el diagrama de transición, una flecha de q a p etiquetada con 'a' representa la transición δ(q, a) = p. Es la representación gráfica de la función de transición.",
+      "hint": "👾 Cada flecha = una regla de transición: (estado actual, símbolo leído) → estado siguiente."
+    },
+    {
+      "id": "u0_ms1",
+      "category": "theoretical",
+      "type": "multiSelect",
+      "difficulty": "medium",
+      "topic": "lenguajes",
+      "question": "¿Cuáles de las siguientes son operaciones válidas sobre lenguajes formales? (Selecciona todas las correctas)",
+      "options": [
+        "Unión (L₁ ∪ L₂)",
+        "Intersección (L₁ ∩ L₂)",
+        "Complemento (L̄)",
+        "Reflexión (Lᴿ)",
+        "División entera de cadenas",
+        "Clausura de Kleene (L*)"
+      ],
+      "correctAnswer": "Unión (L₁ ∪ L₂),Intersección (L₁ ∩ L₂),Complemento (L̄),Reflexión (Lᴿ),Clausura de Kleene (L*)",
+      "explanation": "Las cinco primeras son operaciones estándar sobre lenguajes. La 'división entera de cadenas' no es una operación estándar de lenguajes formales.",
+      "hint": "👾 Las operaciones incluyen: operaciones de conjunto + operaciones propias de cadenas."
+    },
+    {
+      "id": "u0_ms2",
+      "category": "theoretical",
+      "type": "multiSelect",
+      "difficulty": "hard",
+      "topic": "autómatas",
+      "question": "¿Cuáles de los siguientes modelos computacionales reconocen exactamente los lenguajes regulares? (Selecciona todos los correctos)",
+      "options": [
+        "Autómata Finito Determinista (AFD)",
+        "Autómata Finito No Determinista (AFN)",
+        "Expresiones Regulares",
+        "Gramáticas Regulares (Tipo 3)",
+        "Autómata con Pila (APD)",
+        "Gramáticas Independientes del Contexto (GIC)"
+      ],
+      "correctAnswer": "Autómata Finito Determinista (AFD),Autómata Finito No Determinista (AFN),Expresiones Regulares,Gramáticas Regulares (Tipo 3)",
+      "explanation": "AFD, AFN, ER y gramáticas regulares son todos equivalentes: describen exactamente los lenguajes regulares. Los APDs y GICs describen los lenguajes independientes del contexto (una clase estrictamente más grande).",
+      "hint": "👾 Los cuatro formalismos regulares se pueden convertir entre sí."
+    },
+    {
+      "id": "u0_ms3",
+      "category": "theoretical",
+      "type": "multiSelect",
+      "difficulty": "easy",
+      "topic": "autómatas",
+      "question": "¿Cuáles de los siguientes son componentes de la 5-tupla formal de un AFD?",
+      "options": [
+        "Q (conjunto de estados)",
+        "Σ (alfabeto de entrada)",
+        "δ (función de transición)",
+        "q₀ (estado inicial)",
+        "F (estados de aceptación)",
+        "P (función de producción)",
+        "Γ (alfabeto de pila)"
+      ],
+      "correctAnswer": "Q (conjunto de estados),Σ (alfabeto de entrada),δ (función de transición),q₀ (estado inicial),F (estados de aceptación)",
+      "explanation": "El AFD se define con exactamente cinco componentes: Q, Σ, δ, q₀, F. Γ (alfabeto de pila) pertenece a los APD; P (función de producción) a las gramáticas.",
+      "hint": "👾 La 5-tupla del AFD: Q, Σ, δ, q₀, F — nada más, nada menos."
+    },
+    {
+      "id": "u0_mp1",
+      "category": "theoretical",
+      "type": "matchPairs",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "Relaciona cada modelo formal con la clase de lenguajes que reconoce.",
+      "pairs": {
+        "Autómata Finito (AFD/AFN)": "Lenguajes Regulares",
+        "Autómata con Pila (APD)": "Lenguajes Independientes del Contexto",
+        "Máquina de Turing (MT)": "Lenguajes Recursivamente Enumerables",
+        "MT que siempre para": "Lenguajes Decidibles (Recursivos)"
+      },
+      "correctAnswer": "",
+      "explanation": "Esta es la Jerarquía de Chomsky en términos de modelos computacionales: cada modelo reconoce exactamente la clase de lenguajes de su nivel.",
+      "hint": "👾 Cada modelo tiene un nivel de 'poder de memoria' diferente."
+    },
+    {
+      "id": "u0_mp2",
+      "category": "theoretical",
+      "type": "matchPairs",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "Relaciona cada notación con su significado en teoría de lenguajes formales.",
+      "pairs": {
+        "λ (o ε)": "La cadena vacía (de longitud cero)",
+        "Σ*": "Todas las cadenas posibles sobre Σ, incluida λ",
+        "|w|": "La longitud de la cadena w",
+        "L(M)": "El lenguaje reconocido por el autómata M"
+      },
+      "correctAnswer": "",
+      "explanation": "Estas notaciones son fundamentales en teoría de lenguajes formales y se usan en toda la materia.",
+      "hint": "👾 Son los símbolos básicos del 'idioma' de la teoría de autómatas."
+    },
+    {
+      "id": "u0_p1",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "Si Σ = {0, 1}, entonces |Σ³| = ______  (número de cadenas de longitud 3).",
+      "correctAnswer": "8",
+      "alternativeAnswers": [
+        "ocho"
+      ],
+      "explanation": "|Σ³| = |Σ|³ = 2³ = 8. Las 8 cadenas son: 000, 001, 010, 011, 100, 101, 110, 111.",
+      "hint": "👾 Usa la fórmula |Σⁿ| = |Σ|ⁿ."
+    },
+    {
+      "id": "u0_p2",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "Si w = aabba, entonces |w| = ______.",
+      "correctAnswer": "5",
+      "alternativeAnswers": [
+        "cinco"
+      ],
+      "explanation": "La cadena 'aabba' tiene 5 símbolos: a, a, b, b, a. Su longitud es 5.",
+      "hint": "👾 Cuenta cada símbolo individualmente, incluyendo repeticiones."
+    },
+    {
+      "id": "u0_p3",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "Para un AFD con δ(q₀,a)=q₁, δ(q₁,b)=q₂, δ(q₂,a)=q₀, F={q₂}: δ̂(q₀, ab) = ______",
+      "correctAnswer": "q2",
+      "alternativeAnswers": [
+        "q₂"
+      ],
+      "explanation": "δ̂(q₀, a) = q₁, δ̂(q₁, b) = q₂. La cadena 'ab' termina en q₂ ∈ F, por tanto 'ab' es aceptada.",
+      "hint": "👾 Aplica δ símbolo a símbolo: q₀ -a→ q₁ -b→ q₂."
+    },
+    {
+      "id": "u0_p4",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "medium",
+      "topic": "lenguajes",
+      "question": "Si u = aba y v = bab, la reflexión de la concatenación (uv)ᴿ = ______.",
+      "correctAnswer": "bababa",
+      "alternativeAnswers": [
+        "bab·aba"
+      ],
+      "explanation": "uv = ababab. Su reflexión es (ababab)ᴿ = bababa. Alternativamente, (uv)ᴿ = vᴿ·uᴿ = (bab)ᴿ·(aba)ᴿ = bab·aba = bababa.",
+      "hint": "👾 Para reflexionar una concatenación: (uv)ᴿ = vᴿuᴿ."
+    },
+    {
+      "id": "u0_p5",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "hard",
+      "topic": "autómatas",
+      "question": "Un AFD mínimo que acepta exactamente las cadenas sobre {a,b} de longitud par (incluyendo λ) tiene ______ estado(s).",
+      "correctAnswer": "2",
+      "alternativeAnswers": [
+        "dos"
+      ],
+      "explanation": "Dos estados: q₀ (longitud par, inicial y de aceptación) y q₁ (longitud impar). Cualquier símbolo alterna entre los dos estados. q₀ acepta.",
+      "hint": "👾 Solo importa la paridad de la longitud: par o impar."
+    },
+    {
+      "id": "u0_ds1",
+      "category": "practical",
+      "type": "dragSort",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "Ordena los pasos para verificar si una cadena w es aceptada por un AFD M = (Q, Σ, δ, q₀, F).",
+      "dragItems": [
+        "Calcular δ̂(q₀, w) aplicando δ símbolo por símbolo de izquierda a derecha.",
+        "Partir del estado inicial q₀.",
+        "Si el estado final pertenece a F: w es ACEPTADA. Si no: w es RECHAZADA.",
+        "Verificar que todos los símbolos de w pertenezcan a Σ."
+      ],
+      "correctAnswer": "1,3,0,2",
+      "explanation": "Primero verificamos que la cadena sea válida sobre el alfabeto, luego partimos del estado inicial, aplicamos las transiciones, y finalmente verificamos si terminamos en un estado de aceptación.",
+      "hint": "👾 El proceso es siempre: inicio → transiciones → verificar aceptación."
+    },
+    {
+      "id": "u0_ds2",
+      "category": "practical",
+      "type": "dragSort",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "Ordena los conjuntos de cadenas sobre Σ = {a} de menor a mayor tamaño.",
+      "dragItems": [
+        "Σ⁰ = {λ}  →  1 cadena",
+        "Σ¹ = {a}  →  1 cadena",
+        "Σ² = {aa}  →  1 cadena",
+        "Σ* = {λ, a, aa, aaa, …}  →  infinitas cadenas"
+      ],
+      "correctAnswer": "0,1,2,3",
+      "explanation": "Con |Σ| = 1, cada Σⁿ tiene exactamente 1 cadena. Sin embargo, Σ* es la unión de todos ellos y es infinito. El orden del tamaño del conjunto es: 1, 1, 1, ∞.",
+      "hint": "👾 Con un solo símbolo, cada longitud tiene exactamente una cadena."
+    },
+    {
+      "id": "u0_ds3",
+      "category": "practical",
+      "type": "dragSort",
+      "difficulty": "hard",
+      "topic": "expresiones regulares",
+      "question": "Ordena los pasos de la construcción de Thompson para convertir la ER (a|b)*c en un AFN-λ.",
+      "dragItems": [
+        "Construir AFN para el símbolo 'a': q₀ →a→ q₁",
+        "Construir AFN para el símbolo 'b': q₂ →b→ q₃",
+        "Aplicar unión (a|b): nuevo inicio con λ-transiciones a q₀ y q₂",
+        "Aplicar clausura de Kleene: bucle λ del final al inicio de la unión",
+        "Construir AFN para 'c' y conectar con λ al final de la clausura"
+      ],
+      "correctAnswer": "0,1,2,3,4",
+      "explanation": "La construcción de Thompson sigue la estructura de la expresión: primero los símbolos base, luego se aplican los operadores de afuera hacia adentro (o de adentro hacia afuera según se procesa).",
+      "hint": "👾 Thompson procesa recursivamente: base (símbolo) → unión → clausura → concatenación."
+    },
+    {
+      "id": "u0_cl1",
+      "category": "practical",
+      "type": "classify",
+      "difficulty": "medium",
+      "topic": "lenguajes",
+      "question": "Clasifica cada lenguaje como REGULAR o NO REGULAR.",
+      "categories": [
+        "Regular",
+        "No Regular"
+      ],
+      "items": [
+        {
+          "text": "{w ∈ {a,b}* | w termina en 'b'}",
+          "category": "Regular"
+        },
+        {
+          "text": "{aⁿbⁿcⁿ | n ≥ 0}",
+          "category": "No Regular"
+        },
+        {
+          "text": "{w | |w| mod 5 = 0}",
+          "category": "Regular"
+        },
+        {
+          "text": "{w ∈ {0,1}* | w es un palíndromo}",
+          "category": "No Regular"
+        },
+        {
+          "text": "{w ∈ {a,b}* | w contiene 'aba' como subcadena}",
+          "category": "Regular"
+        },
+        {
+          "text": "{aⁿ | n es número primo}",
+          "category": "No Regular"
+        }
+      ],
+      "correctAnswer": "{w ∈ {a,b}* | w termina en 'b'}:Regular,{aⁿbⁿcⁿ | n ≥ 0}:No Regular,{w | |w| mod 5 = 0}:Regular,{w ∈ {0,1}* | w es un palíndromo}:No Regular,{w ∈ {a,b}* | w contiene 'aba' como subcadena}:Regular,{aⁿ | n es número primo}:No Regular",
+      "explanation": "Los lenguajes regulares tienen 'estructura finita': terminaciones, longitudes módulo k, subcadenas fijas. Los no regulares requieren contar o emparejar ilimitadamente.",
+      "hint": "👾 Pregunta: ¿necesita el autómata contar hasta cantidades ilimitadas?"
+    },
+    {
+      "id": "u0_cl2",
+      "category": "practical",
+      "type": "classify",
+      "difficulty": "easy",
+      "topic": "lenguajes",
+      "question": "Clasifica cada cadena indicando si pertenece a {a,b}* (regular) o es una notación especial.",
+      "categories": [
+        "Cadena concreta",
+        "Notación/Símbolo especial"
+      ],
+      "items": [
+        {
+          "text": "abba",
+          "category": "Cadena concreta"
+        },
+        {
+          "text": "λ (cadena vacía)",
+          "category": "Notación/Símbolo especial"
+        },
+        {
+          "text": "aab",
+          "category": "Cadena concreta"
+        },
+        {
+          "text": "Σ* (clausura de Kleene)",
+          "category": "Notación/Símbolo especial"
+        },
+        {
+          "text": "b",
+          "category": "Cadena concreta"
+        },
+        {
+          "text": "∅ (lenguaje vacío)",
+          "category": "Notación/Símbolo especial"
+        }
+      ],
+      "correctAnswer": "abba:Cadena concreta,λ (cadena vacía):Notación/Símbolo especial,aab:Cadena concreta,Σ* (clausura de Kleene):Notación/Símbolo especial,b:Cadena concreta,∅ (lenguaje vacío):Notación/Símbolo especial",
+      "explanation": "Es importante distinguir entre cadenas concretas (secuencias de símbolos) y notaciones matemáticas que representan conjuntos o conceptos.",
+      "hint": "👾 Las cadenas concretas están formadas por símbolos del alfabeto. Las notaciones son meta-símbolos."
+    },
+    {
+      "id": "u0_cl3",
+      "category": "practical",
+      "type": "classify",
+      "difficulty": "hard",
+      "topic": "expresiones regulares",
+      "question": "Clasifica cada expresión regular según el tipo de lenguaje que describe.",
+      "categories": [
+        "Lenguaje finito",
+        "Lenguaje infinito regular"
+      ],
+      "items": [
+        {
+          "text": "a|b|ab",
+          "category": "Lenguaje finito"
+        },
+        {
+          "text": "a*b",
+          "category": "Lenguaje infinito regular"
+        },
+        {
+          "text": "(ab)⁴",
+          "category": "Lenguaje finito"
+        },
+        {
+          "text": "(a|b)*",
+          "category": "Lenguaje infinito regular"
+        },
+        {
+          "text": "abab|baba",
+          "category": "Lenguaje finito"
+        },
+        {
+          "text": "a(ba)*",
+          "category": "Lenguaje infinito regular"
+        }
+      ],
+      "correctAnswer": "a|b|ab:Lenguaje finito,a*b:Lenguaje infinito regular,(ab)⁴:Lenguaje finito,(a|b)*:Lenguaje infinito regular,abab|baba:Lenguaje finito,a(ba)*:Lenguaje infinito regular",
+      "explanation": "Las ER con clausura de Kleene (*) sobre algo no vacío generan lenguajes infinitos. Las ER que son solo uniones y concatenaciones de cadenas concretas generan lenguajes finitos.",
+      "hint": "👾 La presencia de '*' o '+' en la ER generalmente indica lenguaje infinito."
+    },
+    {
+      "id": "u0_seq1",
+      "category": "practical",
+      "type": "sequence",
+      "difficulty": "medium",
+      "topic": "autómatas",
+      "question": "Para el AFD con δ(q₀,a)=q₁, δ(q₀,b)=q₀, δ(q₁,a)=q₁, δ(q₁,b)=q₂, δ(q₂,a)=q₁, δ(q₂,b)=q₀, F={q₂}: traza la cadena 'bab'.",
+      "steps": [
+        {
+          "label": "Estado inicial",
+          "value": "q₀"
+        },
+        {
+          "label": "Leer 'b': δ(q₀,b)",
+          "value": "q₀"
+        },
+        {
+          "label": "Leer 'a': δ(q₀,a)",
+          "value": "q₁"
+        },
+        {
+          "label": "Leer 'b': δ(q₁,b)",
+          "value": "q₂"
+        }
+      ],
+      "correctAnswer": "q₂",
+      "explanation": "La cadena 'bab' termina en q₂ ∈ F, por lo que es ACEPTADA. El AFD reconoce las cadenas que terminan en 'ab'.",
+      "hint": "👾 Aplica δ a cada símbolo en orden, registrando el estado en cada paso."
+    },
+    {
+      "id": "u0_mc13",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "lenguajes",
+      "question": "¿Cuál es la reflexión (reversa) de la cadena w = abcba?",
+      "options": [
+        "abcba",
+        "abcba — es palíndromo",
+        "bacba",
+        "cbaba"
+      ],
+      "correctAnswer": "abcba — es palíndromo",
+      "explanation": "La reflexión de w = a₁a₂…aₙ es wᴿ = aₙ…a₂a₁. Para w = abcba: wᴿ = abcba (la misma cadena). Es un palíndromo: w = wᴿ.",
+      "hint": "👾 Un palíndromo es una cadena que es igual a su propia reflexión."
+    },
+    {
+      "id": "u0_mc14",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "expresiones regulares",
+      "question": "¿Qué cadenas genera la expresión regular a⁺ (clausura positiva de 'a')?",
+      "options": [
+        "{a, aa, aaa, …} — una o más a's",
+        "{λ, a, aa, aaa, …} — cero o más a's",
+        "{aa, aaa, aaaa, …} — dos o más a's",
+        "Solo {a}"
+      ],
+      "correctAnswer": "{a, aa, aaa, …} — una o más a's",
+      "explanation": "a⁺ = a · a* = una o más a's. A diferencia de a* que incluye λ (cero a's), a⁺ requiere al menos una a. L(a⁺) = {aⁿ | n ≥ 1}.",
+      "hint": "👾 El + significa 'uno o más', mientras que el * significa 'cero o más'."
+    },
+    {
+      "id": "u0_seq2",
+      "category": "practical",
+      "type": "sequence",
+      "difficulty": "hard",
+      "topic": "autómatas",
+      "question": "Traza la cadena '010' en el AFD de paridad de ceros: δ(p,0)=q, δ(q,0)=p, δ(p,1)=p, δ(q,1)=q, estado inicial p, F={p}.",
+      "steps": [
+        {
+          "label": "Estado inicial",
+          "value": "p (par ceros)"
+        },
+        {
+          "label": "Leer '0': δ(p,0)",
+          "value": "q (impar ceros)"
+        },
+        {
+          "label": "Leer '1': δ(q,1)",
+          "value": "q (impar ceros)"
+        },
+        {
+          "label": "Leer '0': δ(q,0)",
+          "value": "p (par ceros)"
+        }
+      ],
+      "correctAnswer": "p",
+      "explanation": "La cadena '010' tiene 2 ceros (número par), por lo que termina en p ∈ F y es ACEPTADA. El 1 no cambia la paridad.",
+      "hint": "👾 El estado refleja la paridad de ceros leídos hasta el momento."
+    },
+    {
+      "id": "u0_fc_a1",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "topic": "Autómatas",
+      "question": "¿Por qué un AFD se llama 'determinista'?",
+      "correctAnswer": "Dado un estado y un símbolo de entrada, existe EXACTAMENTE un estado siguiente. No hay ambigüedad ni elección.",
+      "explanation": "El determinismo: el comportamiento futuro está completamente determinado por el estado actual y la entrada.",
+      "hint": "💡 Un AFD nunca 'adivina'."
+    },
+    {
+      "id": "u0_fc_a2",
+      "category": "theoretical",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "topic": "Lenguajes formales",
+      "question": "¿Qué diferencia hay entre un lenguaje y un alfabeto?",
+      "correctAnswer": "Alfabeto Σ = conjunto de símbolos disponibles. Lenguaje L = conjunto de cadenas sobre Σ. El alfabeto es la materia prima; el lenguaje es la colección de cadenas válidas.",
+      "explanation": "El lenguaje selecciona cuáles cadenas del infinito Σ* son válidas.",
+      "hint": "💡 Alfabeto=ingredientes, Lenguaje=recetas."
+    },
+    {
+      "id": "u0_t_b1",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "easy",
+      "topic": "Lenguajes formales",
+      "question": "λ pertenece a Σ* para cualquier alfabeto Σ.",
+      "correctAnswer": "true",
+      "explanation": "Σ* incluye todas las cadenas de longitud 0,1,2,… La longitud 0 es λ.",
+      "hint": "💡 Σ*=⋃ₙ≥₀Σⁿ y Σ⁰={λ}."
+    },
+    {
+      "id": "u0_t_b2",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "easy",
+      "topic": "Autómatas",
+      "question": "Un AFD puede reconocer lenguajes infinitos con un número finito de estados.",
+      "correctAnswer": "true",
+      "explanation": "Los ciclos en transiciones permiten procesar cadenas de longitud arbitraria.",
+      "hint": "💡 Los ciclos hacen que un AF acepte infinitas cadenas."
+    },
+    {
+      "id": "u0_t_b3",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "easy",
+      "topic": "Expresiones regulares",
+      "question": "La expresión regular a* coincide con 'aaaa'.",
+      "correctAnswer": "true",
+      "explanation": "a* = cero o más a's. 'aaaa'=a⁴∈L(a*).",
+      "hint": "💡 a* incluye a⁰=λ,a¹,a²,…"
+    },
+    {
+      "id": "u0_t_b4",
+      "category": "theoretical",
+      "type": "trueOrFalse",
+      "difficulty": "medium",
+      "topic": "Gramáticas",
+      "question": "Las gramáticas regulares generan exactamente los mismos lenguajes que los AFDs.",
+      "correctAnswer": "true",
+      "explanation": "Teorema de Kleene: AFD↔AFN↔ER↔Gramáticas regulares. Todos reconocen la misma clase.",
+      "hint": "💡 Cuatro modelos distintos, misma clase."
+    },
+    {
+      "id": "u0_mc_b1",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "hard",
+      "topic": "Autómatas",
+      "question": "¿Cuál de estos lenguajes NO es regular?",
+      "options": [
+        "{w∈{a,b}*|w empieza con a}",
+        "{aⁿbⁿ|n≥0}",
+        "{w∈{0,1}*||w| es par}",
+        "∅"
+      ],
+      "correctAnswer": "{aⁿbⁿ|n≥0}",
+      "explanation": "{aⁿbⁿ} requiere recordar cuántas a's hubo: imposible con memoria finita.",
+      "hint": "💡 {aⁿbⁿ} es el ejemplo clásico de lenguaje NO regular."
+    },
+    {
+      "id": "u0_mc_b2",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "Expresiones regulares",
+      "question": "¿Qué cadena NO pertenece al lenguaje de la ER (a|b)*b?",
+      "options": [
+        "b",
+        "ab",
+        "aab",
+        "aa"
+      ],
+      "correctAnswer": "aa",
+      "explanation": "(a|b)*b requiere terminar con 'b'. 'aa' termina con 'a'.",
+      "hint": "💡 El último símbolo obligatorio es 'b'."
+    },
+    {
+      "id": "u0_ms_b1",
+      "category": "theoretical",
+      "type": "multiSelect",
+      "difficulty": "medium",
+      "topic": "Conceptos fundamentales",
+      "question": "¿Cuáles son modelos formales de cómputo? (Selecciona todos)",
+      "options": [
+        "AFD",
+        "Hoja de cálculo",
+        "Máquina de Turing",
+        "APD",
+        "Red social"
+      ],
+      "correctAnswer": "AFD,Máquina de Turing,APD",
+      "explanation": "Los tres modelos formales son AFD, APD y MT.",
+      "hint": "💡 Modelos formales: AFD < APD < MT en poder."
+    },
+    {
+      "id": "u0_ms_b2",
+      "category": "theoretical",
+      "type": "multiSelect",
+      "difficulty": "medium",
+      "topic": "Lenguajes formales",
+      "question": "¿Cuáles son propiedades de L*? (Selecciona todas las correctas)",
+      "options": [
+        "λ∈L* para cualquier L",
+        "L* siempre es infinito",
+        "L*=L⁰∪L¹∪L²∪…",
+        "L⊆L*"
+      ],
+      "correctAnswer": "λ∈L* para cualquier L,L*=L⁰∪L¹∪L²∪…,L⊆L*",
+      "explanation": "λ∈L* (L⁰={λ}). L*=⋃Lⁿ. L⊆L* (L=L¹). L* puede ser finito si L={λ}.",
+      "hint": "💡 Ojo: λ siempre ∈L*, y L⊆L*."
+    },
+    {
+      "id": "u0_mp_b1",
+      "category": "theoretical",
+      "type": "matchPairs",
+      "difficulty": "medium",
+      "topic": "Modelos de cómputo",
+      "question": "Relaciona modelo con clase de lenguajes.",
+      "pairs": {
+        "AFD/AFN": "Lenguajes Regulares",
+        "APD": "Lenguajes Independientes del Contexto",
+        "Máquina de Turing": "Lenguajes Recursivamente Enumerables"
+      },
+      "correctAnswer": "",
+      "explanation": "Jerarquía de Chomsky: Regular⊂LIC⊂Sensibles al Contexto⊂RE.",
+      "hint": "💡 Jerarquía: Regular⊂LIC⊂SC⊂RE."
+    },
+    {
+      "id": "u0_mc_b3",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "Expresiones regulares",
+      "question": "¿Cuál NO es operador básico de las ER formales?",
+      "options": [
+        "Unión (|)",
+        "Clausura de Kleene (*)",
+        "Concatenación",
+        "Intersección (∩)"
+      ],
+      "correctAnswer": "Intersección (∩)",
+      "explanation": "ER tiene 3 operadores básicos: |, concatenación, *. La intersección es extra.",
+      "hint": "💡 ER: |, concatenación, *. Solo 3 operadores primitivos."
+    },
+    {
+      "id": "u0_p_c1",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "Pertenencia a lenguajes",
+      "question": "¿'aab' pertenece a L={w∈{a,b}*|w empieza con 'a' y termina con 'b'}?",
+      "options": [
+        "Sí",
+        "No",
+        "Solo si |w|≤3",
+        "Depende del autómata"
+      ],
+      "correctAnswer": "Sí",
+      "explanation": "'aab': empieza 'a'✓ termina 'b'✓ → pertenece.",
+      "hint": "💡 Verifica: primer símbolo=a, último=b."
+    },
+    {
+      "id": "u0_p_c2b",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "Traza de AFD",
+      "question": "AFD paridad de a's: q₀(par,F), q₁(impar); δ(q,a) alterna; δ(q,b)=q. ¿Acepta 'abba'?",
+      "options": [
+        "Sí",
+        "No",
+        "Solo si Σ={a,b}",
+        "Insuficiente información"
+      ],
+      "correctAnswer": "Sí",
+      "explanation": "'abba' tiene 2 a's (par) → q₀∈F → ACEPTADA.",
+      "hint": "💡 Cuenta las a's: par→acepta, impar→rechaza."
+    },
+    {
+      "id": "u0_p_c3",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "Expresiones regulares",
+      "question": "¿Cuántas cadenas tiene L(ab|ba)?",
+      "correctAnswer": "2",
+      "alternativeAnswers": [
+        "dos"
+      ],
+      "explanation": "L(ab|ba)={ab,ba}. Solo 2 cadenas.",
+      "hint": "💡 Unión de 2 cadenas concretas = 2 elementos."
+    },
+    {
+      "id": "u0_p_c4",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "Lenguajes formales",
+      "question": "Con Σ={0,1}, ¿cuántas cadenas de longitud 2 existen?",
+      "correctAnswer": "4",
+      "alternativeAnswers": [
+        "cuatro"
+      ],
+      "explanation": "|Σ²|=2²=4. Las cadenas: 00,01,10,11.",
+      "hint": "💡 |Σⁿ|=|Σ|ⁿ=2²=4."
+    },
+    {
+      "id": "u0_p_c5",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "Lenguajes formales",
+      "question": "Con Σ={a,b,c}, ¿cuántas cadenas de longitud 1 hay en Σ¹?",
+      "correctAnswer": "3",
+      "alternativeAnswers": [
+        "tres"
+      ],
+      "explanation": "|Σ¹|=3. Las cadenas: a,b,c.",
+      "hint": "💡 Σ¹ tiene exactamente |Σ| cadenas."
+    },
+    {
+      "id": "u0_p_c6",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "Cadenas y longitud",
+      "question": "¿Cuánto vale |'automata'|?",
+      "correctAnswer": "8",
+      "alternativeAnswers": [
+        "ocho"
+      ],
+      "explanation": "a-u-t-o-m-a-t-a = 8 caracteres.",
+      "hint": "💡 Cuenta los caracteres uno a uno."
+    },
+    {
+      "id": "u0_p_c7",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "Operaciones sobre lenguajes",
+      "question": "Si L₁={a,ab} y L₂={b,bb}, ¿cuál es L₁·L₂?",
+      "options": [
+        "{ab,abb,abb,abbb}",
+        "{ab,abb,abbb}",
+        "{ab,abbb}",
+        "ninguna"
+      ],
+      "correctAnswer": "{ab,abb,abbb}",
+      "explanation": "Combinaciones: a·b=ab, a·bb=abb, ab·b=abb(dup), ab·bb=abbb. Sin dup: {ab,abb,abbb}.",
+      "hint": "💡 Concatena todos los pares, elimina duplicados."
+    },
+    {
+      "id": "u0_p_c8",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "Operaciones sobre lenguajes",
+      "question": "Si L={a,b}, ¿cuál es L²?",
+      "options": [
+        "{aa,ab,ba,bb}",
+        "{a,b,aa,ab,ba,bb}",
+        "{a,b}",
+        "{λ,a,b,aa,ab,ba,bb}"
+      ],
+      "correctAnswer": "{aa,ab,ba,bb}",
+      "explanation": "L²=L·L={a·a,a·b,b·a,b·b}={aa,ab,ba,bb}. 2²=4 cadenas.",
+      "hint": "💡 L² = todos los pares de elementos de L."
+    },
+    {
+      "id": "u0_t_c1",
+      "category": "practical",
+      "type": "trueOrFalse",
+      "difficulty": "easy",
+      "topic": "Cadenas y longitud",
+      "question": "'auto'+'mata' = 'automata'",
+      "correctAnswer": "true",
+      "explanation": "Concatenación: escribir una cadena tras otra.",
+      "hint": "💡 Concatenación=unir en orden."
+    },
+    {
+      "id": "u0_p_c9",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "Lenguajes formales",
+      "question": "L={w∈{a}*||w| es divisible por 3} = ?",
+      "options": [
+        "{λ,aaa,aaaaaa,…}",
+        "{a,aa,aaa,…}",
+        "{aaa}",
+        "∅"
+      ],
+      "correctAnswer": "{λ,aaa,aaaaaa,…}",
+      "explanation": "Divisible por 3: longitudes 0,3,6,… Incluye λ (0 es divisible por 3).",
+      "hint": "💡 0 es divisible por 3. λ tiene longitud 0."
+    },
+    {
+      "id": "u0_p_d1",
+      "category": "practical",
+      "type": "dragSort",
+      "difficulty": "easy",
+      "topic": "Pertenencia a lenguajes",
+      "question": "Pasos para verificar si 'bab'∈L={w∈{a,b}*|empieza con b y contiene a}:",
+      "dragItems": [
+        "Verificar primer símbolo = 'b'",
+        "Verificar si contiene 'a'",
+        "Concluir si ambas condiciones cumplen",
+        "'bab': empieza b✓, contiene a✓ → SÍ pertenece"
+      ],
+      "correctAnswer": "0,1,2,3",
+      "explanation": "Proceso sistemático: verificar cada condición de la descripción.",
+      "hint": "💡 Para verificar pertenencia: comprueba TODAS las condiciones."
+    },
+    {
+      "id": "u0_p_cl1",
+      "category": "practical",
+      "type": "classify",
+      "difficulty": "easy",
+      "topic": "Lenguajes formales",
+      "question": "Clasifica: ¿pertenece a L={w∈{a,b}*||w| par}?",
+      "categories": [
+        "Pertenece a L",
+        "No pertenece a L"
+      ],
+      "items": [
+        {
+          "text": "λ",
+          "category": "Pertenece a L"
+        },
+        {
+          "text": "a",
+          "category": "No pertenece a L"
+        },
+        {
+          "text": "ab",
+          "category": "Pertenece a L"
+        },
+        {
+          "text": "aba",
+          "category": "No pertenece a L"
+        },
+        {
+          "text": "abab",
+          "category": "Pertenece a L"
+        },
+        {
+          "text": "b",
+          "category": "No pertenece a L"
+        }
+      ],
+      "correctAnswer": "λ:Pertenece a L,a:No pertenece a L,ab:Pertenece a L,aba:No pertenece a L,abab:Pertenece a L,b:No pertenece a L",
+      "explanation": "Longitud par: λ(0✓),a(1✗),ab(2✓),aba(3✗),abab(4✓),b(1✗).",
+      "hint": "💡 Cuenta los símbolos: ¿par o impar?"
+    },
+    {
+      "id": "u0_p_c10",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "Expresiones regulares",
+      "question": "ER que describe cadenas sobre {0,1} que terminan en '01':",
+      "options": [
+        "(0|1)*01",
+        "(0|1)*0(0|1)",
+        "01(0|1)*",
+        "0*1*"
+      ],
+      "correctAnswer": "(0|1)*01",
+      "explanation": "(0|1)* = cualquier prefijo, '01' = sufijo fijo.",
+      "hint": "💡 Para 'terminar en P': usa Σ*P."
+    },
+    {
+      "id": "u0_p_mp1",
+      "category": "practical",
+      "type": "matchPairs",
+      "difficulty": "easy",
+      "topic": "Conceptos fundamentales",
+      "question": "Relaciona símbolo con su significado.",
+      "pairs": {
+        "Σ": "Alfabeto (conjunto de símbolos)",
+        "Σ*": "Clausura de Kleene (todas las cadenas)",
+        "L": "Lenguaje (subconjunto de Σ*)",
+        "λ": "Cadena vacía (longitud cero)"
+      },
+      "correctAnswer": "",
+      "explanation": "Los cuatro conceptos básicos de lenguajes formales.",
+      "hint": "💡 Σ=alfabeto,Σ*=universo,L⊆Σ*,λ=cadena vacía."
+    },
+    {
+      "id": "u0_p_c11",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "medium",
+      "topic": "Traza de AFD",
+      "question": "AFD: {q₀,q₁,q₂}, q₀ inicial, F={q₂}. δ(q₀,0)=q₁, δ(q₁,1)=q₂, δ(q₂,0)=q₀. ¿Cuál cadena acepta?",
+      "options": [
+        "0",
+        "1",
+        "01",
+        "10"
+      ],
+      "correctAnswer": "01",
+      "explanation": "Traza '01': q₀-0→q₁-1→q₂∈F → ACEPTADA.",
+      "hint": "💡 Traza cada cadena y verifica si terminas en F."
+    },
+    {
+      "id": "u0_p_c12",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "Lenguajes formales",
+      "question": "¿Relación correcta entre ∅ y {λ}?",
+      "options": [
+        "Son el mismo",
+        "∅⊂{λ}",
+        "Distintos: ∅ sin elementos, {λ} con uno",
+        "{λ}⊂∅"
+      ],
+      "correctAnswer": "Distintos: ∅ sin elementos, {λ} con uno",
+      "explanation": "|∅|=0, |{λ}|=1. Son distintos.",
+      "hint": "💡 ∅≠{λ}. ∅ vacío, {λ} tiene un elemento."
+    },
+    {
+      "id": "u0_p_c13",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "Expresiones regulares",
+      "question": "a+ en notación primitiva = ______.",
+      "correctAnswer": "aa*",
+      "alternativeAnswers": [
+        "a·a*"
+      ],
+      "explanation": "a+=rr*=aa*.",
+      "hint": "💡 r+=rr*=una o más."
+    },
+    {
+      "id": "u0_p_c14",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "Operaciones sobre lenguajes",
+      "question": "¿L∪∅ = ?",
+      "options": [
+        "∅",
+        "L",
+        "∅*",
+        "{λ}"
+      ],
+      "correctAnswer": "L",
+      "explanation": "La unión con vacío no agrega nada.",
+      "hint": "💡 ∅ es neutro de la unión."
+    },
+    {
+      "id": "u0_p_cl2",
+      "category": "practical",
+      "type": "classify",
+      "difficulty": "hard",
+      "topic": "Tipos de lenguajes",
+      "question": "Clasifica como Regular o No Regular.",
+      "categories": [
+        "Regular",
+        "No regular"
+      ],
+      "items": [
+        {
+          "text": "{w∈{a,b}*|w termina en b}",
+          "category": "Regular"
+        },
+        {
+          "text": "{aⁿbⁿ|n≥0}",
+          "category": "No regular"
+        },
+        {
+          "text": "{w||w| múltiplo de 5}",
+          "category": "Regular"
+        },
+        {
+          "text": "Palíndromos sobre {a,b}",
+          "category": "No regular"
+        },
+        {
+          "text": "{w∈{0,1}*|w es binario de número par}",
+          "category": "Regular"
+        }
+      ],
+      "correctAnswer": "{w∈{a,b}*|w termina en b}:Regular,{aⁿbⁿ|n≥0}:No regular,{w||w| múltiplo de 5}:Regular,Palíndromos sobre {a,b}:No regular,{w∈{0,1}*|w es binario de número par}:Regular",
+      "explanation": "Regular=AFD posible. No regular=memoria ilimitada necesaria.",
+      "hint": "💡 ¿Se puede rastrear con estados finitos?"
+    },
+    {
+      "id": "u0_p_c15",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "hard",
+      "topic": "Conceptos fundamentales",
+      "question": "AFD mínimo para {w∈{a}*||w| mod 3=0}:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctAnswer": "3",
+      "explanation": "Residuos mod 3: {0,1,2} → 3 estados.",
+      "hint": "💡 Divisibilidad por k → k estados."
+    },
+    {
+      "id": "u0_p_s1",
+      "category": "practical",
+      "type": "sequence",
+      "difficulty": "medium",
+      "topic": "Traza de AFD",
+      "question": "Traza '011' en el AFD: q₀(F); δ(q₀,0)=q₁; δ(q₁,1)=q₀; δ(q₀,1)=q₀.",
+      "steps": [
+        {
+          "label": "Estado inicial",
+          "value": "q₀"
+        },
+        {
+          "label": "Leer 0: δ(q₀,0)=q₁",
+          "value": "q₁"
+        },
+        {
+          "label": "Leer 1: δ(q₁,1)=q₀",
+          "value": "q₀"
+        },
+        {
+          "label": "Leer 1: δ(q₀,1)=q₀",
+          "value": "q₀"
+        }
+      ],
+      "correctAnswer": "q₀",
+      "explanation": "Traza: q₀→q₁→q₀→q₀. Termina en q₀∈F → ACEPTADA.",
+      "hint": "💡 Sigue cada transición paso a paso."
+    },
+    {
+      "id": "u0_p_c16",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "Cadenas y longitud",
+      "question": "Si u='ab' y v='ba', ¿|u·v|?",
+      "correctAnswer": "4",
+      "alternativeAnswers": [
+        "cuatro"
+      ],
+      "explanation": "|u·v|=|u|+|v|=2+2=4. La cadena es 'abba'.",
+      "hint": "💡 |uv|=|u|+|v|."
+    },
+    {
+      "id": "u0_p_c17",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "Lenguajes formales",
+      "question": "Σ⁺ =",
+      "options": [
+        "Σ* sin λ",
+        "Σ* más λ",
+        "Solo cadenas de longitud 1",
+        "Σ∩Σ*"
+      ],
+      "correctAnswer": "Σ* sin λ",
+      "explanation": "Σ⁺=Σ*\\{λ}={cadenas de longitud≥1}.",
+      "hint": "💡 Positiva=al menos 1. Σ⁺=Σ* sin λ."
+    },
+    {
+      "id": "u0_p_d2",
+      "category": "practical",
+      "type": "dragSort",
+      "difficulty": "easy",
+      "topic": "Jerarquía de Chomsky",
+      "question": "Ordena de MENOR a MAYOR poder.",
+      "dragItems": [
+        "AFD",
+        "APD",
+        "Máquina de Turing"
+      ],
+      "correctAnswer": "0,1,2",
+      "explanation": "AFD<APD<MT. Cada modelo reconoce lenguajes que el anterior no puede.",
+      "hint": "💡 Más poder=más lenguajes. AFD⊂APD⊂MT."
+    },
+    {
+      "id": "u0_p_c18",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "Expresiones regulares",
+      "question": "(a|b|c)* describe...",
+      "options": [
+        "Todas las cadenas sobre {a,b,c}",
+        "Solo 'abc'",
+        "Cadenas de longitud par",
+        "Sin repetir letras"
+      ],
+      "correctAnswer": "Todas las cadenas sobre {a,b,c}",
+      "explanation": "(a|b|c)*={a,b,c}*=todas las cadenas.",
+      "hint": "💡 (Σ)*=Σ*=TODAS las cadenas sobre Σ."
+    },
+    {
+      "id": "u0_ext1",
+      "category": "theoretical",
+      "type": "multipleChoice",
+      "difficulty": "easy",
+      "topic": "Lenguajes formales",
+      "question": "¿Cuál es el símbolo estándar para representar la cadena vacía en teoría de la computación?",
+      "options": [
+        "λ o ε",
+        "Ø",
+        "{}",
+        "0"
+      ],
+      "correctAnswer": "λ o ε",
+      "explanation": "Tanto λ (lambda) como ε (epsilon) se usan para la cadena vacía. Es la única cadena de longitud cero.",
+      "hint": "💡 Lambda o epsilon: ambos representan 'nada'."
+    },
+    {
+      "id": "u0_ext2",
+      "category": "practical",
+      "type": "fillBlank",
+      "difficulty": "easy",
+      "topic": "Alfabetos y cadenas",
+      "question": "El lenguaje Σ* sobre el alfabeto Σ={a,b} contiene ______ cadenas en total.",
+      "correctAnswer": "infinitas",
+      "alternativeAnswers": [
+        "infinito",
+        "∞",
+        "ilimitadas"
+      ],
+      "explanation": "Σ* es la clausura de Kleene: incluye λ, a, b, aa, ab, ba, bb, ... una cantidad infinita de cadenas.",
+      "hint": "💡 Clausura de Kleene = todas las cadenas posibles, sin límite de longitud."
+    },
+    {
+      "id": "u0_ext3",
+      "category": "practical",
+      "type": "trueOrFalse",
+      "difficulty": "medium",
+      "topic": "Lenguajes formales",
+      "question": "Todo lenguaje es un subconjunto de Σ* para algún alfabeto Σ.",
+      "correctAnswer": "true",
+      "explanation": "Por definición, un lenguaje formal L sobre Σ satisface L ⊆ Σ*. El alfabeto puede ser cualquier conjunto finito no vacío.",
+      "hint": "💡 L ⊆ Σ* siempre, para el alfabeto apropiado."
+    }
+  ]
+}

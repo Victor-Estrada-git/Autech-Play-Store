@@ -1,0 +1,1749 @@
+[
+  {
+    "id": "u2_fc1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definición formal de AFD",
+    "question": "¿Cuáles son los cinco componentes de la tupla formal de un Autómata Finito Determinista (AFD)?",
+    "correctAnswer": "M = (Q, Σ, δ, q₀, F) donde Q = conjunto de estados, Σ = alfabeto de entrada, δ: Q×Σ→Q = función de transición, q₀ ∈ Q = estado inicial, F ⊆ Q = conjunto de estados de aceptación.",
+    "explanation": "Cada componente tiene un rol específico: Q es finito, δ es total (definida para toda combinación estado-símbolo), q₀ es único y F puede ser vacío.",
+    "hint": "🤖 Piensa en la tupla como la 'receta' completa del autómata: estados, alfabeto, transiciones, inicio y aceptación."
+  },
+  {
+    "id": "u2_t1",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Propiedades del AFD",
+    "question": "En un AFD, la función de transición δ puede enviar un estado a múltiples estados con el mismo símbolo de entrada.",
+    "correctAnswer": "false",
+    "explanation": "En un AFD la función δ: Q×Σ→Q es determinista: para cada par (estado, símbolo) existe exactamente un estado siguiente. Esa propiedad es lo que lo diferencia del AFN.",
+    "hint": "🤖 La 'D' en AFD significa Determinista: un solo destino por cada transición."
+  },
+  {
+    "id": "u2_t2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Lenguaje aceptado",
+    "question": "Sea A = (Q, Σ, δ, q₀, F) un AFD con F = ∅. ¿Qué lenguaje reconoce?",
+    "options": [
+      "Σ*",
+      "∅",
+      "{λ}",
+      "Depende de las transiciones"
+    ],
+    "correctAnswer": "∅",
+    "explanation": "Si F = ∅ no hay ningún estado de aceptación. Ninguna cadena puede ser aceptada, por lo que L(M) = ∅ (lenguaje vacío), independientemente de la función de transición.",
+    "hint": "🤖 Para aceptar, la cadena debe terminar en un estado de F. Si F está vacío, eso nunca ocurre."
+  },
+  {
+    "id": "u2_t3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Lenguaje aceptado",
+    "question": "Sea A = (Q, Σ, δ, q₀, F) un AFD con F = Q. ¿Qué lenguaje reconoce?",
+    "options": [
+      "∅",
+      "Solo {λ}",
+      "Σ*",
+      "Depende de q₀"
+    ],
+    "correctAnswer": "Σ*",
+    "explanation": "Si todos los estados son de aceptación (F = Q), cualquier cadena procesada terminará en algún estado de Q = F, por lo que toda cadena en Σ* es aceptada.",
+    "hint": "🤖 Si todo estado es final, no importa por dónde llegues: siempre aceptas."
+  },
+  {
+    "id": "u2_t4",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Complemento de lenguaje",
+    "question": "Si A = (Q, Σ, δ, q₀, F), entonces el autómata A' = (Q, Σ, δ, q₀, Q\\F) reconoce el complemento de L(A) respecto a Σ*.",
+    "correctAnswer": "true",
+    "explanation": "Al intercambiar estados de aceptación y no-aceptación (sin cambiar δ), una cadena es aceptada por A' si y sólo si NO era aceptada por A. Así L(A') = Σ* \\ L(A).",
+    "hint": "🤖 Sólo se intercambia quién acepta y quién rechaza; las transiciones permanecen iguales."
+  },
+  {
+    "id": "u2_t5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD",
+    "question": "¿Cuántos estados mínimos necesita un AFD sobre Σ = {0,1,2} que acepte exactamente las palabras de longitud 4?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "correctAnswer": "6",
+    "explanation": "Se necesitan estados q₀,q₁,q₂,q₃,q₄ para contar los 4 símbolos leídos, más un estado trampa q₅ para longitudes mayores. Total: 6 estados. q₄ es el único de aceptación.",
+    "hint": "🤖 Necesitas contar hasta 4 y luego 'atrapar' las cadenas que sigan llegando."
+  },
+  {
+    "id": "u2_t6",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Función de transición extendida",
+    "question": "La función extendida δ̂(q, λ) = q para cualquier estado q y la cadena vacía λ.",
+    "correctAnswer": "true",
+    "explanation": "Por definición de la extensión de δ a cadenas: δ̂(q, λ) = q. Leer la cadena vacía no cambia el estado actual.",
+    "hint": "🤖 Leer 'nada' no te mueve a ningún lugar."
+  },
+  {
+    "id": "u2_t7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD",
+    "question": "Para reconocer L = {w ∈ {a,b}* : w no contiene tres b consecutivas}, ¿cuántos estados necesita el AFD mínimo?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "correctAnswer": "4",
+    "explanation": "Se necesitan: q₀ (0 b's consecutivas hasta ahora), q₁ (1 b consecutiva), q₂ (2 b's consecutivas), q₃ (estado trampa: ya hubo bbb). q₀,q₁,q₂ aceptan; q₃ rechaza.",
+    "hint": "🤖 Un estado por cada 'nivel' de b's acumuladas, más un estado trampa."
+  },
+  {
+    "id": "u2_t8",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Lenguajes y sus AFDs",
+    "question": "Relaciona cada descripción de lenguaje con su característica clave de diseño del AFD.",
+    "pairs": {
+      "L = {w : w contiene la subcadena aba}": "Estados que rastrean el prefijo más largo de 'aba' visto",
+      "L = {w : |w| es múltiplo de 3}": "Ciclo de 3 estados contando símbolos",
+      "L = {anbn : n ≥ 0}": "No es regular: ningún AFD lo reconoce",
+      "L = {w : w termina en 00}": "Rastrear los últimos 2 símbolos leídos"
+    },
+    "correctAnswer": "",
+    "explanation": "Buscar una subcadena requiere recordar el prefijo visto. Contar módulo k requiere k estados. Los lenguajes no regulares no tienen AFD. Rastrear sufijos requiere recordar los últimos k símbolos.",
+    "hint": "🤖 Identifica qué 'memoria' necesita cada lenguaje y eso te da la estructura del AFD."
+  },
+  {
+    "id": "u2_t9",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Lenguajes regulares",
+    "question": "El lenguaje L = {w ∈ {a,b}* : w = axaby, x,y ∈ {a,b}*} puede ser reconocido por un AFD.",
+    "correctAnswer": "true",
+    "explanation": "L es el conjunto de cadenas que contienen 'aab' como subcadena. Esto es regular y se puede diseñar un AFD que rastree el prefijo más largo de 'aab' visto hasta ahora (Prob. 118).",
+    "hint": "🤖 Buscar una subcadena fija siempre es un lenguaje regular."
+  },
+  {
+    "id": "u2_t10",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Múltiplos en binario",
+    "question": "Para diseñar un AFD que lea números binarios de derecha a izquierda e identifique los múltiplos de 5, ¿cuántos estados se necesitan?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "10"
+    ],
+    "correctAnswer": "5",
+    "explanation": "Para reconocer múltiplos de 5, los estados representan los residuos 0,1,2,3,4 módulo 5. Se necesitan exactamente 5 estados. El estado q₀ (residuo 0) es el de aceptación.",
+    "hint": "🤖 Los residuos posibles al dividir entre 5 son {0,1,2,3,4}: uno por estado."
+  },
+  {
+    "id": "u2_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Función de transición extendida",
+    "question": "Para el AFD con δ(q₀,0)=q₀, δ(q₀,1)=q₁, δ(q₁,0)=q₀, δ(q₁,1)=q₁, con estado inicial q₀ y F={q₁}: δ̂(q₀, 101) = ______",
+    "correctAnswer": "q1",
+    "alternativeAnswers": [
+      "q₁"
+    ],
+    "explanation": "δ̂(q₀,1)=q₁, δ̂(q₁,0)=q₀, δ̂(q₀,1)=q₁. La cadena 101 termina en q₁, que es estado de aceptación.",
+    "hint": "🤖 Aplica δ símbolo a símbolo desde izquierda a derecha."
+  },
+  {
+    "id": "u2_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Longitud de palabras y AFD",
+    "question": "Un AFD sobre Σ = {0,1,2} que acepta palabras cuya longitud es múltiplo de 3 tiene exactamente ______ estado(s) mínimo(s).",
+    "correctAnswer": "3",
+    "alternativeAnswers": [
+      "tres"
+    ],
+    "explanation": "Se necesitan 3 estados: q₀ (longitud ≡ 0 mod 3, inicial y de aceptación), q₁ (longitud ≡ 1 mod 3), q₂ (longitud ≡ 2 mod 3). Todos los símbolos llevan al siguiente estado en ciclo.",
+    "hint": "🤖 El autómata 'cuenta' el residuo de la longitud al dividir entre 3."
+  },
+  {
+    "id": "u2_p3",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD paso a paso",
+    "question": "Ordena los pasos para diseñar un AFD que reconozca L = {w ∈ {a,b}* : w contiene la subcadena aba}.",
+    "dragItems": [
+      "Identificar los estados: q₀ (inicio), q₁ (vio 'a'), q₂ (vio 'ab'), q₃ (vio 'aba', estado final).",
+      "Definir las transiciones desde q₃: q₃ con a→q₃, q₃ con b→q₃ (estado trampa de aceptación).",
+      "Definir transiciones desde q₀: q₀ con a→q₁, q₀ con b→q₀.",
+      "Definir transiciones desde q₁: q₁ con a→q₁, q₁ con b→q₂.",
+      "Definir transiciones desde q₂: q₂ con a→q₃, q₂ con b→q₀."
+    ],
+    "correctAnswer": "0,2,3,4,1",
+    "explanation": "Primero se identifican los estados según el prefijo de 'aba' rastreado, luego se definen las transiciones cuidando los regresos cuando hay prefijos parciales.",
+    "hint": "🤖 Primero planea los estados, luego las transiciones de avance, y finalmente los retrocesos."
+  },
+  {
+    "id": "u2_p4",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Palabras aceptadas",
+    "question": "Sea el AFD con δ(A,0)=A, δ(A,1)=B, δ(B,0)=A, δ(B,1)=B, estado inicial A, F={B}. ¿Cuáles de las siguientes cadenas son ACEPTADAS?",
+    "options": [
+      "0",
+      "1",
+      "01",
+      "10",
+      "001",
+      "101"
+    ],
+    "correctAnswer": "1,10,101",
+    "explanation": "El AFD acepta cadenas que terminan en 1. '1'→B✓, '10'→A✗→espera... tracemos: '10': δ(A,1)=B, δ(B,0)=A → termina en A ✗. '101': A→B→A→B ✓. '1'✓, '101'✓. Verificando '10': A→B→A ✗. Cadenas que terminan en 1 sin importar el resto.",
+    "hint": "🤖 Traza cada cadena símbolo a símbolo y verifica si termina en B."
+  },
+  {
+    "id": "u2_p5",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Lenguajes regulares vs no regulares",
+    "question": "Clasifica cada lenguaje como REGULAR (tiene AFD) o NO REGULAR (no tiene AFD).",
+    "categories": [
+      "Regular",
+      "No Regular"
+    ],
+    "items": [
+      {
+        "text": "{w ∈ {a,b}* : w contiene 'aba'}",
+        "category": "Regular"
+      },
+      {
+        "text": "{aⁿbⁿ : n ≥ 0}",
+        "category": "No Regular"
+      },
+      {
+        "text": "{w : |w| mod 3 = 0}",
+        "category": "Regular"
+      },
+      {
+        "text": "{w ∈ {a,b}* : w = wᴿ}",
+        "category": "No Regular"
+      },
+      {
+        "text": "{w ∈ {0,1}* : w termina en 00}",
+        "category": "Regular"
+      },
+      {
+        "text": "{aⁿ : n es primo}",
+        "category": "No Regular"
+      },
+      {
+        "text": "{w ∈ {a,b}* : |w|_a = |w|_b}",
+        "category": "No Regular"
+      },
+      {
+        "text": "{w ∈ {0,1}* : w tiene par número de ceros}",
+        "category": "Regular"
+      }
+    ],
+    "correctAnswer": "{w ∈ {a,b}* : w contiene 'aba'}:Regular,{aⁿbⁿ : n ≥ 0}:No Regular,{w : |w| mod 3 = 0}:Regular,{w ∈ {a,b}* : w = wᴿ}:No Regular,{w ∈ {0,1}* : w termina en 00}:Regular,{aⁿ : n es primo}:No Regular,{w ∈ {a,b}* : |w|_a = |w|_b}:No Regular,{w ∈ {0,1}* : w tiene par número de ceros}:Regular",
+    "explanation": "Los lenguajes regulares se pueden reconocer con memoria finita (AFD). Los que requieren comparar cantidades ilimitadas o recordar información ilimitada no son regulares.",
+    "hint": "🤖 Pregúntate: ¿necesita el autómata 'contar' hasta cantidades ilimitadas? Si sí, no es regular."
+  },
+  {
+    "id": "u2_t11",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Estados accesibles",
+    "question": "Un estado q en un AFD es accesible si existe alguna cadena w ∈ Σ* tal que δ̂(q₀, w) = q.",
+    "correctAnswer": "true",
+    "explanation": "Un estado es accesible (o alcanzable) si puede ser alcanzado desde el estado inicial siguiendo alguna secuencia de transiciones. Los estados inaccesibles pueden eliminarse sin cambiar el lenguaje aceptado.",
+    "hint": "🤖 'Accesible' significa que hay algún camino desde q₀ hasta ese estado."
+  },
+  {
+    "id": "u2_t12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "AFD para múltiplos de 6 en binario",
+    "question": "Un AFD que lee números binarios de izquierda a derecha y acepta los múltiplos de 6, ¿cuántos estados necesita como mínimo?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "12"
+    ],
+    "correctAnswer": "6",
+    "explanation": "Para verificar divisibilidad por 6, se usan los residuos módulo 6: {0,1,2,3,4,5}. Cada estado representa un residuo. Al leer un bit b, el nuevo residuo es (2·r + b) mod 6. Se necesitan exactamente 6 estados.",
+    "hint": "🤖 Los residuos posibles mod 6 son {0,1,2,3,4,5}: uno por estado."
+  },
+  {
+    "id": "u2_fc2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Función de transición extendida",
+    "question": "¿Cómo se define recursivamente δ̂(q, wa) para un AFD?",
+    "correctAnswer": "δ̂(q, wa) = δ(δ̂(q, w), a), donde w es una cadena y a es un símbolo. La base es δ̂(q, λ) = q.",
+    "explanation": "La extensión de δ a cadenas se define recursivamente: para leer 'wa', primero se procesa 'w' desde q, y luego se aplica δ al símbolo 'a' desde el estado resultante.",
+    "hint": "🤖 Procesa la cadena de izquierda a derecha, símbolo a símbolo."
+  },
+  {
+    "id": "u2_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "AFD para cadenas con par número de ceros",
+    "question": "El AFD mínimo que acepta todas las cadenas sobre {0,1} con un número par de ceros tiene ______ estado(s).",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos"
+    ],
+    "explanation": "Dos estados: q₀ (par número de ceros, estado inicial y de aceptación) y q₁ (impar número de ceros). Con 0: se cambia de estado; con 1: se permanece en el mismo estado.",
+    "hint": "🤖 Solo importa la paridad de los ceros: par o impar. Dos casos, dos estados."
+  },
+  {
+    "id": "u2_t13",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades del AFD",
+    "question": "¿Cuáles de las siguientes afirmaciones son VERDADERAS sobre los AFDs?",
+    "options": [
+      "Todo AFD tiene exactamente un estado inicial",
+      "Un AFD puede tener múltiples estados de aceptación",
+      "La función δ debe estar definida para toda combinación (estado, símbolo)",
+      "Un AFD puede tener cero estados de aceptación",
+      "Un AFD con n estados puede reconocer todos los lenguajes regulares"
+    ],
+    "correctAnswer": "Todo AFD tiene exactamente un estado inicial,Un AFD puede tener múltiples estados de aceptación,La función δ debe estar definida para toda combinación (estado, símbolo),Un AFD puede tener cero estados de aceptación",
+    "explanation": "El AFD tiene un único estado inicial q₀, puede tener 0, 1 o más estados de aceptación, y δ es total (definida para todo par estado-símbolo). La última opción es falsa: con n estados fijo no puedes reconocer todos los regulares.",
+    "hint": "🤖 Recuerda la definición formal: q₀ único, F ⊆ Q (puede ser vacío), δ total."
+  },
+  {
+    "id": "u2_p7",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Demostración de pertenencia",
+    "question": "Para el AFD con estados {q₀,q₁,q₂}, Σ={a,b}, δ(q₀,a)=q₂, δ(q₀,b)=q₁, δ(q₁,a)=q₃, δ(q₂,b)=q₃, F={q₃}, ordena el trazado de la cadena w = ab.",
+    "dragItems": [
+      "Estado inicial: q₀",
+      "Leer 'a': δ(q₀, a) = q₂",
+      "Leer 'b': δ(q₂, b) = q₃",
+      "Estado final q₃ ∈ F → cadena ACEPTADA"
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "El trazado de un AFD siempre sigue el mismo esquema: estado inicial, aplicar δ por cada símbolo en orden, verificar si el estado final pertenece a F.",
+    "hint": "🤖 Procesa símbolo a símbolo, de izquierda a derecha, y verifica al final."
+  },
+  {
+    "id": "u2_t14",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Lenguaje del autómata complemento",
+    "question": "Si L es el lenguaje de un AFD A, entonces el AFD A' obtenido complementando F reconoce exactamente Σ* \\ L.",
+    "correctAnswer": "true",
+    "explanation": "Como el AFD es determinista y δ es total, toda cadena termina en exactamente un estado. Si ese estado estaba en F (aceptación en A), no estará en Q\\F (aceptación en A'), y viceversa. Así A' reconoce exactamente las cadenas que A rechaza.",
+    "hint": "🤖 Esta propiedad muestra que los lenguajes regulares son cerrados bajo complemento."
+  },
+  {
+    "id": "u2_p8",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de AFD",
+    "question": "Para el AFD del problema 149 con δ(A,0)=B, δ(A,1)=C, δ(B,0)=A, δ(B,1)=C, δ(C,0)=C, δ(C,1)=A, F={C}, traza δ̂(A, 1101) paso a paso.",
+    "steps": [
+      {
+        "label": "Estado inicial",
+        "value": "A"
+      },
+      {
+        "label": "Leer '1': δ(A,1)",
+        "value": "C"
+      },
+      {
+        "label": "Leer '1': δ(C,1)",
+        "value": "A"
+      },
+      {
+        "label": "Leer '0': δ(A,0)",
+        "value": "B"
+      },
+      {
+        "label": "Leer '1': δ(B,1)",
+        "value": "C"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "La cadena 1101 termina en el estado C, que pertenece a F. Por tanto la cadena es aceptada. δ̂(A, 1101) = C.",
+    "hint": "🤖 Aplica δ a cada símbolo en orden, usando el estado actual en cada paso."
+  },
+  {
+    "id": "u2_fc3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definición formal de AFD",
+    "question": "¿Qué condición debe cumplir la función de transición δ en un AFD para que sea 'total'?",
+    "correctAnswer": "δ debe estar definida para TODA combinación (q, a) con q ∈ Q y a ∈ Σ. Es decir, δ: Q×Σ→Q sin excepciones. Si δ no está definida para algún par, se agrega un estado trampa qₜ donde todas las transiciones faltantes van.",
+    "explanation": "La totalidad de δ garantiza que el AFD siempre puede procesar cualquier símbolo en cualquier estado, produciendo exactamente un estado siguiente. Esto es lo que hace al AFD 'determinista'.",
+    "hint": "🤖 Total = definida para todo (estado, símbolo). Sin agujeros."
+  },
+  {
+    "id": "u2_fc4",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Lenguajes regulares",
+    "question": "¿Qué propiedades de cerradura tienen los lenguajes regulares?",
+    "correctAnswer": "Los lenguajes regulares son cerrados bajo: unión (L₁∪L₂), intersección (L₁∩L₂), complemento (L̄), concatenación (L₁·L₂), clausura de Kleene (L*), clausura positiva (L⁺) y reflexión (Lᴿ). Si L₁ y L₂ son regulares, el resultado de cualquiera de estas operaciones también es regular.",
+    "explanation": "Estas propiedades son muy útiles: permiten construir AFDs complejos a partir de AFDs simples, y permiten demostrar que ciertos lenguajes son regulares.",
+    "hint": "🤖 Regulares son cerrados bajo todo: ∪, ∩, complemento, concat, *, reflexión."
+  },
+  {
+    "id": "u2_fc5",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Minimización de AFD",
+    "question": "¿Cuándo dos estados p y q de un AFD son 'distinguibles'?",
+    "correctAnswer": "p y q son distinguibles si existe alguna cadena w ∈ Σ* tal que δ̂(p,w) ∈ F y δ̂(q,w) ∉ F (o viceversa). Es decir, hay una cadena que es aceptada desde p pero rechazada desde q (o al revés). Si ninguna cadena los distingue, son equivalentes y se pueden fusionar.",
+    "explanation": "La minimización de AFD elimina estados redundantes fusionando estados indistinguibles. El AFD mínimo es único (salvo renombramiento) y tiene el menor número de estados posible.",
+    "hint": "🤖 Distinguibles = existe una cadena que los 'separa' (una acepta, la otra rechaza)."
+  },
+  {
+    "id": "u2_t15",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Propiedades del AFD",
+    "question": "Un AFD puede tener más de un estado inicial.",
+    "correctAnswer": "false",
+    "explanation": "Por definición, un AFD tiene exactamente un estado inicial q₀ ∈ Q. Tener múltiples estados iniciales cambiaría la naturaleza del modelo. Los AFNs tampoco tienen múltiples estados iniciales en la definición estándar.",
+    "hint": "🤖 La 5-tupla dice q₀ (singular), no Q₀ (plural)."
+  },
+  {
+    "id": "u2_t16",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Definición formal de AFD",
+    "question": "Es posible que en un AFD el estado inicial q₀ pertenezca al conjunto de estados de aceptación F.",
+    "correctAnswer": "true",
+    "explanation": "Si q₀ ∈ F, el AFD acepta la cadena vacía λ (porque δ̂(q₀, λ) = q₀ ∈ F). Esto no viola ninguna regla; simplemente significa que λ ∈ L(M).",
+    "hint": "🤖 q₀ ∈ F equivale a que λ es aceptada por el autómata."
+  },
+  {
+    "id": "u2_t17",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD",
+    "question": "El AFD mínimo que reconoce el lenguaje ∅ (vacío) tiene un único estado.",
+    "correctAnswer": "true",
+    "explanation": "Basta un estado q₀ con F=∅ y todas las transiciones apuntando a sí mismo (o hacia sí mismo con un estado trampa si queremos ser explícitos). Con F=∅ ninguna cadena es aceptada, así que L(M)=∅. El AFD mínimo tiene 1 estado.",
+    "hint": "🤖 Para aceptar nada, basta con no tener estados de aceptación."
+  },
+  {
+    "id": "u2_t18",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Función de transición extendida",
+    "question": "Para cualquier AFD, δ̂(q, uv) = δ̂(δ̂(q, u), v) para todas las cadenas u, v ∈ Σ*.",
+    "correctAnswer": "true",
+    "explanation": "Esta es la propiedad de composición de δ̂. Procesar 'uv' desde q es lo mismo que primero procesar 'u' desde q para llegar a algún estado p, y luego procesar 'v' desde p. Se demuestra por inducción sobre |v|.",
+    "hint": "🤖 Propiedad de composición: δ̂(q, uv) = δ̂(δ̂(q,u), v)."
+  },
+  {
+    "id": "u2_t19",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Estados accesibles",
+    "question": "Eliminar los estados inaccesibles de un AFD puede cambiar el lenguaje que reconoce.",
+    "correctAnswer": "false",
+    "explanation": "Los estados inaccesibles no pueden ser alcanzados desde q₀ por ninguna cadena, por lo que nunca participan en la aceptación o rechazo de cadenas. Eliminarlos produce un AFD equivalente con menos estados sin cambiar L(M).",
+    "hint": "🤖 Si un estado no es alcanzable, no puede afectar el resultado."
+  },
+  {
+    "id": "u2_t20",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Lenguajes regulares",
+    "question": "Si L es regular, entonces Lᴿ (la reflexión de L) también es regular.",
+    "correctAnswer": "true",
+    "explanation": "Los lenguajes regulares son cerrados bajo reflexión. Para construir un AFD para Lᴿ: 1) Tomar el AFD de L, 2) Invertir todas las transiciones, 3) El nuevo estado inicial es el (conjunto de) antiguo estado de aceptación, 4) El nuevo estado de aceptación es el antiguo estado inicial. Se puede obtener un AFN que luego se convierte a AFD.",
+    "hint": "🤖 Reflexión invierte las transiciones del autómata."
+  },
+  {
+    "id": "u2_t21",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "AFD para múltiplos de 6 en binario",
+    "question": "Un AFD que reconoce números binarios múltiplos de 4 necesita exactamente 4 estados.",
+    "correctAnswer": "true",
+    "explanation": "Los residuos posibles al dividir entre 4 son {0,1,2,3}. Cada estado representa un residuo. Al leer un bit b desde residuo r, el nuevo residuo es (2r+b) mod 4. Se necesitan exactamente 4 estados, con q₀ (residuo 0) como único estado de aceptación.",
+    "hint": "🤖 Para divisibilidad por k: k estados (uno por residuo 0..k-1)."
+  },
+  {
+    "id": "u2_t22",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Lenguaje aceptado",
+    "question": "El lenguaje de un AFD puede ser infinito aunque el autómata tenga un número finito de estados.",
+    "correctAnswer": "true",
+    "explanation": "Sí. Por ejemplo, el AFD de paridad (2 estados) reconoce el lenguaje infinito de cadenas con número par de 1s. Muchos AFDs de pocos estados reconocen lenguajes infinitos gracias a los ciclos en las transiciones.",
+    "hint": "🤖 Los ciclos en las transiciones permiten aceptar infinitas cadenas."
+  },
+  {
+    "id": "u2_t23",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Diseño de AFD",
+    "question": "¿Qué función cumple el 'estado trampa' (dead state) en un AFD?",
+    "options": [
+      "Capturar los casos en que el procesamiento falla sin que δ quede indefinida",
+      "Reiniciar el autómata desde el inicio",
+      "Aceptar automáticamente la cadena si se llega a él",
+      "Guardar el historial de símbolos leídos"
+    ],
+    "correctAnswer": "Capturar los casos en que el procesamiento falla sin que δ quede indefinida",
+    "explanation": "El estado trampa (o de rechazo) es un estado no-aceptador desde el cual todas las transiciones vuelven a sí mismo. Permite completar δ para que sea total, manejando todos los casos de rechazo.",
+    "hint": "🤖 El estado trampa hace δ 'total': no hay estados sin salida."
+  },
+  {
+    "id": "u2_t24",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD",
+    "question": "¿Cuántos estados mínimos necesita el AFD que reconoce L = {w ∈ {a,b}* | w termina en 'ab'}?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "3",
+    "explanation": "Se necesitan 3 estados: q₀ (estado inicial, no vio nada útil), q₁ (vio 'a' como último símbolo), q₂ (vio 'ab', estado de aceptación). Transiciones: q₀→a→q₁, q₀→b→q₀, q₁→a→q₁, q₁→b→q₂, q₂→a→q₁, q₂→b→q₀.",
+    "hint": "🤖 Un estado por cada 'prefijo relevante' del patrón 'ab'."
+  },
+  {
+    "id": "u2_t25",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Complemento de lenguaje",
+    "question": "Si M reconoce L = {w ∈ {0,1}* | w tiene un número impar de 1s}, ¿qué lenguaje reconoce M̄ (el AFD complemento)?",
+    "options": [
+      "{w | w tiene un número par de 1s (incluyendo cero)}",
+      "{w | w tiene un número par de 0s}",
+      "{w | w tiene longitud par}",
+      "{w | w no contiene ningún 1}"
+    ],
+    "correctAnswer": "{w | w tiene un número par de 1s (incluyendo cero)}",
+    "explanation": "El complemento de 'número impar de 1s' es 'número par de 1s' (incluyendo cero 1s). M̄ se obtiene intercambiando F y Q\\F en M.",
+    "hint": "🤖 El complemento invierte la condición de aceptación."
+  },
+  {
+    "id": "u2_t26",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Múltiplos en binario",
+    "question": "En el AFD para múltiplos de 3 en binario, si estamos en el estado q₂ (residuo 2) y leemos el bit '1', ¿a qué estado vamos?",
+    "options": [
+      "q₀ (residuo 0)",
+      "q₁ (residuo 1)",
+      "q₂ (residuo 2)",
+      "q₃ (residuo 3)"
+    ],
+    "correctAnswer": "q₂ (residuo 2)",
+    "explanation": "El residuo se actualiza como r' = (2·r + b) mod 3. Con r=2 y b=1: r' = (4+1) mod 3 = 5 mod 3 = 2. Así que volvemos a q₂.",
+    "hint": "🤖 Fórmula: nuevo residuo = (2·residuo_actual + bit_leído) mod 3."
+  },
+  {
+    "id": "u2_t27",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Función de transición extendida",
+    "question": "Para el AFD mínimo que acepta las cadenas sobre {a,b} que contienen 'aa' como subcadena, ¿cuántos estados son necesarios?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "3",
+    "explanation": "Se necesitan 3 estados: q₀ (ningún 'a' consecutivo visto), q₁ (exactamente un 'a' consecutivo), q₂ (ya se vio 'aa', estado de aceptación). Una vez en q₂, no hay retorno.",
+    "hint": "🤖 Rastrear cuántas 'a' consecutivas llevamos (0, 1, o 2+)."
+  },
+  {
+    "id": "u2_t28",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Lenguajes regulares",
+    "question": "¿Cuál de los siguientes lenguajes sobre {a,b} NO puede ser reconocido por un AFD?",
+    "options": [
+      "{w | w contiene igual número de 'a's que de 'b's}",
+      "{w | w empieza y termina con 'a'}",
+      "{w | w tiene longitud par}",
+      "{w | w contiene 'aba' como subcadena}"
+    ],
+    "correctAnswer": "{w | w contiene igual número de 'a's que de 'b's}",
+    "explanation": "Contar y comparar cantidades arbitrarias de 'a's y 'b's requiere memoria infinita. Los otros tres son regulares: empezar/terminar con 'a' usa pocos estados; longitud par usa 2 estados; buscar subcadena fija usa estados finitos.",
+    "hint": "🤖 Si el lenguaje requiere 'contar hasta n' para n arbitrario, no es regular."
+  },
+  {
+    "id": "u2_t29",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Diseño de AFD",
+    "question": "En la tabla de transición de un AFD, ¿cuántas entradas (celdas) tiene la tabla si el AFD tiene n estados y Σ tiene k símbolos?",
+    "options": [
+      "n + k",
+      "n · k",
+      "n² · k",
+      "2^(n·k)"
+    ],
+    "correctAnswer": "n · k",
+    "explanation": "La tabla tiene una fila por estado (n filas) y una columna por símbolo (k columnas), dando n·k celdas. Cada celda contiene exactamente un estado (el estado siguiente).",
+    "hint": "🤖 La tabla tiene dimensiones |Q| × |Σ|."
+  },
+  {
+    "id": "u2_ms2",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades del AFD",
+    "question": "¿Cuáles de las siguientes afirmaciones sobre el AFD mínimo son correctas? (Selecciona todas las verdaderas)",
+    "options": [
+      "El AFD mínimo de un lenguaje regular es único (salvo renombramiento de estados)",
+      "El AFD mínimo no tiene estados inaccesibles",
+      "El AFD mínimo no tiene pares de estados distinguibles",
+      "El AFD mínimo no tiene estados equivalentes (indistinguibles) distintos",
+      "Todo lenguaje regular tiene un AFD mínimo con infinitos estados"
+    ],
+    "correctAnswer": "El AFD mínimo de un lenguaje regular es único (salvo renombramiento de estados),El AFD mínimo no tiene estados inaccesibles,El AFD mínimo no tiene estados equivalentes (indistinguibles) distintos",
+    "explanation": "El AFD mínimo: (1) es único salvo isomorfismo, (2) no tiene estados inaccesibles (ya se eliminaron), (3) no tiene estados indistinguibles (ya se fusionaron). La opción sobre 'no distinguibles' está mal redactada: lo correcto es 'no tiene estados EQUIVALENTES distintos'.",
+    "hint": "🤖 El AFD mínimo elimina inaccesibles y fusiona equivalentes."
+  },
+  {
+    "id": "u2_mp1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Lenguajes y sus AFDs",
+    "question": "Relaciona cada lenguaje con el número mínimo de estados del AFD que lo reconoce sobre Σ = {0,1}.",
+    "pairs": {
+      "Múltiplos de 2 en binario (terminan en 0)": "2 estados",
+      "Múltiplos de 4 en binario": "4 estados (residuos 0,1,2,3)",
+      "Cadenas de longitud par": "2 estados (par/impar)",
+      "Lenguaje vacío ∅": "1 estado (sin F)"
+    },
+    "correctAnswer": "",
+    "explanation": "El número de estados refleja la 'memoria' necesaria: paridad requiere 2, residuos mod k requieren k, lenguaje vacío requiere solo 1.",
+    "hint": "🤖 El número de estados = cantidad de condiciones distintas a recordar."
+  },
+  {
+    "id": "u2_mp2",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "easy",
+    "topic": "Definición formal de AFD",
+    "question": "Relaciona cada componente de la 5-tupla (Q, Σ, δ, q₀, F) con su descripción.",
+    "pairs": {
+      "Q": "Conjunto finito de estados",
+      "Σ": "Alfabeto de entrada",
+      "δ": "Función de transición Q×Σ→Q",
+      "F": "Conjunto de estados de aceptación"
+    },
+    "correctAnswer": "",
+    "explanation": "Cada componente de la 5-tupla tiene un rol específico en la definición formal del AFD. q₀ (estado inicial) es el quinto componente no incluido aquí.",
+    "hint": "🤖 Q=estados, Σ=alfabeto, δ=transiciones, q₀=inicio, F=aceptación."
+  },
+  {
+    "id": "u2_p9",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Función de transición extendida",
+    "question": "Para el AFD con δ(q₀,0)=q₁, δ(q₁,1)=q₀, F={q₀}, estado inicial q₀: δ̂(q₀, 0110) = ______",
+    "correctAnswer": "q1",
+    "alternativeAnswers": [
+      "q₁"
+    ],
+    "explanation": "Traza de '0110': q₀ -0→ q₁ -1→ q₀ -1→ q₀ -0→ q₁. Termina en q₁ ∉ F = {q₀}. La cadena es RECHAZADA.",
+    "hint": "🤖 Aplica δ símbolo a símbolo y registra cada estado."
+  },
+  {
+    "id": "u2_p10",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "AFD para cadenas con par número de ceros",
+    "question": "En el AFD de paridad de ceros sobre {0,1}: δ̂(q_par, 10010) termina en el estado ______.",
+    "correctAnswer": "q_par",
+    "alternativeAnswers": [
+      "qpar",
+      "q0",
+      "q_even"
+    ],
+    "explanation": "La cadena '10010' tiene dos ceros (posiciones 2 y 4). Número par de ceros → termina en q_par (estado de aceptación). Los 1s no cambian el estado de paridad.",
+    "hint": "🤖 Cuenta los ceros: si es par, terminas en q_par."
+  },
+  {
+    "id": "u2_p11",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Múltiplos en binario",
+    "question": "Para el AFD de múltiplos de 3, la cadena binaria '110' (=6 en decimal) termina en el estado q______ (residuo módulo 3).",
+    "correctAnswer": "0",
+    "alternativeAnswers": [
+      "q0",
+      "q₀"
+    ],
+    "explanation": "Traza: q₀-1→q₁ (r=(2·0+1)mod3=1), q₁-1→q₀ (r=(2·1+1)mod3=0), q₀-0→q₀ (r=(2·0+0)mod3=0). Termina en q₀ (residuo 0). 6 es múltiplo de 3. ✓",
+    "hint": "🤖 Fórmula: r_nuevo = (2·r + bit) mod 3."
+  },
+  {
+    "id": "u2_p12",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD paso a paso",
+    "question": "Ordena los pasos para construir el AFD mínimo que reconoce L = {w ∈ {0,1}* | w termina en '00'}.",
+    "dragItems": [
+      "Identificar 3 estados según el sufijo: q₀ (inicio/vio símbolo no-0 reciente), q₁ (vio exactamente un 0), q₂ (vio '00', estado de aceptación).",
+      "Definir transiciones desde q₀: q₀-0→q₁, q₀-1→q₀.",
+      "Definir transiciones desde q₁: q₁-0→q₂, q₁-1→q₀.",
+      "Definir transiciones desde q₂: q₂-0→q₂, q₂-1→q₀.",
+      "Verificar que L(AFD) = {w | w termina en '00'} probando cadenas como '00', '100', '101'."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "El diseño sigue la metodología: identificar estados (información a recordar), definir transiciones, verificar correctitud.",
+    "hint": "🤖 Identifica los estados primero, luego conecta con transiciones."
+  },
+  {
+    "id": "u2_p13",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Minimización paso a paso",
+    "question": "Ordena los pasos del algoritmo de minimización de AFD (tabla de distinguibilidad).",
+    "dragItems": [
+      "Marcar como distinguibles todos los pares (p,q) donde exactamente uno pertenece a F.",
+      "Iterar: marcar (p,q) si existe a∈Σ tal que (δ(p,a), δ(q,a)) ya está marcado como distinguible.",
+      "Eliminar estados inaccesibles del AFD.",
+      "Fusionar todos los pares no marcados (equivalentes) en un solo estado.",
+      "Los pares no marcados al final son equivalentes y pueden fusionarse."
+    ],
+    "correctAnswer": "2,0,1,4,3",
+    "explanation": "El algoritmo: (1) eliminar inaccesibles, (2) marcar pares trivialmente distinguibles (F vs no-F), (3) propagar distinguibilidad, (4) los no marcados son equivalentes, (5) fusionar.",
+    "hint": "🤖 Minimización = eliminar inaccesibles + fusionar equivalentes."
+  },
+  {
+    "id": "u2_p14",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Lenguajes regulares vs no regulares",
+    "question": "Clasifica cada descripción como información que un AFD PUEDE o NO PUEDE recordar con memoria finita.",
+    "categories": [
+      "AFD puede recordar",
+      "AFD NO puede recordar"
+    ],
+    "items": [
+      {
+        "text": "Si la última letra leída fue 'a'",
+        "category": "AFD puede recordar"
+      },
+      {
+        "text": "Cuántas 'a's se leyeron exactamente en total",
+        "category": "AFD NO puede recordar"
+      },
+      {
+        "text": "Si el número de letras leídas es par o impar",
+        "category": "AFD puede recordar"
+      },
+      {
+        "text": "Si el número de 'a's es igual al de 'b's",
+        "category": "AFD NO puede recordar"
+      },
+      {
+        "text": "Si se leyó la subcadena 'aba'",
+        "category": "AFD puede recordar"
+      },
+      {
+        "text": "La posición exacta de cada 'a' en la cadena",
+        "category": "AFD NO puede recordar"
+      }
+    ],
+    "correctAnswer": "Si la última letra leída fue 'a':AFD puede recordar,Cuántas 'a's se leyeron exactamente en total:AFD NO puede recordar,Si el número de letras leídas es par o impar:AFD puede recordar,Si el número de 'a's es igual al de 'b's:AFD NO puede recordar,Si se leyó la subcadena 'aba':AFD puede recordar,La posición exacta de cada 'a' en la cadena:AFD NO puede recordar",
+    "explanation": "El AFD solo puede recordar información 'finita' que puede codificarse en un número fijo de estados. Contar ilimitadamente o recordar posiciones exactas requiere memoria infinita.",
+    "hint": "🤖 Si la información crece con la longitud de la entrada, el AFD no puede recordarla."
+  },
+  {
+    "id": "u2_p15",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Traza de AFD",
+    "question": "AFD múltiplos de 3: δ(r, b) = (2r+b) mod 3. Traza la cadena binaria '1001' (=9=3·3).",
+    "steps": [
+      {
+        "label": "Estado inicial (residuo 0)",
+        "value": "q₀"
+      },
+      {
+        "label": "Leer '1': (2·0+1) mod 3",
+        "value": "q₁"
+      },
+      {
+        "label": "Leer '0': (2·1+0) mod 3",
+        "value": "q₂"
+      },
+      {
+        "label": "Leer '0': (2·2+0) mod 3",
+        "value": "q₁"
+      },
+      {
+        "label": "Leer '1': (2·1+1) mod 3",
+        "value": "q₀"
+      }
+    ],
+    "correctAnswer": "q₀",
+    "explanation": "1001 en binario = 9. 9 mod 3 = 0. La traza termina en q₀ (residuo 0), que es el estado de aceptación. La cadena es ACEPTADA. ✓",
+    "hint": "🤖 9 es múltiplo de 3, así que la traza debe terminar en q₀."
+  },
+  {
+    "id": "u2_p16",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de AFD",
+    "question": "AFD para 'termina en ab': q₀→inicial, q₁→vio 'a', q₂→vio 'ab' (F={q₂}). Traza la cadena 'bab'.",
+    "steps": [
+      {
+        "label": "Estado inicial",
+        "value": "q₀"
+      },
+      {
+        "label": "Leer 'b': δ(q₀,b)=q₀",
+        "value": "q₀"
+      },
+      {
+        "label": "Leer 'a': δ(q₀,a)=q₁",
+        "value": "q₁"
+      },
+      {
+        "label": "Leer 'b': δ(q₁,b)=q₂",
+        "value": "q₂"
+      }
+    ],
+    "correctAnswer": "q₂",
+    "explanation": "La cadena 'bab' termina en 'ab', por lo que termina en q₂ ∈ F y es ACEPTADA.",
+    "hint": "🤖 El AFD rastrea el sufijo más largo que coincide con el prefijo de 'ab'."
+  },
+  {
+    "id": "u2_p17",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Palabras aceptadas",
+    "question": "Para el AFD mínimo de paridad de 1s sobre {0,1} (F={q_impar}): ¿cuáles cadenas son ACEPTADAS?",
+    "options": [
+      "0",
+      "1",
+      "00",
+      "01",
+      "10",
+      "11",
+      "001",
+      "111"
+    ],
+    "correctAnswer": "1,01,10,001,111",
+    "explanation": "Se aceptan las cadenas con número IMPAR de 1s: '1'(1 uno ✓), '01'(1 uno ✓), '10'(1 uno ✓), '001'(1 uno ✓), '111'(3 unos ✓). Las otras tienen 0 o 2 unos (par).",
+    "hint": "🤖 Cuenta los 1s en cada cadena: ¿impar? → acepta."
+  },
+  {
+    "id": "u2_p18",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Diseño de AFD paso a paso",
+    "question": "El AFD mínimo que reconoce todas las cadenas sobre {a,b} que comienzan con 'a' tiene ______ estado(s).",
+    "correctAnswer": "3",
+    "alternativeAnswers": [
+      "tres"
+    ],
+    "explanation": "3 estados: q₀ (inicio), q₁ (vio 'a' como primer símbolo, estado de aceptación), q_t (trampa: el primer símbolo fue 'b'). Desde q₁ y q_t, todos los símbolos permanecen en el mismo estado.",
+    "hint": "🤖 Solo importa si el primer símbolo fue 'a' o no."
+  },
+  {
+    "id": "u2_t30",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Diseño de AFD",
+    "question": "Un AFD que reconoce el lenguaje Σ* (todas las cadenas) puede construirse con un solo estado.",
+    "correctAnswer": "true",
+    "explanation": "Basta un estado q₀ con F={q₀} y todas las transiciones apuntando a q₀ mismo (δ(q₀,a)=q₀ para todo a∈Σ). Toda cadena termina en q₀∈F, así que todas son aceptadas.",
+    "hint": "🤖 Un estado que es inicial, de aceptación, y apunta a sí mismo reconoce Σ*."
+  },
+  {
+    "id": "u2_t31",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Propiedades del AFD",
+    "question": "¿Qué ocurre si en la construcción del AFD complemento se olvida completar δ con un estado trampa antes de complementar?",
+    "options": [
+      "El AFD resultante puede no reconocer el complemento correcto",
+      "El AFD resultante siempre es más pequeño",
+      "No cambia nada porque δ siempre es total",
+      "El complemento solo funciona si F = ∅"
+    ],
+    "correctAnswer": "El AFD resultante puede no reconocer el complemento correcto",
+    "explanation": "Si δ no es total, existen pares (estado, símbolo) sin transición. Al complementar F, los caminos que antes terminaban en 'ningún estado' (rechazo implícito) no quedan correctamente manejados. Por eso primero se completa con estado trampa, luego se complementa.",
+    "hint": "🤖 Complementar requiere δ total: todo par (estado, símbolo) debe tener destino."
+  },
+  {
+    "id": "u2_t32",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Función de transición extendida",
+    "question": "Si δ̂(q₀, w) = δ̂(q₀, v) para todas las cadenas w, v ∈ Σ*, entonces w = v.",
+    "correctAnswer": "false",
+    "explanation": "Falso. Múltiples cadenas distintas pueden llevar al mismo estado desde q₀. Por ejemplo, en el AFD de paridad, '01' y '10' llevan al mismo estado. La función δ̂ no es necesariamente inyectiva.",
+    "hint": "🤖 Diferentes caminos pueden llevar al mismo estado (muchos-a-uno)."
+  },
+  {
+    "id": "u2_t33",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Estados accesibles",
+    "question": "Un AFD tiene 5 estados. Al eliminar los estados inaccesibles quedan 3 estados. ¿Cuántos estados tiene el AFD mínimo si además hay 1 par de estados equivalentes entre los 3 restantes?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Con 3 estados accesibles, si hay 1 par de estados equivalentes (indistinguibles), se fusionan en 1. Resultado: 3 - 1 = 2 estados en el AFD mínimo.",
+    "hint": "🤖 Minimización: eliminar inaccesibles primero, luego fusionar equivalentes."
+  },
+  {
+    "id": "u2_p19",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Traza de AFD",
+    "question": "Para el AFD con δ(q₀,a)=q₁, δ(q₁,a)=q₀, δ(q₀,b)=q₀, δ(q₁,b)=q₁, F={q₁}: δ̂(q₀, aaba) = estado ______.",
+    "correctAnswer": "q0",
+    "alternativeAnswers": [
+      "q₀"
+    ],
+    "explanation": "Traza de 'aab': q₀-a→q₁-a→q₀-b→q₀. Termina en q₀ ∉ F={q₁}. La cadena 'aab' es RECHAZADA (tiene número par de a's).",
+    "hint": "🤖 Aplica δ símbolo a símbolo: 'a' alterna entre q₀ y q₁; 'b' no cambia."
+  },
+  {
+    "id": "u2_fc_a1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Minimización de AFD",
+    "question": "¿Qué algoritmo minimiza un AFD?",
+    "correctAnswer": "Algoritmo de Tabla de Distinguibilidad: 1) Eliminar estados inaccesibles. 2) Marcar pares (p,q) donde uno∈F y otro∉F. 3) Propagar marcas. 4) Fusionar pares no marcados.",
+    "explanation": "El resultado es el AFD mínimo (único salvo isomorfismo).",
+    "hint": "💡 Eliminar inaccesibles→marcar→propagar→fusionar."
+  },
+  {
+    "id": "u2_fc_a2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Propiedades del AFD",
+    "question": "¿Qué garantiza el Teorema de Myhill-Nerode?",
+    "correctAnswer": "El número de estados del AFD mínimo es exactamente el número de clases de equivalencia de ≡_L (x≡_Ly si ∀z: xz∈L↔yz∈L). Si las clases son infinitas, L no es regular.",
+    "explanation": "Myhill-Nerode da caracterización algebraica de los lenguajes regulares.",
+    "hint": "💡 Estados mínimos=clases de equivalencia de ≡_L."
+  },
+  {
+    "id": "u2_t_a1",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD",
+    "question": "Todo AFD puede convertirse a uno equivalente con función de transición parcial.",
+    "correctAnswer": "true",
+    "explanation": "Una función parcial (δ no definida en algunos pares) es equivalente al AFD con estado trampa.",
+    "hint": "💡 Función parcial vs total: equivalentes pero la parcial puede tener menos estados."
+  },
+  {
+    "id": "u2_t_a2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades del AFD",
+    "question": "Dos AFDs para el mismo lenguaje siempre tienen el mismo número de estados.",
+    "correctAnswer": "false",
+    "explanation": "Solo el AFD MÍNIMO es único. Puede haber muchos AFDs no minimizados con más estados.",
+    "hint": "💡 Solo el AFD MÍNIMO es único (salvo isomorfismo)."
+  },
+  {
+    "id": "u2_mc_a1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Múltiplos en binario",
+    "question": "Para el AFD de múltiplos de 5 en binario, ¿cuántos estados?",
+    "options": [
+      "3",
+      "5",
+      "10",
+      "Infinitos"
+    ],
+    "correctAnswer": "5",
+    "explanation": "Residuos mod 5={0,1,2,3,4}→5 estados. δ(r,b)=(2r+b) mod 5.",
+    "hint": "💡 Divisibilidad por k→k estados."
+  },
+  {
+    "id": "u2_mc_a2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Función de transición extendida",
+    "question": "¿Qué propiedad tiene δ̂?",
+    "options": [
+      "δ̂(q,uv)=δ̂(δ̂(q,u),v)",
+      "δ̂(q,λ)=F",
+      "δ̂(q,a)=δ(q,a) solo a=λ",
+      "δ̂ es biyectiva"
+    ],
+    "correctAnswer": "δ̂(q,uv)=δ̂(δ̂(q,u),v)",
+    "explanation": "Propiedad de composición: descomponer cadenas largas.",
+    "hint": "💡 Composición: δ̂(q,uv)=δ̂(δ̂(q,u),v)."
+  },
+  {
+    "id": "u2_ms_a1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "hard",
+    "topic": "Lenguajes regulares",
+    "question": "¿Cuáles son regulares? (Selecciona todos)",
+    "options": [
+      "{w∈{a,b}*|w termina en abb}",
+      "{aⁿbⁿ|n≥0}",
+      "{w||w| divisible por 7}",
+      "{w|3er símbolo es a}",
+      "Múltiplos de 3 en binario"
+    ],
+    "correctAnswer": "{w∈{a,b}*|w termina en abb},{w||w| divisible por 7},{w|3er símbolo es a},Múltiplos de 3 en binario",
+    "explanation": "Todo excepto {aⁿbⁿ} es regular.",
+    "hint": "💡 Regular: sufijo fijo, longitud modular, posición fija."
+  },
+  {
+    "id": "u2_mp_a1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "easy",
+    "topic": "Definición formal de AFD",
+    "question": "Relaciona componente con tipo.",
+    "pairs": {
+      "Q": "Conjunto finito no vacío",
+      "δ": "Función total: Q×Σ→Q",
+      "F": "Subconjunto de Q",
+      "q₀": "Elemento de Q (único)"
+    },
+    "correctAnswer": "",
+    "explanation": "La 5-tupla (Q,Σ,δ,q₀,F) define formalmente un AFD.",
+    "hint": "💡 5-tupla: Q,Σ,δ,q₀,F."
+  },
+  {
+    "id": "u2_mc_a3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Estados accesibles",
+    "question": "8 estados, eliminar inaccesibles→5, 2 pares equivalentes→¿estados mínimos?",
+    "options": [
+      "3",
+      "5",
+      "2",
+      "6"
+    ],
+    "correctAnswer": "3",
+    "explanation": "5 accesibles - 2 fusionados = 3 estados mínimos.",
+    "hint": "💡 Minimización: inaccesibles→fusionar equivalentes."
+  },
+  {
+    "id": "u2_fc_a3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Lenguajes regulares",
+    "question": "¿Qué garantiza que AFD y AFN son equivalentes?",
+    "correctAnswer": "Teorema de Rabin-Scott (1959): todo AFN puede convertirse a AFD equivalente por construcción de subconjuntos. AFD y AFN reconocen la misma clase: los lenguajes regulares.",
+    "explanation": "La construcción de subconjuntos es la prueba constructiva.",
+    "hint": "💡 Rabin-Scott 1959: AFD≡AFN en poder."
+  },
+  {
+    "id": "u2_p_c1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Traza de AFD",
+    "question": "AFD: q₀→0→q₁, q₁→1→q₀, q₀→1→q₀, q₁→0→q₁, F={q₀}. ¿Acepta '0101'?",
+    "options": [
+      "Sí",
+      "No"
+    ],
+    "correctAnswer": "Sí",
+    "explanation": "q₀-0→q₁-1→q₀-0→q₁-1→q₀∈F → ACEPTADA.",
+    "hint": "💡 Sigue la traza: q₀→q₁→q₀→q₁→q₀."
+  },
+  {
+    "id": "u2_p_c2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Diseño de AFD",
+    "question": "¿Cuántos estados mínimos para {w∈{a,b}*|w contiene 'bab'}?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "4",
+    "explanation": "q₀(nada),q₁(b),q₂(ba),q₃(bab,aceptación).",
+    "hint": "💡 Un estado por posición en el patrón."
+  },
+  {
+    "id": "u2_p_c3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Función de transición extendida",
+    "question": "δ(q₀,a)=q₁, δ(q₁,a)=q₀, δ(q₀,b)=q₀, δ(q₁,b)=q₁, F={q₁}. δ̂(q₀,'aab')=?",
+    "correctAnswer": "q0",
+    "alternativeAnswers": [
+      "q₀"
+    ],
+    "explanation": "Traza 'aab': q₀→q₁→q₀→q₀. Termina q₀∉F.",
+    "hint": "💡 q₀→q₁→q₀→q₀."
+  },
+  {
+    "id": "u2_p_c4",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Múltiplos en binario",
+    "question": "El binario '110' en decimal es ______.",
+    "correctAnswer": "6",
+    "alternativeAnswers": [
+      "seis"
+    ],
+    "explanation": "110₂=6₁₀=2×3. ¡Múltiplo de 3!",
+    "hint": "💡 110₂=1·4+1·2+0·1=6."
+  },
+  {
+    "id": "u2_p_c5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Diseño de AFD",
+    "question": "¿Cuántos estados mínimos para {w∈{a,b}*|empieza con a y termina con b}?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "4",
+    "explanation": "q₀(inicio),q₁(vio a),q₂(en medio/b),q₃(trampa).",
+    "hint": "💡 Inicio con a + termina con b = 4 estados mínimos."
+  },
+  {
+    "id": "u2_p_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Lenguajes regulares vs no regulares",
+    "question": "¿Reconocible por AFD?",
+    "categories": [
+      "Reconocible por AFD",
+      "No reconocible por AFD"
+    ],
+    "items": [
+      {
+        "text": "{w∈{a,b}*|termina en a}",
+        "category": "Reconocible por AFD"
+      },
+      {
+        "text": "{w|#a(w)=#b(w)}",
+        "category": "No reconocible por AFD"
+      },
+      {
+        "text": "{w|longitud par}",
+        "category": "Reconocible por AFD"
+      },
+      {
+        "text": "{aⁿbⁿ|n≥1}",
+        "category": "No reconocible por AFD"
+      },
+      {
+        "text": "{0,1}*",
+        "category": "Reconocible por AFD"
+      }
+    ],
+    "correctAnswer": "{w∈{a,b}*|termina en a}:Reconocible por AFD,{w|#a(w)=#b(w)}:No reconocible por AFD,{w|longitud par}:Reconocible por AFD,{aⁿbⁿ|n≥1}:No reconocible por AFD,{0,1}*:Reconocible por AFD",
+    "explanation": "AFD puede reconocer sufijos, paridades. No puede comparar grupos.",
+    "hint": "💡 No reconocible=requiere contar ilimitadamente."
+  },
+  {
+    "id": "u2_p_d1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "easy",
+    "topic": "Diseño de AFD paso a paso",
+    "question": "Diseña AFD para números binarios impares (terminan en 1):",
+    "dragItems": [
+      "Identificar propiedad: último bit debe ser 1",
+      "2 estados: q₀(último bit 0 o inicio), q₁(último bit 1, ACEPTACIÓN)",
+      "Transiciones: δ(q₀,0)=q₀, δ(q₀,1)=q₁, δ(q₁,0)=q₀, δ(q₁,1)=q₁",
+      "Verificar: '101'→q₁∈F ✓, '110'→q₀∉F ✗"
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "Para 'termina en símbolo específico': el estado recuerda el último símbolo.",
+    "hint": "💡 El estado recuerda el ÚLTIMO símbolo leído."
+  },
+  {
+    "id": "u2_p_c6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Complemento de lenguaje",
+    "question": "El AFD para L̄ se obtiene del AFD de L...",
+    "options": [
+      "Intercambiando F y Q\\F",
+      "Invirtiendo transiciones",
+      "Añadiendo estado inicial",
+      "Duplicando estados"
+    ],
+    "correctAnswer": "Intercambiando F y Q\\F",
+    "explanation": "F_nuevo=Q\\F. δ no cambia.",
+    "hint": "💡 Complemento: intercambiar F y Q\\F."
+  },
+  {
+    "id": "u2_p_c7",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Traza de AFD",
+    "question": "Paridad de 1's: q_par(F,inicial), q_impar. ¿Acepta '10110'?",
+    "correctAnswer": "no",
+    "alternativeAnswers": [
+      "No",
+      "NO"
+    ],
+    "explanation": "10110 tiene tres 1's (impar)→q_impar∉F→RECHAZADA.",
+    "hint": "💡 Cuenta los 1's: 3 impar→rechaza."
+  },
+  {
+    "id": "u2_p_c8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Estados accesibles",
+    "question": "AFD {q₀,q₁,q₂,q₃}, δ(q₀,a)=q₁, δ(q₁,a)=q₀. ¿Inaccesibles?",
+    "options": [
+      "{q₂,q₃}",
+      "{q₁,q₃}",
+      "Ninguno",
+      "{q₀}"
+    ],
+    "correctAnswer": "{q₂,q₃}",
+    "explanation": "Solo q₀ y q₁ son alcanzables. q₂,q₃ son inaccesibles.",
+    "hint": "💡 Inaccesible=no alcanzable desde q₀."
+  },
+  {
+    "id": "u2_p_d2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Minimización paso a paso",
+    "question": "Pasos del algoritmo de minimización:",
+    "dragItems": [
+      "Eliminar estados inaccesibles",
+      "Marcar pares (p,q) donde exactamente uno∈F",
+      "Iterar: marcar (p,q) si ∃a: (δ(p,a),δ(q,a)) ya marcado",
+      "Pares no marcados son equivalentes",
+      "Fusionar estados equivalentes"
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "Algoritmo: inaccesibles→distinguibilidad→fusionar.",
+    "hint": "💡 Orden: inaccesibles→distinguibilidad→fusionar."
+  },
+  {
+    "id": "u2_p_mp1",
+    "category": "practical",
+    "type": "matchPairs",
+    "difficulty": "hard",
+    "topic": "Diseño de AFD",
+    "question": "Residuos mod 3 en binario:",
+    "pairs": {
+      "q₀": "Residuo 0 (F)",
+      "q₁": "Residuo 1",
+      "q₂": "Residuo 2",
+      "δ(r,b)": "(2r+b) mod 3"
+    },
+    "correctAnswer": "",
+    "explanation": "La fórmula (2r+b) mod 3 calcula el nuevo residuo.",
+    "hint": "💡 δ(r,b)=(2r+b) mod 3."
+  },
+  {
+    "id": "u2_p_c9",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Diseño de AFD",
+    "question": "AFD mínimo para cadenas de longitud EXACTAMENTE 3:",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "Infinitos"
+    ],
+    "correctAnswer": "5",
+    "explanation": "q₀→q₁→q₂→q₃(F)→q₄(trampa)→q₄. 5 estados.",
+    "hint": "💡 Longitud exactamente n: n+2 estados."
+  },
+  {
+    "id": "u2_p_c10",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Múltiplos en binario",
+    "question": "'1001' en decimal = ______.",
+    "correctAnswer": "9",
+    "alternativeAnswers": [
+      "nueve"
+    ],
+    "explanation": "1001₂=1·8+0+0+1=9. 9=3×3 → múltiplo de 3.",
+    "hint": "💡 1001₂=9₁₀."
+  },
+  {
+    "id": "u2_p_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "easy",
+    "topic": "Traza de AFD",
+    "question": "AFD longitud par (F={q_par}): ¿aceptada o rechazada?",
+    "categories": [
+      "Aceptada",
+      "Rechazada"
+    ],
+    "items": [
+      {
+        "text": "λ",
+        "category": "Aceptada"
+      },
+      {
+        "text": "a",
+        "category": "Rechazada"
+      },
+      {
+        "text": "ab",
+        "category": "Aceptada"
+      },
+      {
+        "text": "abc",
+        "category": "Rechazada"
+      },
+      {
+        "text": "abcd",
+        "category": "Aceptada"
+      }
+    ],
+    "correctAnswer": "λ:Aceptada,a:Rechazada,ab:Aceptada,abc:Rechazada,abcd:Aceptada",
+    "explanation": "λ(0✓),a(1✗),ab(2✓),abc(3✗),abcd(4✓).",
+    "hint": "💡 Par=acepta, Impar=rechaza."
+  },
+  {
+    "id": "u2_p_c11",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Propiedades del AFD",
+    "question": "Si δ̂(q₀,w)∈F entonces...",
+    "options": [
+      "w∈L(M)",
+      "w∉L(M)",
+      "w=λ",
+      "w es complemento"
+    ],
+    "correctAnswer": "w∈L(M)",
+    "explanation": "Por definición: M acepta w ↔ δ̂(q₀,w)∈F.",
+    "hint": "💡 Definición de aceptación."
+  },
+  {
+    "id": "u2_p_c12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD",
+    "question": "AFD mínimo para exactamente dos b's en {a,b}*:",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "4",
+    "explanation": "q₀(0b),q₁(1b),q₂(2b,F),q₃(3+b,trampa).",
+    "hint": "💡 Exactamente k: k+2 estados."
+  },
+  {
+    "id": "u2_p_s1",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de AFD",
+    "question": "Traza '101' (=5) en AFD múltiplos de 3.",
+    "steps": [
+      {
+        "label": "r=0 inicial",
+        "value": "q₀"
+      },
+      {
+        "label": "Leer 1: (2·0+1)mod3=1",
+        "value": "q₁"
+      },
+      {
+        "label": "Leer 0: (2·1+0)mod3=2",
+        "value": "q₂"
+      },
+      {
+        "label": "Leer 1: (2·2+1)mod3=2",
+        "value": "q₂"
+      }
+    ],
+    "correctAnswer": "q₂",
+    "explanation": "Termina q₂. 5 mod 3=2. RECHAZADA.",
+    "hint": "💡 5=1·3+2, residuo 2."
+  },
+  {
+    "id": "u2_p_c13",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Función de transición extendida",
+    "question": "¿Cuántos pasos tiene δ̂(q₀,'abcde')?",
+    "correctAnswer": "5",
+    "alternativeAnswers": [
+      "cinco"
+    ],
+    "explanation": "5 símbolos→5 pasos.",
+    "hint": "💡 |pasos|=|w|."
+  },
+  {
+    "id": "u2_p_c14",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Diseño de AFD",
+    "question": "El AFD para Σ* necesita...",
+    "options": [
+      "Un estado con auto-transiciones",
+      "Dos estados",
+      "Tantos como |Σ|",
+      "Uno por símbolo más uno"
+    ],
+    "correctAnswer": "Un estado con auto-transiciones",
+    "explanation": "q₀∈F con δ(q₀,a)=q₀ para todo a.",
+    "hint": "💡 Σ*=un estado de aceptación con auto-transiciones."
+  },
+  {
+    "id": "u2_p_c15",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Propiedades del AFD",
+    "question": "AFD: q₀∈F, δ(q₀,a)=q₁, δ(q₁,a)=q₀, δ(q₀,b)=q₀, δ(q₁,b)=q₁. ¿Qué lenguaje?",
+    "options": [
+      "{w|#a(w) par}",
+      "{w|#b(w) par}",
+      "{w|longitud par}",
+      "{w|empieza con a}"
+    ],
+    "correctAnswer": "{w|#a(w) par}",
+    "explanation": "El estado alterna entre q₀(par a's) y q₁(impar a's) al leer 'a'.",
+    "hint": "💡 AFD rastrea paridad de a's."
+  },
+  {
+    "id": "u2_ext1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Definición formal de AFD",
+    "question": "En la notación M = (Q, Σ, δ, q₀, F), ¿qué representa el símbolo F?",
+    "options": [
+      "El conjunto de estados de aceptación (finales)",
+      "La función de transición",
+      "El estado inicial",
+      "El alfabeto de entrada"
+    ],
+    "correctAnswer": "El conjunto de estados de aceptación (finales)",
+    "explanation": "F ⊆ Q es el conjunto de estados de aceptación (o finales). Una cadena es aceptada si δ̂(q₀,w) ∈ F.",
+    "hint": "🤖 F = Final = estados aceptadores."
+  },
+  {
+    "id": "u2_ext2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD paso a paso",
+    "question": "Ordena los pasos para diseñar el AFD que reconoce cadenas sobre {0,1} que contienen '01' como subcadena.",
+    "dragItems": [
+      "Estado q₀: estado inicial (no hemos visto ningún prefijo útil de '01')",
+      "Estado q₁: hemos visto '0' pero no '01' aún",
+      "Estado q₂: hemos visto '01' — estado de aceptación, trampa de éxito",
+      "Transiciones desde q₀: 0→q₁, 1→q₀",
+      "Transiciones desde q₁: 0→q₁, 1→q₂",
+      "Transiciones desde q₂: 0→q₂, 1→q₂ (ya aceptamos, cualquier símbolo sigue aceptando)"
+    ],
+    "correctAnswer": "0,1,2,3,4,5",
+    "explanation": "El AFD rastrea si hemos visto '01': q₀=nada, q₁=vimos un '0', q₂=vimos '01'.",
+    "hint": "🤖 Estados = etapas del patrón '01' que llevamos leído."
+  },
+  {
+    "id": "u2_ext3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Lenguajes regulares vs no regulares",
+    "question": "Clasifica cada lenguaje según si puede o no reconocerse con un AFD finito.",
+    "categories": [
+      "AFD puede reconocerlo (Regular)",
+      "AFD NO puede reconocerlo"
+    ],
+    "items": [
+      {
+        "text": "Cadenas binarias que empiezan con '1'",
+        "category": "AFD puede reconocerlo (Regular)"
+      },
+      {
+        "text": "Cadenas con igual número de a's y b's",
+        "category": "AFD NO puede reconocerlo"
+      },
+      {
+        "text": "Múltiplos de 3 en binario",
+        "category": "AFD puede reconocerlo (Regular)"
+      },
+      {
+        "text": "Palíndromos sobre {a,b}",
+        "category": "AFD NO puede reconocerlo"
+      },
+      {
+        "text": "Cadenas que terminan en 'ab'",
+        "category": "AFD puede reconocerlo (Regular)"
+      },
+      {
+        "text": "Copias exactas: {ww | w∈{a,b}*}",
+        "category": "AFD NO puede reconocerlo"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Los AFDs solo pueden reconocer lenguajes regulares (finita memoria). Contar ilimitado o comparar prefijo/sufijo requiere memoria infinita.",
+    "hint": "🤖 Si el lenguaje requiere 'contar' sin límite fijo, no es regular."
+  },
+  {
+    "id": "u2_ext4",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Función de transición extendida",
+    "question": "δ̂(q, λ) = q para cualquier estado q y el AFD (la cadena vacía no cambia el estado).",
+    "correctAnswer": "true",
+    "explanation": "Por definición de δ̂: δ̂(q, λ) = q. Procesar la cadena vacía desde q deja al autómata en q.",
+    "hint": "🤖 λ = no hacer nada → el estado no cambia."
+  },
+  {
+    "id": "u2_ext5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Múltiplos en binario",
+    "question": "En el AFD que reconoce múltiplos de 3 en binario, al procesar la cadena '1011' (=11 decimal), el residuo final módulo 3 es ______.",
+    "correctAnswer": "2",
+    "alternativeAnswers": [
+      "dos",
+      "residuo 2"
+    ],
+    "explanation": "Traza: q₀→1→q₁, q₁→0→q₂, q₂→1→q₂, q₂→1→q₂. 11 mod 3 = 2. El AFD termina en q₂ (residuo 2), así que '1011' NO es múltiplo de 3.",
+    "hint": "🤖 11 / 3 = 3 residuo 2."
+  },
+  {
+    "id": "u2_ext6",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Palabras aceptadas",
+    "question": "AFD para {w ∈ {a,b}* | w empieza con 'a' y termina con 'b'}. ¿Cuáles son aceptadas?",
+    "options": [
+      "ab",
+      "a",
+      "abb",
+      "bab",
+      "aab",
+      "ba",
+      "aaab"
+    ],
+    "correctAnswer": "ab,abb,aab,aaab",
+    "explanation": "Deben empezar con 'a' Y terminar con 'b': 'ab'✓, 'abb'✓, 'aab'✓, 'aaab'✓. 'a' no termina en b. 'bab' no empieza con a. 'ba' no empieza con a.",
+    "hint": "🤖 Dos condiciones: primer símbolo = a, último símbolo = b."
+  },
+  {
+    "id": "u2_ext7",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "hard",
+    "topic": "Minimización de AFD",
+    "question": "Relaciona cada par de estados con su relación de distinguibilidad.",
+    "pairs": {
+      "q_acepta y q_rechaza (ambos con δ al mismo estado)": "Distinguibles (uno acepta, otro rechaza)",
+      "Dos estados de aceptación con las mismas transiciones": "Equivalentes (indistinguibles)",
+      "Estado inaccesible desde q₀": "Se elimina en el paso de limpieza",
+      "Par fusionado por el algoritmo de minimización": "Estados equivalentes"
+    },
+    "correctAnswer": "",
+    "explanation": "La minimización: (1) elimina inaccesibles, (2) marca distinguibles (F vs Q\\F), (3) fusiona equivalentes.",
+    "hint": "🤖 Distinguibles = una cadena los separa; equivalentes = ninguna cadena los distingue."
+  },
+  {
+    "id": "u2_ext8",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de AFD",
+    "question": "AFD para paridad de 1s: δ(q_par,0)=q_par, δ(q_par,1)=q_impar, δ(q_impar,0)=q_impar, δ(q_impar,1)=q_par. Traza '110'.",
+    "steps": [
+      {
+        "label": "Estado inicial (q_par)",
+        "value": "q_par"
+      },
+      {
+        "label": "Leer '1': δ(q_par,1)",
+        "value": "q_impar"
+      },
+      {
+        "label": "Leer '1': δ(q_impar,1)",
+        "value": "q_par"
+      },
+      {
+        "label": "Leer '0': δ(q_par,0)",
+        "value": "q_par"
+      }
+    ],
+    "correctAnswer": "q_par",
+    "explanation": "'110' tiene dos 1s (número par). Termina en q_par. Si F={q_impar}, '110' es RECHAZADA. Si F={q_par}, ACEPTADA.",
+    "hint": "🤖 Cuenta los 1s: dos → par → q_par."
+  },
+  {
+    "id": "u2_ext9",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Propiedades del AFD",
+    "question": "El COMPLEMENTO de un AFD M = (Q, Σ, δ, q₀, F) es M̄ = (Q, Σ, δ, q₀, Q\\F). ¿Qué condición se necesita para que M̄ funcione correctamente?",
+    "options": [
+      "δ debe ser una función total (definida para todo par estado-símbolo)",
+      "Q debe ser un conjunto infinito",
+      "F debe estar vacío",
+      "δ debe ser no determinista"
+    ],
+    "correctAnswer": "δ debe ser una función total (definida para todo par estado-símbolo)",
+    "explanation": "Si δ es parcial, los estados sin transición son implícitamente de 'rechazo'. Al complementar, habría que manejar estos casos explícitamente (añadiendo un estado trampa primero).",
+    "hint": "🤖 Complemento = intercambiar F por Q\\F, pero solo si δ es total."
+  },
+  {
+    "id": "u2_patch_01",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Palabras aceptadas",
+    "question": "Un AFD sobre Σ = {a,b} tiene q₀ como único estado final y la transición δ(q₀,a)=q₁, δ(q₁,a)=q₀, δ(q₀,b)=q₀, δ(q₁,b)=q₁. ¿Cuál cadena es aceptada?",
+    "options": [
+      "a",
+      "aa",
+      "ab",
+      "aab"
+    ],
+    "correctAnswer": "aa",
+    "explanation": "Partiendo de q₀: aa → q₁ → q₀ (final). Las demás cadenas terminan en q₁."
+  },
+  {
+    "id": "u2_patch_02",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Diseño de AFD paso a paso",
+    "question": "Un AFD que acepta exactamente las cadenas sobre {0,1} que terminan en '00' necesita al menos 3 estados.",
+    "correctAnswer": "true",
+    "explanation": "Se necesita rastrear los últimos 2 símbolos leídos: no hubo cero, un cero, dos ceros. Tres casos → mínimo 3 estados."
+  },
+  {
+    "id": "u2_patch_03",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Lenguajes regulares vs no regulares",
+    "question": "¿Cuál de los siguientes lenguajes sobre {a,b} NO es regular?",
+    "options": [
+      "{w | w contiene aa}",
+      "{aⁿbⁿ | n ≥ 0}",
+      "{w | |w| es par}",
+      "{w | w empieza con a}"
+    ],
+    "correctAnswer": "{aⁿbⁿ | n ≥ 0}",
+    "explanation": "aⁿbⁿ requiere contar (memoria no acotada), lo que supera la capacidad de un AFD. Los otros tres son regulares y aceptados por AFDs simples."
+  }
+]

@@ -1,0 +1,78 @@
+name: autechvapis
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  url_launcher: ^6.3.1  
+  web: ^1.1.1
+  sqflite_common_ffi: ^2.3.3
+  sqflite: ^2.3.3
+  path: ^1.9.0
+  connectivity_plus: ^6.0.3
+  audioplayers: ^6.0.0
+  supabase_flutter: ^2.8.4
+  excel: ^4.0.6
+  share_plus: ^12.0.2
+  file_picker: 8.1.2
+  path_provider: ^2.1.3
+  http: ^1.2.0
+  flame: ^1.37.0
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.5.5
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/exercises/unit_00_exercises.json
+    - assets/exercises/unit_01_exercises.json
+    - assets/exercises/unit_02_exercises.json
+    - assets/exercises/unit_03_exercises.json
+    - assets/exercises/unit_04_exercises.json
+    - assets/exercises/unit_05_exercises.json
+    - assets/exercises/unit_06_exercises.json
+    - assets/exercises/unit_07_exercises.json
+    - assets/exercises/unit_08_exercises.json
+    - assets/images/pug_pose1.png
+    - assets/images/pug_pose2.png
+    - assets/images/pug_pose3.png
+    - assets/images/pug_pose4.png
+    - assets/images/pug_pose5.png
+    - assets/images/pug_pose6.png
+    - assets/images/medals/m_u0.png
+    - assets/images/medals/m_u1.png
+    - assets/images/medals/m_u2.png
+    - assets/images/medals/m_u3.png
+    - assets/images/medals/m_u4.png
+    - assets/images/medals/m_u5.png
+    - assets/images/medals/m_u6.png
+    - assets/images/medals/m_u7.png
+    - assets/images/medals/m_u8.png
+    - assets/images/icons/ajustes.png
+    - assets/images/icons/dashboard.png
+    - assets/images/icons/grupos.png
+    - assets/images/icons/usuarios.png
+    - assets/images/logo_log.png
+
+    - assets/sounds/success.mp3
+    - assets/sounds/fail.mp3
+    - assets/sounds/medals/medal.mp3
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/logo_solo.png"

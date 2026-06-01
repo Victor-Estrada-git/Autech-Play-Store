@@ -1,0 +1,1906 @@
+[
+  {
+    "id": "u4_fc1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Expresiones Regulares",
+    "question": "¿Cuáles son los tres operadores básicos de las expresiones regulares?",
+    "correctAnswer": "Unión (+), concatenación (·) y clausura de Kleene (*). Con estos tres operadores y los símbolos del alfabeto se pueden definir todos los lenguajes regulares.",
+    "explanation": "Toda expresión regular se construye inductivamente usando estos operadores sobre los símbolos atómicos (∅, λ, y los símbolos de Σ). La precedencia es: * > · > +.",
+    "hint": "👽 Piensa en ellos como el 'vocabulario' mínimo para describir lenguajes regulares."
+  },
+  {
+    "id": "u4_t1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Pertenencia a expresiones regulares",
+    "question": "¿La cadena 'a' pertenece a L(a* + b*)?",
+    "options": [
+      "Sí, porque a ∈ L(a*)",
+      "No, porque a* + b* solo contiene λ",
+      "Sí, pero solo si b ∉ Σ",
+      "No, porque + requiere ambas partes"
+    ],
+    "correctAnswer": "Sí, porque a ∈ L(a*)",
+    "explanation": "L(a* + b*) = L(a*) ∪ L(b*) = {λ,a,aa,...} ∪ {λ,b,bb,...}. Como a ∈ L(a*), entonces a ∈ L(a* + b*).",
+    "hint": "👽 El operador + en expresiones regulares es unión: basta con pertenecer a una de las dos partes."
+  },
+  {
+    "id": "u4_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Pertenencia a expresiones regulares",
+    "question": "La cadena 'ab' pertenece a L(a + b).",
+    "correctAnswer": "false",
+    "explanation": "L(a + b) = {a, b}. Solo contiene cadenas de longitud 1. La cadena 'ab' tiene longitud 2 y no pertenece. No confundir L(a + b) con L((a+b)*).",
+    "hint": "👽 L(a+b) = {a,b}. Es solo unión de dos símbolos, no una clausura."
+  },
+  {
+    "id": "u4_t3",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Pertenencia a expresiones regulares",
+    "question": "La cadena vacía λ pertenece a L((a+b)*).",
+    "correctAnswer": "true",
+    "explanation": "La clausura de Kleene * incluye siempre la cadena vacía λ (cero repeticiones). Por tanto λ ∈ L((a+b)*) = {λ, a, b, aa, ab, ba, bb, ...}.",
+    "hint": "👽 La * siempre incluye cero repeticiones, que produce λ."
+  },
+  {
+    "id": "u4_t4",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Pertenencia a expresiones regulares",
+    "question": "La cadena λ pertenece a L(ab*).",
+    "correctAnswer": "false",
+    "explanation": "L(ab*) = {a, ab, abb, abbb, ...}. La expresión ab* requiere obligatoriamente una 'a' al inicio, seguida de cero o más 'b's. La cadena vacía no está incluida.",
+    "hint": "👽 ab* no es lo mismo que (ab)*. La 'a' es obligatoria en ab*."
+  },
+  {
+    "id": "u4_t5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Descripción de expresiones regulares",
+    "question": "¿Cuál es el lenguaje representado por (aa+b)*(bb+a)*?",
+    "options": [
+      "Cadenas formadas por bloques de 'aa' o 'b', seguidos de bloques de 'bb' o 'a'",
+      "Cadenas binarias arbitrarias",
+      "Solo cadenas de longitud par",
+      "Solo cadenas con igual número de a's y b's"
+    ],
+    "correctAnswer": "Cadenas formadas por bloques de 'aa' o 'b', seguidos de bloques de 'bb' o 'a'",
+    "explanation": "(aa+b)* genera cadenas formadas por repetición de 'aa' o 'b' individuales. (bb+a)* genera cadenas formadas por repetición de 'bb' o 'a' individuales. La concatenación da todas las cadenas de esa forma.",
+    "hint": "👽 Interpreta cada parte por separado y luego concatena sus lenguajes."
+  },
+  {
+    "id": "u4_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Expresiones regulares para lenguajes",
+    "question": "¿Cuál expresión regular representa L = {b², b⁵, b⁸, ...} = {b^(3n+2) : n ≥ 0}?",
+    "options": [
+      "b²(b³)*",
+      "b*(bb)*",
+      "(bbb)*bb",
+      "b²b*"
+    ],
+    "correctAnswer": "b²(b³)*",
+    "explanation": "L contiene cadenas de b's de longitudes 2, 5, 8, 11, ... (es decir, 2 + múltiplos de 3). La expresión b²(b³)* genera exactamente esas cadenas: b² obligatorio y luego grupos de 3 b's.",
+    "hint": "👽 La longitud mínima es 2, y aumenta de 3 en 3. Piensa en 'base + repetición'."
+  },
+  {
+    "id": "u4_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Expresión regular para lenguaje dado",
+    "question": "La expresión regular para L₁ = {a^(2n)b^(2m+1) : n ≥ 0, m ≥ 0} es: ______",
+    "correctAnswer": "(aa)*b(bb)*",
+    "alternativeAnswers": [
+      "(aa)*b(bb)*",
+      "aa*bb*b"
+    ],
+    "explanation": "a^(2n) = (aa)* (número par de a's, incluyendo 0). b^(2m+1) = b(bb)* (número impar de b's: una b seguida de pares de b's). Concatenando: (aa)*b(bb)*.",
+    "hint": "👽 'Número par de a's' = (aa)*; 'número impar de b's' = b(bb)*."
+  },
+  {
+    "id": "u4_t7",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Cadenas en L((a+b)*b(a+ab)*)",
+    "question": "¿Cuáles de las siguientes cadenas de longitud < 4 pertenecen a L((a+b)*b(a+ab)*)?",
+    "options": [
+      "b",
+      "ab",
+      "ba",
+      "bb",
+      "aba",
+      "bab"
+    ],
+    "correctAnswer": "b,ab,ba,bb,bab",
+    "explanation": "La expresión requiere al menos una 'b'. 'b': λ·b·λ ✓. 'ab': a·b·λ ✓. 'ba': b·b... espera, 'ba': (a+b)*=b, b central, luego a ∈ (a+ab)* ✓. 'bb': b,b,λ ✓. 'bab': b·a... ✓. 'aba': a,b,a ✓ también. Analizar con cuidado.",
+    "hint": "👽 Recuerda que debe haber al menos una 'b'. Prueba descomponiendo cada cadena en las tres partes."
+  },
+  {
+    "id": "u4_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "¿Cuál es la conclusión del Lema de Bombeo para lenguajes regulares?",
+    "options": [
+      "Si L es regular, existe p tal que toda w ∈ L con |w| ≥ p puede descomponerse en w = xyz con |y| ≥ 1, |xy| ≤ p, y xy^i z ∈ L para todo i ≥ 0",
+      "Si L es regular, toda cadena en L puede bombearse arbitrariamente",
+      "Si L no es regular, el Lema de Bombeo no aplica",
+      "Todo lenguaje que satisface el Lema de Bombeo es regular"
+    ],
+    "correctAnswer": "Si L es regular, existe p tal que toda w ∈ L con |w| ≥ p puede descomponerse en w = xyz con |y| ≥ 1, |xy| ≤ p, y xy^i z ∈ L para todo i ≥ 0",
+    "explanation": "El Lema de Bombeo es una condición necesaria para regularidad. Si un lenguaje es regular, entonces satisface el lema. Se usa por contraposición: si no satisface el lema, no es regular.",
+    "hint": "👽 El Lema de Bombeo es una herramienta para DEMOSTRAR que lenguajes NO son regulares."
+  },
+  {
+    "id": "u4_t9",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "Si un lenguaje satisface el Lema de Bombeo, entonces es regular.",
+    "correctAnswer": "false",
+    "explanation": "El Lema de Bombeo es una condición NECESARIA pero no SUFICIENTE. Existen lenguajes no regulares que satisfacen el lema. Solo sirve para demostrar no-regularidad (por contraposición), no para demostrar regularidad.",
+    "hint": "👽 'Satisfacer el lema' no garantiza regularidad; es una trampa conceptual común."
+  },
+  {
+    "id": "u4_p2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Demostración de no-regularidad con Lema de Bombeo",
+    "question": "Ordena los pasos para demostrar que L = {aⁿbⁿ : n ≥ 0} no es regular usando el Lema de Bombeo.",
+    "dragItems": [
+      "Suponer que L es regular. Entonces existe p (la constante de bombeo).",
+      "Elegir w = aᵖbᵖ ∈ L con |w| = 2p ≥ p.",
+      "Por el Lema, w = xyz con |y| ≥ 1, |xy| ≤ p, entonces y = aᵏ para algún k ≥ 1 (solo a's).",
+      "Bombear con i = 0: xy⁰z = xz = aᵖ⁻ᵏbᵖ. Como p-k ≠ p, esta cadena NO está en L.",
+      "Contradicción: el Lema garantizaba que xy⁰z ∈ L. Por tanto L no es regular. □"
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La clave está en que |xy| ≤ p obliga a que y esté en la región de las a's. Al bombear i=0 (eliminar y), el balance entre a's y b's se rompe.",
+    "hint": "👽 Elige w específicamente para que el bombeo 'rompa' la estructura del lenguaje."
+  },
+  {
+    "id": "u4_t10",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo — aplicaciones",
+    "question": "Para demostrar que L = {aⁿ : n es un número primo} no es regular, ¿cuál es la mejor cadena de bombeo?",
+    "options": [
+      "w = aᵖ donde p es primo y p ≥ p (la constante de bombeo)",
+      "w = aᵖ donde p es cualquier número ≥ p",
+      "w = a²",
+      "w = aᵖ⁺¹ donde p+1 es primo"
+    ],
+    "correctAnswer": "w = aᵖ donde p es primo y p ≥ p (la constante de bombeo)",
+    "explanation": "Se elige w = aᵖ donde p es un número primo mayor o igual a la constante de bombeo. Al bombear w = xyz con y = aᵏ, se obtiene xyⁱz = a^(p+(i-1)k). Para i = p+1, la longitud es p + pk = p(1+k), que es compuesta para k ≥ 1. Contradicción.",
+    "hint": "👽 Necesitas una cadena lo suficientemente larga para que la descomposición 'rompa' la primalidad."
+  },
+  {
+    "id": "u4_fc2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Gramáticas formales",
+    "question": "¿Cuáles son los cuatro componentes de una gramática formal G?",
+    "correctAnswer": "G = (V, T, S, P) donde V = variables (no terminales), T = terminales, S ∈ V = símbolo inicial, P = conjunto de producciones (reglas de la forma α → β).",
+    "explanation": "Las variables son los 'bloques de construcción' intermedios, los terminales son los símbolos del lenguaje final, S es el punto de partida, y las producciones son las reglas de reescritura.",
+    "hint": "👽 Una gramática es como un juego de reglas de sustitución para generar cadenas."
+  },
+  {
+    "id": "u4_t11",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Gramáticas y lenguajes",
+    "question": "La gramática G = ({S}, {a,b}, S, {S → aSb, S → λ}) genera el lenguaje L = {aⁿbⁿ : n ≥ 0}.",
+    "correctAnswer": "true",
+    "explanation": "La regla S → aSb añade una 'a' a la izquierda y una 'b' a la derecha en cada paso. La regla S → λ detiene la derivación. Después de n pasos y luego S → λ, se obtiene aⁿbⁿ.",
+    "hint": "👽 La regla S → aSb 'envuelve' el resultado anterior con a...b en cada aplicación."
+  },
+  {
+    "id": "u4_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Lenguaje generado por gramática",
+    "question": "La gramática G = ({S}, {a}, S, {S → SS, S → a}) genera el lenguaje L(G) = ______",
+    "correctAnswer": "a+",
+    "alternativeAnswers": [
+      "{aⁿ : n ≥ 1}",
+      "a*\\{λ}",
+      "todas las cadenas de una o más a's"
+    ],
+    "explanation": "S → a genera 'a'. S → SS permite concatenar dos sentencias generadas desde S. Por inducción, se pueden generar todas las cadenas de una o más a's: L(G) = {a, aa, aaa, ...} = a⁺.",
+    "hint": "👽 S → SS permite combinar derivaciones de S con otras derivaciones de S."
+  },
+  {
+    "id": "u4_t12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Gramáticas lineales",
+    "question": "¿Cuál de las siguientes es una gramática lineal por la derecha para L = {aⁿbᵐ : n ≥ 2, m ≥ 3}?",
+    "options": [
+      "S → aaA, A → aA | bbbB, B → bB | λ",
+      "S → aaA, A → aA | bB, B → bB | bbb",
+      "S → aaA, A → aA | bbbB, B → bB | λ",
+      "S → Aaa, A → Aa | Bbbb, B → Bb | λ"
+    ],
+    "correctAnswer": "S → aaA, A → aA | bbbB, B → bB | λ",
+    "explanation": "Lineal por la derecha: las producciones son de la forma A → wB o A → w (el no terminal, si aparece, está al final). Esta gramática genera primero aa (obligatorio), luego más a's opcionales, luego bbb (obligatorio), luego más b's opcionales.",
+    "hint": "👽 Lineal por la derecha: el no terminal siempre aparece al FINAL del lado derecho de cada producción."
+  },
+  {
+    "id": "u4_p4",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Lenguajes regulares — expresiones regulares",
+    "question": "Relaciona cada lenguaje con su expresión regular correcta sobre Σ = {a,b}.",
+    "categories": [
+      "Todas las cadenas con exactamente una 'a'",
+      "Todas las cadenas con al menos una 'a'",
+      "Todas las cadenas con a lo sumo tres 'a's"
+    ],
+    "items": [
+      {
+        "text": "b*ab*",
+        "category": "Todas las cadenas con exactamente una 'a'"
+      },
+      {
+        "text": "(a+b)*a(a+b)*",
+        "category": "Todas las cadenas con al menos una 'a'"
+      },
+      {
+        "text": "b*(ab*)*(ab*)*(ab*)*",
+        "category": "Todas las cadenas con a lo sumo tres 'a's"
+      }
+    ],
+    "correctAnswer": "b*ab*:Todas las cadenas con exactamente una 'a',(a+b)*a(a+b)*:Todas las cadenas con al menos una 'a',b*(ab*)*(ab*)*(ab*)*:Todas las cadenas con a lo sumo tres 'a's",
+    "explanation": "b*ab* garantiza exactamente una 'a'. (a+b)*a(a+b)* garantiza al menos una 'a'. Para a lo sumo tres, se pueden tener 0, 1, 2 o 3 a's: b*(ab*)* con a lo sumo 3 repeticiones.",
+    "hint": "👽 'Exactamente': una sola ubicación. 'Al menos': en cualquier parte. 'A lo sumo': limitar repeticiones."
+  },
+  {
+    "id": "u4_t13",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "El Lema de Bombeo puede usarse para demostrar que L = {aⁿbᵏ : n > k, n ≥ 0} no es regular.",
+    "correctAnswer": "true",
+    "explanation": "Se elige w = aᵖ⁺¹bᵖ ∈ L. Con |xy| ≤ p, y = aʲ (j ≥ 1), solo contiene a's. Al bombear con i = 0: xy⁰z = aᵖ⁺¹⁻ʲbᵖ. Para j > 1, el número de a's podría ser ≤ p, lo que rompería la condición n > k.",
+    "hint": "👽 Elige w con suficientes a's para que el bombeo pueda igualar o disminuir la diferencia respecto a las b's."
+  },
+  {
+    "id": "u4_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Forma sentencial",
+    "question": "Para G = ({S}, {a,b}, S, {S → aSb, S → λ}), la derivación S ⇒ aSb ⇒ aaSbb ⇒ aabb produce la sentencia ______",
+    "correctAnswer": "aabb",
+    "alternativeAnswers": [
+      "a²b²",
+      "a^2b^2"
+    ],
+    "explanation": "Aplicando S → aSb dos veces y luego S → λ: S ⇒ aSb ⇒ aaSbb ⇒ aabb. La cadena final 'aabb' ∈ L(G) = {aⁿbⁿ : n ≥ 0}.",
+    "hint": "👽 Sustituye S por su producción en cada paso de la derivación."
+  },
+  {
+    "id": "u4_fc3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Gramáticas regulares",
+    "question": "¿Cuál es la relación entre gramáticas lineales por la derecha y los lenguajes regulares?",
+    "correctAnswer": "Toda gramática lineal por la derecha genera un lenguaje regular. Recíprocamente, todo lenguaje regular puede generarse por alguna gramática lineal por la derecha. Son equivalentes en poder expresivo.",
+    "explanation": "Esta equivalencia es parte del Teorema de Kleene. Las gramáticas lineales por la derecha (y también las lineales por la izquierda) capturan exactamente la clase de los lenguajes regulares.",
+    "hint": "👽 Gramáticas lineales ↔ Lenguajes regulares ↔ AFD/AFN ↔ Expresiones regulares."
+  },
+  {
+    "id": "u4_t14",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Gramáticas y derivaciones",
+    "question": "Una forma sentencial es cualquier cadena de terminales y no terminales derivable desde el símbolo inicial S.",
+    "correctAnswer": "true",
+    "explanation": "Una forma sentencial es el resultado de aplicar cero o más producciones comenzando desde S. Puede contener terminales y/o no terminales. Cuando solo contiene terminales, es una sentencia (palabra del lenguaje).",
+    "hint": "👽 'Forma sentencial' = trabajo en progreso; 'sentencia' = producto terminado (solo terminales)."
+  },
+  {
+    "id": "u4_fc4",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "¿Cuáles son las reglas base (atómicas) de las expresiones regulares?",
+    "correctAnswer": "Las reglas base son: 1) ∅ (lenguaje vacío), 2) λ (solo la cadena vacía), 3) a (para cada símbolo a ∈ Σ). Las ER complejas se construyen aplicando recursivamente unión (r|s), concatenación (rs) y clausura de Kleene (r*).",
+    "explanation": "A partir de estas tres bases y tres operadores, podemos describir cualquier lenguaje regular.",
+    "hint": "👾 Base: ∅, λ, símbolo. Operadores: |, concatenación, *."
+  },
+  {
+    "id": "u4_fc5",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Lema de Bombeo",
+    "question": "¿Cuáles son las tres condiciones del Lema de Bombeo para lenguajes regulares?",
+    "correctAnswer": "Para la división w=xyz: (1) |y| ≥ 1 (y no es vacía), (2) |xy| ≤ n donde n es la constante de bombeo, (3) ∀ i ≥ 0: xyⁱz ∈ L (se puede 'bombear' cualquier número de veces).",
+    "explanation": "El Lema es necesario pero no suficiente para regularidad. Si un lenguaje viola el Lema, NO es regular. Si lo cumple, puede o no ser regular.",
+    "hint": "👾 Las tres condiciones: y no vacía, xy corta, toda repetición de y sigue en L."
+  },
+  {
+    "id": "u4_fc6",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Gramáticas regulares",
+    "question": "¿Qué forma tienen las producciones de una gramática lineal por la derecha?",
+    "correctAnswer": "En una gramática lineal por la derecha, cada producción tiene la forma: A → aB o A → a o A → λ, donde A,B son no-terminales y a es un terminal. El no-terminal (si existe) siempre aparece al FINAL (derecha) de la parte derecha.",
+    "explanation": "Las gramáticas regulares lineales por la derecha son equivalentes a los AFDs. También existe la versión lineal por la izquierda (A → Ba o A → a).",
+    "hint": "👾 Lineal derecha: el no-terminal va al final. Lineal izquierda: al inicio."
+  },
+  {
+    "id": "u4_fc7",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Identidades algebraicas",
+    "question": "¿Cuáles son las principales identidades algebraicas de las expresiones regulares?",
+    "correctAnswer": "Principales identidades: ∅* = λ, λ* = λ, r* = rr* | λ, (r*)* = r*, r|r = r (idempotencia), r|∅ = r, r·λ = r, r·∅ = ∅, (r|s)* = (r*s*)*, r*r* = r*.",
+    "explanation": "Estas identidades permiten simplificar y transformar expresiones regulares sin cambiar el lenguaje que describen.",
+    "hint": "👾 Memoriza especialmente: ∅*=λ, λ*=λ, (r*)*=r*."
+  },
+  {
+    "id": "u4_t23",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "La expresión regular a* describe el mismo lenguaje que a+ | λ.",
+    "correctAnswer": "true",
+    "explanation": "a* = {λ, a, aa, aaa, …} = cero o más a's. a+ = {a, aa, aaa, …} = una o más a's. a+ | λ = a* ✓. Es decir, a* = a+ ∪ {λ}.",
+    "hint": "👾 a* = a+ o λ (una o más, o nada)."
+  },
+  {
+    "id": "u4_t24",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "Las expresiones regulares (a|b)* y (b|a)* describen el mismo lenguaje.",
+    "correctAnswer": "true",
+    "explanation": "La unión es conmutativa: L(a|b) = L(b|a) = {a,b}. Por tanto L((a|b)*) = L((b|a)*) = {a,b}* = todas las cadenas sobre {a,b}.",
+    "hint": "👾 La unión es conmutativa, así que el orden no importa."
+  },
+  {
+    "id": "u4_t25",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Lenguaje de una ER",
+    "question": "La expresión regular (ab)* y a*b* describen el mismo lenguaje.",
+    "correctAnswer": "false",
+    "explanation": "L((ab)*) = {λ, ab, abab, …} = repeticiones exactas del bloque 'ab'. L(a*b*) = {λ, a, b, aa, ab, bb, aab, abb, …} = cualquier número de a's seguido de cualquier número de b's. Son distintos: 'aabb' ∈ L(a*b*) pero 'aabb' ∉ L((ab)*).",
+    "hint": "👾 (ab)* repite el bloque 'ab' completo; a*b* mezcla a's y b's independientemente."
+  },
+  {
+    "id": "u4_t26",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "No-regularidad",
+    "question": "El Lema de Bombeo puede usarse para demostrar que un lenguaje ES regular.",
+    "correctAnswer": "false",
+    "explanation": "El Lema de Bombeo es una condición NECESARIA de la regularidad. Su uso solo permite demostrar que un lenguaje NO ES regular (si viola el lema). Que un lenguaje satisfaga el Lema no prueba que sea regular.",
+    "hint": "👾 Lema de Bombeo: sirve para demostrar NO regularidad, no regularidad."
+  },
+  {
+    "id": "u4_t27",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "En el Lema de Bombeo, al elegir i=0, la cadena xy⁰z = xz debe pertenecer a L.",
+    "correctAnswer": "true",
+    "explanation": "i=0 es un valor válido según la condición ∀ i ≥ 0: xyⁱz ∈ L. Con i=0, y⁰=λ, así que xy⁰z = xλz = xz. Si xz ∉ L, se tiene la contradicción buscada.",
+    "hint": "👾 i=0 'elimina' la subcadena y. Si xz ∉ L, contradicción."
+  },
+  {
+    "id": "u4_t28",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Gramáticas regulares",
+    "question": "Toda gramática regular (lineal por la derecha) puede convertirse en un AFD equivalente.",
+    "correctAnswer": "true",
+    "explanation": "Existe una correspondencia directa: cada no-terminal A de la gramática corresponde a un estado qₐ del AFD. A → aB da la transición δ(qₐ,a)=q_B. A → a da la transición a un estado de aceptación. A → λ hace a qₐ estado de aceptación.",
+    "hint": "👾 No-terminal = estado, producción = transición. La correspondencia es total."
+  },
+  {
+    "id": "u4_t29",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Operadores básicos",
+    "question": "La concatenación de expresiones regulares es conmutativa: L(rs) = L(sr) para todas las ER r, s.",
+    "correctAnswer": "false",
+    "explanation": "La concatenación NO es conmutativa. Por ejemplo, L(ab) = {ab} pero L(ba) = {ba}. {ab} ≠ {ba}. La unión sí es conmutativa.",
+    "hint": "👾 Concatenación = secuencia. El orden importa: 'ab' ≠ 'ba'."
+  },
+  {
+    "id": "u4_mc2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Identificación en ER",
+    "question": "¿Cuál de las siguientes cadenas NO pertenece al lenguaje de a*(ba)*?",
+    "options": [
+      "λ",
+      "a",
+      "ba",
+      "ab"
+    ],
+    "correctAnswer": "ab",
+    "explanation": "a*(ba)* genera: λ (todo 0), a (a¹·∅*), ba, aba, aaba, baba, etc. La cadena 'ab' no encaja: tendría que ser a*(ba)*, pero 'ab' sería a¹ seguido de 'b' (que no puede iniciar ba sin su a de cierre).",
+    "hint": "👾 Los bloques del segundo grupo son 'ba', no 'ab'. Verifica si 'ab' puede formarse."
+  },
+  {
+    "id": "u4_mc3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "ER a lenguaje",
+    "question": "¿Qué lenguaje describe la expresión regular (0|1)*1(0|1)?",
+    "options": [
+      "Cadenas binarias cuyo penúltimo símbolo es '1'",
+      "Cadenas binarias que terminan en '1'",
+      "Cadenas binarias de longitud exactamente 2",
+      "Cadenas binarias que empiezan en '1'"
+    ],
+    "correctAnswer": "Cadenas binarias cuyo penúltimo símbolo es '1'",
+    "explanation": "(0|1)* = cualquier prefijo; luego '1' = el penúltimo símbolo es forzosamente '1'; luego (0|1) = el último símbolo puede ser 0 o 1. Total: cadenas de longitud ≥ 2 cuyo penúltimo símbolo es '1'.",
+    "hint": "👾 La posición del '1' fijo es la penúltima, no la última."
+  },
+  {
+    "id": "u4_mc4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "¿Cuál es la expresión regular más simple para el lenguaje {w ∈ {a,b}* | w empieza y termina con el mismo símbolo}?",
+    "options": [
+      "a(a|b)*a | b(a|b)*b | a | b",
+      "a(a|b)*b | b(a|b)*a",
+      "(a|b)*",
+      "a*b*"
+    ],
+    "correctAnswer": "a(a|b)*a | b(a|b)*b | a | b",
+    "explanation": "El lenguaje incluye cadenas que empiezan y terminan con 'a' (a(a|b)*a o solo 'a'), y las que empiezan y terminan con 'b' (b(a|b)*b o solo 'b'). Se necesitan los cuatro casos.",
+    "hint": "👾 Considera cadenas de longitud 1 (solo 'a' o 'b') y de longitud ≥ 2."
+  },
+  {
+    "id": "u4_mc5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Aplicación del Lema de Bombeo",
+    "question": "Para aplicar el Lema de Bombeo a L={0ⁿ1ⁿ | n≥1}, ¿cuál es la mejor cadena w para elegir?",
+    "options": [
+      "0ⁿ1ⁿ (con n la constante de bombeo)",
+      "0101",
+      "01",
+      "La cadena vacía λ"
+    ],
+    "correctAnswer": "0ⁿ1ⁿ (con n la constante de bombeo)",
+    "explanation": "Elegir w=0ⁿ1ⁿ (con n la constante de bombeo). Como |w|=2n≥n, el lema se aplica. La división w=xyz con |xy|≤n fuerza a y=0ᵏ (k≥1). Bombear da 0ⁿ⁺ᵏ1ⁿ ∉ L. Contradicción.",
+    "hint": "👾 Elige la cadena más 'equilibrada' del lenguaje, con longitud exactamente n de cada lado."
+  },
+  {
+    "id": "u4_mc6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Jerarquía de Chomsky",
+    "question": "¿En qué nivel de la Jerarquía de Chomsky se clasifican las gramáticas regulares?",
+    "options": [
+      "Tipo 0 (sin restricción)",
+      "Tipo 1 (sensibles al contexto)",
+      "Tipo 2 (independientes del contexto)",
+      "Tipo 3 (regulares)"
+    ],
+    "correctAnswer": "Tipo 3 (regulares)",
+    "explanation": "Las gramáticas regulares (lineales por derecha o izquierda) son el Tipo 3 en la jerarquía de Chomsky: el nivel más restringido. Son el nivel más simple y más eficiente de reconocer (tiempo lineal con AFD).",
+    "hint": "👾 Tipo 3 = más simple = más restringido = más eficiente."
+  },
+  {
+    "id": "u4_mc7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Operadores básicos",
+    "question": "¿Cuántas cadenas tiene el lenguaje de la ER 'ab|ba|aa|bb'?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "correctAnswer": "4",
+    "explanation": "La ER es la unión de 4 cadenas concretas: {ab, ba, aa, bb}. Cada alternativa es una cadena distinta, así que L(ab|ba|aa|bb) = {ab, ba, aa, bb}, que tiene 4 elementos.",
+    "hint": "👾 La unión de cadenas concretas da un lenguaje con tantos elementos como alternativas (si son distintas)."
+  },
+  {
+    "id": "u4_ms1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "No-regularidad",
+    "question": "¿Cuáles de los siguientes lenguajes son NO regulares? (Selecciona todos los correctos)",
+    "options": [
+      "{aⁿbⁿ | n ≥ 0}",
+      "{w ∈ {a,b}* | w = wᴿ} (palíndromos)",
+      "{w ∈ {0,1}* | w termina en 00}",
+      "{aⁿ | n es primo}",
+      "{w | |w| mod 7 = 0}",
+      "{0ⁿ1ⁿ0ⁿ | n ≥ 0}"
+    ],
+    "correctAnswer": "{aⁿbⁿ | n ≥ 0},{w ∈ {a,b}* | w = wᴿ} (palíndromos),{aⁿ | n es primo},{0ⁿ1ⁿ0ⁿ | n ≥ 0}",
+    "explanation": "No regulares: {aⁿbⁿ} (emparejar), palíndromos (comparar inicio con fin), primos (no periódico de forma finita), {0ⁿ1ⁿ0ⁿ} (tres grupos emparejados). Los otros dos son regulares.",
+    "hint": "👾 No regular = necesita 'contar sin límite' o 'comparar inicio con fin'."
+  },
+  {
+    "id": "u4_ms2",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "¿Cuáles de las siguientes son expresiones regulares válidas sobre Σ={a,b}? (Selecciona todas)",
+    "options": [
+      "(a|b)*",
+      "a*b*",
+      "(ab)*",
+      "a{3}",
+      "a+b",
+      "(aⁿbⁿ | n≥0)"
+    ],
+    "correctAnswer": "(a|b)*,a*b*,(ab)*,a+b",
+    "explanation": "Son ER válidas: (a|b)*, a*b*, (ab)*, a+b (= aa*b con la concatenación). 'a{3}' es notación de regex de programación, no notación formal. '(aⁿbⁿ | n≥0)' es una descripción en lenguaje matemático, no una ER formal.",
+    "hint": "👾 Las ER formales usan solo: ∅, λ, símbolos, |, concatenación, *."
+  },
+  {
+    "id": "u4_mp1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Lenguaje de una ER",
+    "question": "Relaciona cada expresión regular con el lenguaje que describe.",
+    "pairs": {
+      "a*": "Cadenas de cero o más a's",
+      "(a|b)+": "Cadenas de una o más letras (a o b), sin λ",
+      "a(a|b)*": "Cadenas que empiezan con 'a'",
+      "(ab)*a": "Cadenas de la forma (ab)ⁿa, n ≥ 0"
+    },
+    "correctAnswer": "",
+    "explanation": "Cada ER describe un patrón específico. Reconocer estos patrones es esencial para trabajar con expresiones regulares.",
+    "hint": "👾 Analiza cada ER parte por parte: primero los átomos, luego los operadores."
+  },
+  {
+    "id": "u4_mp2",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "hard",
+    "topic": "Gramática a AFD",
+    "question": "Relaciona cada producción de gramática regular con la construcción equivalente en el AFD.",
+    "pairs": {
+      "A → aB": "Transición δ(qₐ, a) = q_B",
+      "A → a": "Transición δ(qₐ, a) = q_f (estado de aceptación)",
+      "A → λ": "El estado qₐ es de aceptación",
+      "S (símbolo inicial)": "Estado inicial q₀ del AFD"
+    },
+    "correctAnswer": "",
+    "explanation": "La conversión gramática regular → AFD es directa: cada no-terminal es un estado, cada producción es una transición.",
+    "hint": "👾 No-terminal ↔ estado. Producción ↔ transición."
+  },
+  {
+    "id": "u4_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Membership testing",
+    "question": "¿La cadena 'abba' pertenece al lenguaje de la ER (a|b)*? Escribe 'sí' o 'no'.",
+    "correctAnswer": "sí",
+    "alternativeAnswers": [
+      "si",
+      "yes",
+      "Sí",
+      "Sí, pertenece"
+    ],
+    "explanation": "(a|b)* genera TODAS las cadenas sobre {a,b}, incluyendo λ. 'abba' ∈ {a,b}*, por lo que sí pertenece.",
+    "hint": "👾 (a|b)* = todas las cadenas sobre {a,b}, sin excepción."
+  },
+  {
+    "id": "u4_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "ER a AFN",
+    "question": "La ER a|b tiene un AFN con 2 estados finales posibles. ¿Cuántos estados tiene el AFN de Thompson para a|b?",
+    "correctAnswer": "4",
+    "alternativeAnswers": [
+      "cuatro"
+    ],
+    "explanation": "Thompson para unión (r|s): 2 nuevos estados (inicio y fin) + estados de r (2: q_i→q_f con 'a') + estados de s (2: q_i→q_f con 'b') = 6 en total. Pero la implementación mínima tiene 4: q_i→λ→(q_a→a→q_fa), q_i→λ→(q_b→b→q_fb), con q_fa y q_fb convergiendo a q_f final. Respuesta más común: 4 estados.",
+    "hint": "👾 Thompson para r|s: un estado inicio, un estado fin, más los de r y s."
+  },
+  {
+    "id": "u4_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Demostración de no-regularidad",
+    "question": "Para demostrar que L={aⁿbⁿ | n≥0} no es regular usando el Lema de Bombeo, elegimos w=________ (con n la constante de bombeo).",
+    "correctAnswer": "aⁿbⁿ",
+    "alternativeAnswers": [
+      "a^n b^n",
+      "0^n 1^n"
+    ],
+    "explanation": "Elegimos w=aⁿbⁿ (con n la constante). |w|=2n≥n, así el lema aplica. Con |xy|≤n, y debe estar en el prefijo de a's: y=aᵏ (k≥1). Bombear: xyⁱz=aⁿ⁺⁽ⁱ⁻¹⁾ᵏbⁿ ∉ L para i≠1. Contradicción.",
+    "hint": "👾 La mejor cadena es la 'más simétrica': igual número de a's y b's, con n de cada uno."
+  },
+  {
+    "id": "u4_ds1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Aplicación del Lema de Bombeo",
+    "question": "Ordena los pasos para demostrar que L={aⁿbⁿ | n≥0} no es regular usando el Lema de Bombeo.",
+    "dragItems": [
+      "Suponer que L es regular. Sea n la constante de bombeo.",
+      "Elegir w = aⁿbⁿ ∈ L (con |w| = 2n ≥ n).",
+      "Toda división w = xyz con |xy| ≤ n, |y| ≥ 1 tiene y = aᵏ (k ≥ 1).",
+      "Bombear con i = 2: xy²z = aⁿ⁺ᵏbⁿ ∉ L (más a's que b's).",
+      "Contradicción con el Lema de Bombeo. Por tanto L no es regular. ∎"
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "Los pasos del Lema de Bombeo siempre siguen este orden: suponer regularidad → elegir cadena → analizar la división → bombear → contradicción.",
+    "hint": "👾 El flujo es siempre: suponer → elegir w → analizar xyz → bombear → contradicción."
+  },
+  {
+    "id": "u4_ds2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "easy",
+    "topic": "Identificación en ER",
+    "question": "Ordena las siguientes cadenas de menor a mayor longitud para el lenguaje de (ab)*.",
+    "dragItems": [
+      "λ (longitud 0)",
+      "ab (longitud 2)",
+      "abab (longitud 4)",
+      "ababab (longitud 6)"
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "(ab)* genera cadenas que son repeticiones del bloque 'ab': λ (0 veces), ab (1 vez), abab (2 veces), ababab (3 veces). Todas tienen longitud par.",
+    "hint": "👾 Cada repetición añade 2 símbolos."
+  },
+  {
+    "id": "u4_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Membership testing",
+    "question": "Clasifica cada cadena indicando si pertenece (✓) o no (✗) al lenguaje de la ER (a|b)*aba(a|b)*.",
+    "categories": [
+      "Pertenece",
+      "No pertenece"
+    ],
+    "items": [
+      {
+        "text": "aba",
+        "category": "Pertenece"
+      },
+      {
+        "text": "aaba",
+        "category": "Pertenece"
+      },
+      {
+        "text": "bab",
+        "category": "No pertenece"
+      },
+      {
+        "text": "abab",
+        "category": "Pertenece"
+      },
+      {
+        "text": "bbbb",
+        "category": "No pertenece"
+      },
+      {
+        "text": "aababb",
+        "category": "Pertenece"
+      }
+    ],
+    "correctAnswer": "aba:Pertenece,aaba:Pertenece,bab:No pertenece,abab:Pertenece,bbbb:No pertenece,aababb:Pertenece",
+    "explanation": "El lenguaje es el conjunto de cadenas que contienen 'aba' como subcadena. Verificar cada cadena buscando 'aba' en alguna posición.",
+    "hint": "👾 Busca 'aba' en alguna posición de la cadena."
+  },
+  {
+    "id": "u4_seq1",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "ER a lenguaje",
+    "question": "Construye el lenguaje de la ER a(a|b)*b paso a paso. ¿Qué describe cada parte?",
+    "steps": [
+      {
+        "label": "Parte 'a' (inicio)",
+        "value": "La cadena debe empezar con 'a'"
+      },
+      {
+        "label": "Parte '(a|b)*' (medio)",
+        "value": "Cualquier secuencia de a's y b's (incluso vacía)"
+      },
+      {
+        "label": "Parte 'b' (final)",
+        "value": "La cadena debe terminar con 'b'"
+      },
+      {
+        "label": "Lenguaje completo",
+        "value": "Cadenas que empiezan con 'a' y terminan con 'b'"
+      }
+    ],
+    "correctAnswer": "Cadenas que empiezan con 'a' y terminan con 'b'",
+    "explanation": "La ER a(a|b)*b describe exactamente las cadenas de longitud ≥ 2 que empiezan con 'a' y terminan con 'b', con cualquier contenido en medio.",
+    "hint": "👾 Analiza la ER de izquierda a derecha: cada parte añade una restricción."
+  },
+  {
+    "id": "u4_seq2",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Gramática a AFD",
+    "question": "Convierte la gramática S→aS|bA, A→b a un AFD. Traza la cadena 'ab'.",
+    "steps": [
+      {
+        "label": "Estado inicial qS (corresponde a S)",
+        "value": "qS"
+      },
+      {
+        "label": "Leer 'a': S→aS da δ(qS,a)=qS",
+        "value": "qS"
+      },
+      {
+        "label": "Leer 'b': S→bA da δ(qS,b)=qA",
+        "value": "qA"
+      },
+      {
+        "label": "Fin de cadena: ¿qA es de aceptación?",
+        "value": "Sí (A→b da estado de aceptación)"
+      }
+    ],
+    "correctAnswer": "ACEPTADA",
+    "explanation": "'ab' es derivable: S⇒bA⇒bb... Espera: S→aS|bA, A→b. 'ab': S→aS... eso daría a seguido de S. Para generar 'ab': S→bA→bb (no). Revisando: S→aS genera prefijos con a. 'ab': a desde S→aS→S, luego b: S→bA→b. Entonces 'ab' = S→aS, con la S restante→bA→b. Así 'ab'=a+(bA→b). Sí, 'ab' ∈ L(G). ACEPTADA.",
+    "hint": "👾 La gramática genera a*b+ (cero o más a's, luego una o más b's)."
+  },
+  {
+    "id": "u4_t30",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "La expresión regular r+ es equivalente a rr*.",
+    "correctAnswer": "true",
+    "explanation": "r+ = una o más repeticiones de r. rr* = r concatenado con cero o más r = una o más repeticiones. L(r+) = L(rr*). La notación r+ es simplemente azúcar sintáctico para rr*.",
+    "hint": "👾 r+ = rr* = 'una o más'. Es solo una abreviación conveniente."
+  },
+  {
+    "id": "u4_t31",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "La ER (a|b)* genera el mismo lenguaje que (a*b*)* .",
+    "correctAnswer": "true",
+    "explanation": "Ambas generan Σ* = {a,b}*: todas las cadenas sobre {a,b}. (a|b)* directamente, y (a*b*)* por el hecho de que toda cadena es una concatenación de bloques de la forma a*b*.",
+    "hint": "👾 Ambas ER describen 'cualquier cadena sobre {a,b}'."
+  },
+  {
+    "id": "u4_mc8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Lenguaje de una ER",
+    "question": "¿Qué lenguaje describe la ER 1(0|1)*0?",
+    "options": [
+      "Cadenas binarias que empiezan con 1 y terminan con 0",
+      "Cadenas binarias que empiezan y terminan con 10",
+      "Cadenas binarias de longitud exactamente 2",
+      "Cadenas binarias con exactamente un 1 y un 0"
+    ],
+    "correctAnswer": "Cadenas binarias que empiezan con 1 y terminan con 0",
+    "explanation": "La ER 1(0|1)*0 describe cadenas que: empiezan con '1', luego tienen cualquier cadena binaria en el medio (incluso vacía), y terminan con '0'. Longitud mínima 2 (la cadena '10').",
+    "hint": "👾 El primer símbolo es fijo (1), el último también (0). El medio es libre."
+  },
+  {
+    "id": "u4_mc9",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Operadores básicos",
+    "question": "¿Cuál es la precedencia (de mayor a menor) de los operadores de expresiones regulares?",
+    "options": [
+      "* (clausura), concatenación, | (unión)",
+      "| (unión), concatenación, * (clausura)",
+      "concatenación, * (clausura), | (unión)",
+      "Todos tienen la misma precedencia"
+    ],
+    "correctAnswer": "* (clausura), concatenación, | (unión)",
+    "explanation": "La precedencia es: * > concatenación > |. Igual que en aritmética (*·+). Por ejemplo, ab*|c = (a(b*))|(c), NO (ab)*(|c).",
+    "hint": "👾 Como en álgebra: la clausura* es como potencia (la más alta), luego concat (como multiplicación), luego | (como suma)."
+  },
+  {
+    "id": "u4_p4",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "Escribe la ER más simple para el lenguaje de cadenas sobre {0,1} que terminan en '11'.",
+    "correctAnswer": "(0|1)*11",
+    "alternativeAnswers": [
+      "(0+1)*11",
+      "[01]*11"
+    ],
+    "explanation": "(0|1)* acepta cualquier prefijo, y '11' fija el sufijo. Juntos: cualquier cadena que termine en '11'.",
+    "hint": "👾 Patrón: cualquier_prefijo + sufijo_fijo."
+  },
+  {
+    "id": "u4_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Identificación en ER",
+    "question": "Clasifica cada cadena según si pertenece al lenguaje de la ER (ab)*|a* .",
+    "categories": [
+      "Pertenece",
+      "No pertenece"
+    ],
+    "items": [
+      {
+        "text": "λ",
+        "category": "Pertenece"
+      },
+      {
+        "text": "ab",
+        "category": "Pertenece"
+      },
+      {
+        "text": "aaa",
+        "category": "Pertenece"
+      },
+      {
+        "text": "ba",
+        "category": "No pertenece"
+      },
+      {
+        "text": "abab",
+        "category": "Pertenece"
+      },
+      {
+        "text": "aba",
+        "category": "No pertenece"
+      }
+    ],
+    "correctAnswer": "λ:Pertenece,ab:Pertenece,aaa:Pertenece,ba:No pertenece,abab:Pertenece,aba:No pertenece",
+    "explanation": "(ab)* genera λ, ab, abab, etc. a* genera λ, a, aa, aaa, etc. La unión da estos dos grupos. 'ba' y 'aba' no pertenecen a ninguno.",
+    "hint": "👾 Verifica si la cadena puede ser generada por (ab)* o por a*."
+  },
+  {
+    "id": "u4_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Membership testing",
+    "question": "¿La cadena 'ε' (cadena vacía) pertenece al lenguaje de a*b*? Escribe 'sí' o 'no'.",
+    "correctAnswer": "sí",
+    "alternativeAnswers": [
+      "si",
+      "yes"
+    ],
+    "explanation": "a*b* con ambos en 0 repeticiones da λ (cadena vacía). a⁰b⁰ = λ ∈ L(a*b*). ✓",
+    "hint": "👾 a* incluye λ (cero repeticiones). a*b* incluye λ·λ = λ."
+  },
+  {
+    "id": "u4_mp3",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Identidades algebraicas",
+    "question": "Relaciona cada identidad de expresiones regulares con su nombre o descripción.",
+    "pairs": {
+      "r | r = r": "Idempotencia de la unión",
+      "r · λ = r": "Elemento neutro de la concatenación",
+      "r · ∅ = ∅": "Elemento absorbente de la concatenación",
+      "(r*)* = r*": "Idempotencia de la clausura de Kleene"
+    },
+    "correctAnswer": "",
+    "explanation": "Estas identidades permiten simplificar expresiones regulares sin cambiar el lenguaje que describen.",
+    "hint": "👾 Estas identidades se parecen a las del álgebra ordinaria pero con diferencias importantes."
+  },
+  {
+    "id": "u4_ms3",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Gramáticas regulares",
+    "question": "¿Cuáles de las siguientes producciones son válidas en una gramática lineal por la DERECHA? (Selecciona todas)",
+    "options": [
+      "A → aB",
+      "A → a",
+      "A → λ",
+      "A → Ba",
+      "A → aBC",
+      "A → ε (cadena vacía)"
+    ],
+    "correctAnswer": "A → aB,A → a,A → λ",
+    "explanation": "Lineal por la derecha: A → aB (terminal + no-terminal), A → a (solo terminal), A → λ (producción vacía). A → Ba sería lineal por la IZQUIERDA. A → aBC tiene dos no-terminales (no es lineal).",
+    "hint": "👾 Lineal derecha: el no-terminal (si existe) siempre va al FINAL."
+  },
+  {
+    "id": "u4_ext_t1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "¿Cuáles son los operadores PRIMITIVOS de las expresiones regulares (sin azúcar sintáctico)?",
+    "options": [
+      "Unión (|), concatenación, clausura de Kleene (*)",
+      "Unión (|), intersección (∩), complemento (¬)",
+      "Clausura (+), opcional (?), repetición ({n})",
+      "Concatenación, intersección, reflexión"
+    ],
+    "correctAnswer": "Unión (|), concatenación, clausura de Kleene (*)",
+    "explanation": "Las tres operaciones primitivas de las ER formales son: unión (|), concatenación (yuxtaposición) y clausura de Kleene (*). Todo lo demás (r+, r?, etc.) se define en términos de estas.",
+    "hint": "👾 Primitivos: |, concatenación, *. El resto son abreviaciones."
+  },
+  {
+    "id": "u4_ext_t2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Identidades algebraicas",
+    "question": "¿Cuáles son las identidades de neutralidad y absorción de la concatenación con respecto a ∅ y λ?",
+    "correctAnswer": "Identidades clave: r·λ = λ·r = r (λ neutro de concat), r·∅ = ∅·r = ∅ (∅ absorbente de concat). Análogo a multiplicar por 1 o por 0. También: r|∅ = r (∅ neutro de unión).",
+    "explanation": "Estas identidades reflejan la estructura algebraica de los lenguajes regulares: λ es el 'uno' y ∅ es el 'cero' en ciertos contextos.",
+    "hint": "👾 λ = uno para concat. ∅ = cero para concat y neutro para unión."
+  },
+  {
+    "id": "u4_ext_t3",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "El Lema de Bombeo establece que si L es regular, CUALQUIER cadena w con |w| ≥ n se puede 'bombear'.",
+    "correctAnswer": "true",
+    "explanation": "Exacto: para toda cadena w ∈ L con |w| ≥ n, existe una división w=xyz satisfaciendo las tres condiciones del Lema. La clave es que la condición ∀i≥0: xyⁱz∈L debe cumplirse para TODAS las posibles divisiones que cumplan las otras dos condiciones.",
+    "hint": "👾 Lema: para toda w ∈ L con |w|≥n, EXISTE división que funciona."
+  },
+  {
+    "id": "u4_ext_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Gramáticas regulares",
+    "question": "¿Cuál de las siguientes producciones es INVÁLIDA en una gramática lineal por la derecha?",
+    "options": [
+      "A → aB",
+      "A → a",
+      "A → BC",
+      "A → λ"
+    ],
+    "correctAnswer": "A → BC",
+    "explanation": "A→BC tiene dos no-terminales sin ningún terminal en la parte derecha, lo que viola la forma lineal derecha (A→aB o A→a o A→λ). Las gramáticas lineales derechas solo permiten un no-terminal y solo al final.",
+    "hint": "👾 Lineal derecha: al más un no-terminal y siempre AL FINAL."
+  },
+  {
+    "id": "u4_ext_t5",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "No-regularidad",
+    "question": "El lenguaje {aⁿbⁿ | n≥0} es no regular porque viola el Lema de Bombeo para cualquier n.",
+    "correctAnswer": "true",
+    "explanation": "Para n la constante de bombeo, elegir w=aⁿbⁿ. Con |xy|≤n, y=aᵏ (k≥1). Bombear: xy²z=aⁿ⁺ᵏbⁿ ∉ L. Para i=0: xz=aⁿ⁻ᵏbⁿ ∉ L. Ambas violaciones prueban no-regularidad.",
+    "hint": "👾 aⁿbⁿ: el ejemplo canónico de lenguaje no regular."
+  },
+  {
+    "id": "u4_ext_t6",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "hard",
+    "topic": "No-regularidad",
+    "question": "¿Cuáles de los siguientes lenguajes son NO regulares? (Selecciona todos)",
+    "options": [
+      "{aⁿbⁿcⁿ|n≥0}",
+      "{w|w=wᴿ} (palíndromos)",
+      "{w|longitud de w es par}",
+      "{aⁿ|n primo}",
+      "{w|w contiene 'ab' como subcadena}",
+      "{0ⁿ1ⁿ|n≥0}"
+    ],
+    "correctAnswer": "{aⁿbⁿcⁿ|n≥0},{w|w=wᴿ} (palíndromos),{aⁿ|n primo},{0ⁿ1ⁿ|n≥0}",
+    "explanation": "No regulares: {aⁿbⁿcⁿ} (tres grupos), palíndromos (comparar inicio con fin), {aⁿ primo} (no periódico finito), {0ⁿ1ⁿ} (emparejar). Los otros sí son regulares.",
+    "hint": "👾 No regular = necesita 'comparar' o 'contar' sin límite fijo."
+  },
+  {
+    "id": "u4_ext_t7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Lenguaje de una ER",
+    "question": "¿Qué cadenas pertenecen al lenguaje de (a|ε)b*?",
+    "options": [
+      "Cadenas que empiezan con 'a' opcionalmente, seguidas de cero o más 'b's",
+      "Solo cadenas que empiezan con 'a'",
+      "Solo cadenas de 'b's",
+      "Cadenas con exactamente una 'a' y cero o más 'b's"
+    ],
+    "correctAnswer": "Cadenas que empiezan con 'a' opcionalmente, seguidas de cero o más 'b's",
+    "explanation": "(a|ε) = 'a' o nada (la 'a' es opcional). Seguido de b* (cero o más 'b's). Génera: λ, b, bb, a, ab, abb, etc.",
+    "hint": "👾 ε dentro de la ER = el subgrupo es opcional."
+  },
+  {
+    "id": "u4_ext_t8",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "Las expresiones regulares (a|b)* y a*|b* describen el mismo lenguaje.",
+    "correctAnswer": "false",
+    "explanation": "(a|b)* genera todas las cadenas sobre {a,b}: {λ,a,b,aa,ab,ba,bb,...}. a*|b* genera solo cadenas de puros a's o puros b's: {λ,a,aa,...,b,bb,...}. Son diferentes: 'ab' ∈ L((a|b)*) pero 'ab' ∉ L(a*|b*).",
+    "hint": "👾 Contra-ejemplo: 'ab' está en (a|b)* pero no en a*|b*."
+  },
+  {
+    "id": "u4_ext_t9",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "¿Por qué se elige la cadena w 'cuidadosamente' al aplicar el Lema de Bombeo?",
+    "correctAnswer": "Se elige w ∈ L con |w| ≥ n (n = constante de bombeo) de modo que la condición |xy| ≤ n FUERCE a y a estar en la 'parte difícil' del lenguaje. Por ejemplo, para {aⁿbⁿ}, se elige w=aⁿbⁿ para asegurar que y caiga en los a's iniciales, haciendo inevitable la violación al bombear.",
+    "explanation": "La elección correcta de w es el 'arte' del Lema de Bombeo: w debe ser tal que cualquier división válida lleve a una contradicción.",
+    "hint": "👾 Elige w para que la estructura del lenguaje FUERCE y a estar en un lugar problemático."
+  },
+  {
+    "id": "u4_ext_t10",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Gramáticas regulares",
+    "question": "Relaciona cada producción de gramática regular con la transición de AFD equivalente.",
+    "pairs": {
+      "A → aB (lineal derecha)": "δ(q_A, a) = q_B",
+      "A → a (lineal derecha)": "δ(q_A, a) = q_fin (estado de aceptación)",
+      "A → λ (producción vacía)": "q_A es estado de aceptación",
+      "S (símbolo inicial)": "q₀ (estado inicial del AFD)"
+    },
+    "correctAnswer": "",
+    "explanation": "La conversión gramática regular → AFD es directa: no-terminal = estado, producción = transición.",
+    "hint": "👾 NT=estado, producción=transición, λ=aceptador."
+  },
+  {
+    "id": "u4_ext_t11",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Identidades algebraicas",
+    "question": "La expresión regular r** (doble estrella) es equivalente a r*.",
+    "correctAnswer": "true",
+    "explanation": "(r*)* = r* porque (r*)* describe 'cero o más concatenaciones de (cero o más r's)', que es lo mismo que 'cero o más r's'. La identidad (r*)* = r* se llama idempotencia de la clausura.",
+    "hint": "👾 (r*)* = r*. La clausura de la clausura es igual."
+  },
+  {
+    "id": "u4_ext_t12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "¿Cuál ER describe las cadenas sobre {0,1} con número impar de '1s'?",
+    "options": [
+      "(0*10*10*)* 0*10*",
+      "0*(10*10*)*10*",
+      "(0|1)*",
+      "0*1(0*1 0*1)*0*"
+    ],
+    "correctAnswer": "0*(10*10*)*10*",
+    "explanation": "Patrón: cero o más 0s, luego grupos de (1 + ceros + 1) para los 1s pares, luego UN 1 final (el impar). La forma más elegante: 0*(10*10*)*10*.",
+    "hint": "👾 Impar de 1s = pares de 1s + uno más."
+  },
+  {
+    "id": "u4_ext_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Membership testing",
+    "question": "¿La cadena 'aab' pertenece al lenguaje de la ER a*b*? Responde 'sí' o 'no'.",
+    "correctAnswer": "sí",
+    "alternativeAnswers": [
+      "si",
+      "yes",
+      "Sí"
+    ],
+    "explanation": "a*b* genera cadenas de la forma aⁿbᵐ (n,m ≥ 0). 'aab' = a²b¹ → n=2, m=1. ✓",
+    "hint": "👾 a*b* = cero o más a's seguidas de cero o más b's."
+  },
+  {
+    "id": "u4_ext_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Membership testing",
+    "question": "¿La cadena 'ba' pertenece al lenguaje de la ER (ab|ba)*? Responde 'sí' o 'no'.",
+    "correctAnswer": "sí",
+    "alternativeAnswers": [
+      "si",
+      "yes",
+      "Sí"
+    ],
+    "explanation": "(ab|ba)* genera cadenas que son concatenaciones de 'ab' o 'ba'. 'ba' = una repetición de 'ba'. ✓ Otros: 'abba', 'bab'... espera, 'bab' NO está (longitud impar). 'ba' ✓.",
+    "hint": "👾 (ab|ba)* = repeticiones de los bloques 'ab' o 'ba'."
+  },
+  {
+    "id": "u4_ext_p3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Membership testing",
+    "question": "Clasifica cada cadena según si pertenece (✓) o no (✗) al lenguaje de la ER (0|1)*00(0|1)*.",
+    "categories": [
+      "Pertenece (contiene '00')",
+      "No pertenece"
+    ],
+    "items": [
+      {
+        "text": "00",
+        "category": "Pertenece (contiene '00')"
+      },
+      {
+        "text": "100",
+        "category": "Pertenece (contiene '00')"
+      },
+      {
+        "text": "010",
+        "category": "No pertenece"
+      },
+      {
+        "text": "001",
+        "category": "Pertenece (contiene '00')"
+      },
+      {
+        "text": "101",
+        "category": "No pertenece"
+      },
+      {
+        "text": "11001",
+        "category": "Pertenece (contiene '00')"
+      },
+      {
+        "text": "0101",
+        "category": "No pertenece"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "La ER (0|1)*00(0|1)* describe exactamente las cadenas binarias que contienen '00' como subcadena.",
+    "hint": "👾 Busca '00' consecutivos en cada cadena."
+  },
+  {
+    "id": "u4_ext_p4",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "¿Cuál es la ER más compacta para el lenguaje de cadenas sobre {a,b} de longitud exactamente 2?",
+    "options": [
+      "(a|b)(a|b)",
+      "a²|b²|ab|ba",
+      "(a|b){2}",
+      "(aa|ab|ba|bb)"
+    ],
+    "correctAnswer": "(a|b)(a|b)",
+    "explanation": "(a|b)(a|b) = exactamente 2 símbolos, cada uno puede ser a o b. Genera: aa, ab, ba, bb. Es la forma más compacta en notación formal. (a|b){2} es azúcar sintáctico válido en muchos lenguajes pero no es notación formal pura.",
+    "hint": "👾 Longitud 2 = concatenación de dos factores de (a|b)."
+  },
+  {
+    "id": "u4_ext_p5",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Aplicación del Lema de Bombeo",
+    "question": "Ordena los pasos para demostrar que L={aⁿbᵐ | n>m} no es regular usando el Lema de Bombeo.",
+    "dragItems": [
+      "Suponer que L es regular con constante de bombeo n.",
+      "Elegir w = aⁿ⁺¹bⁿ ∈ L (tiene más a's que b's; |w| = 2n+1 ≥ n).",
+      "La división w=xyz con |xy|≤n y |y|≥1 fuerza y = aᵏ (1≤k≤n).",
+      "Bombear con i=0: xy⁰z = aⁿ⁺¹⁻ᵏbⁿ. Si k=n+1: aidades = b's, no cumple n>m. Si k≤n: aⁿ⁺¹⁻ᵏbⁿ, puede que n+1-k ≤ n → ∉L.",
+      "Contradicción: existe i donde xyⁱz ∉ L → L no es regular."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "El Lema de Bombeo es una técnica de contradicción: asumimos regularidad y encontramos una cadena que 'no puede bombearse'.",
+    "hint": "👾 Pasos: suponer → elegir w → analizar xyz → bombear → contradicción."
+  },
+  {
+    "id": "u4_ext_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Lenguaje de una ER",
+    "question": "La ER a{3} (notación extendida) es equivalente a la ER formal ______.",
+    "correctAnswer": "aaa",
+    "alternativeAnswers": [
+      "a·a·a",
+      "a a a"
+    ],
+    "explanation": "a{3} = 'exactamente 3 a's consecutivas' = aaa en notación formal. {n} es azúcar sintáctico para n concatenaciones.",
+    "hint": "👾 a{n} = n repeticiones de a = a·a·...·a (n veces)."
+  },
+  {
+    "id": "u4_ext_p7",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Gramáticas regulares",
+    "question": "Convierte la GR lineal-derecha S→aS|bA, A→b en un AFD. Traza la cadena 'ab'.",
+    "steps": [
+      {
+        "label": "Estado inicial q_S",
+        "value": "q_S"
+      },
+      {
+        "label": "Leer 'a': S→aS ⟹ δ(q_S,a)=q_S",
+        "value": "q_S"
+      },
+      {
+        "label": "Leer 'b': S→bA ⟹ δ(q_S,b)=q_A",
+        "value": "q_A"
+      },
+      {
+        "label": "¿q_A es de aceptación?",
+        "value": "Sí (A→b produce un terminal final)"
+      }
+    ],
+    "correctAnswer": "ACEPTADA",
+    "explanation": "La gramática genera a*b+ (cero o más a's seguidas de una b). 'ab' = a¹b¹ ∈ L ✓. El AFD: q_S→a→q_S, q_S→b→q_A, q_A es el único estado de aceptación.",
+    "hint": "👾 Cada no-terminal es un estado; cada producción es una transición."
+  },
+  {
+    "id": "u4_ext_p8",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "No-regularidad",
+    "question": "Clasifica cada lenguaje como REGULAR o NO REGULAR.",
+    "categories": [
+      "Regular",
+      "No regular"
+    ],
+    "items": [
+      {
+        "text": "{w∈{0,1}* | w termina en '01'}",
+        "category": "Regular"
+      },
+      {
+        "text": "{0ⁿ1ⁿ0ⁿ | n≥0}",
+        "category": "No regular"
+      },
+      {
+        "text": "Múltiplos de 5 escritos en decimal",
+        "category": "Regular"
+      },
+      {
+        "text": "{w | w = wᴿ} (palíndromos binarios)",
+        "category": "No regular"
+      },
+      {
+        "text": "{w | |w| mod 3 = 0}",
+        "category": "Regular"
+      },
+      {
+        "text": "{aⁿ | n es cuadrado perfecto}",
+        "category": "No regular"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Regulares: patrones de sufijo/prefijo, residuos, divisibilidad por constante. No regulares: emparejamiento, palíndromos, condiciones sobre el exponente.",
+    "hint": "👾 Regular = AFD finito posible. No regular = requiere 'memoria infinita'."
+  },
+  {
+    "id": "u4_ext_p9",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Identidades algebraicas",
+    "question": "¿Cuáles de las siguientes identidades de ER son CORRECTAS? (Selecciona todas)",
+    "options": [
+      "(r|s)* = (r*s*)*",
+      "r* = r*r* ",
+      "(r*)* = r*",
+      "r(s|t) = rs|rt",
+      "r|s = s|r (conmutatividad)",
+      "r·(s·t) = (r·s)·t (asociatividad)"
+    ],
+    "correctAnswer": "(r|s)* = (r*s*)*,(r*)* = r*,r(s|t) = rs|rt,r|s = s|r (conmutatividad),r·(s·t) = (r·s)·t (asociatividad)",
+    "explanation": "Todas son identidades válidas. r*=r*r*: ¿es válida? Sí: r* es idempotente para concatenación con sí mismo: r*r* = r* (repetir 0+ veces dos veces = 0+ veces total). ✓",
+    "hint": "👾 Las identidades de ER son parecidas al álgebra regular pero con diferencias sutiles."
+  },
+  {
+    "id": "u4_ext_p10",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "La ER para todas las cadenas sobre {a,b} que NO contienen 'bb' como subcadena es: (a|ba)*______.",
+    "correctAnswer": "b?",
+    "alternativeAnswers": [
+      "(b|λ)",
+      "(b|ε)",
+      "b|λ",
+      "(b?)"
+    ],
+    "explanation": "(a|ba)*: repeticiones de 'a' sola o 'ba'. Al final se puede agregar una 'b' opcional: (a|ba)*(b|λ). Esto asegura que nunca hay dos b's consecutivas.",
+    "hint": "👾 Sin 'bb': cada 'b' debe ir seguida de una 'a' o ser la última."
+  },
+  {
+    "id": "u4_ext_p11",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Membership testing",
+    "question": "La cadena 'aaabbb' pertenece al lenguaje de la ER a+b+.",
+    "correctAnswer": "true",
+    "explanation": "a+b+ genera una o más a's seguidas de una o más b's. 'aaabbb' = a³b³, con n=3, m=3. ✓",
+    "hint": "👾 a+b+ = una o más a's y luego una o más b's."
+  },
+  {
+    "id": "u4_ext_p12",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Diseño de ER",
+    "question": "¿Cuál ER describe las cadenas sobre {a,b} donde cada 'a' va seguida inmediatamente de al menos una 'b'?",
+    "options": [
+      "(ab+|b)*",
+      "(a|b)*a(a|b)*",
+      "a*b*",
+      "b*a b+b*"
+    ],
+    "correctAnswer": "(ab+|b)*",
+    "explanation": "(ab+|b)*: repeticiones de bloques 'ab+' (una a seguida de una o más b's) o 'b' sola. Esto garantiza que toda 'a' vaya seguida de ≥1 'b'.",
+    "hint": "👾 Toda 'a' necesita al menos una 'b' después: ab+ es el bloque."
+  },
+  {
+    "id": "u4_r01",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Lenguaje de una ER",
+    "question": "¿Qué cadenas genera la ER (ab)*?",
+    "options": [
+      "Cadenas formadas por repeticiones del bloque 'ab': λ, ab, abab, ababab...",
+      "Cadenas de a's seguidas de b's",
+      "Solo 'ab'",
+      "Cadenas de longitud 2"
+    ],
+    "correctAnswer": "Cadenas formadas por repeticiones del bloque 'ab': λ, ab, abab, ababab...",
+    "explanation": "(ab)* = cero o más repeticiones del bloque 'ab'. Longitudes: 0,2,4,6,... (siempre pares). Incluye λ (0 repeticiones).",
+    "hint": "👾 (ab)* = {(ab)ⁿ | n≥0} = {λ, ab, abab, ...}."
+  },
+  {
+    "id": "u4_r02",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Membership testing",
+    "question": "¿La cadena 'abba' pertenece al lenguaje de (ab|ba)*? Responde 'sí' o 'no'.",
+    "correctAnswer": "sí",
+    "alternativeAnswers": [
+      "si",
+      "yes",
+      "Sí"
+    ],
+    "explanation": "'abba' = 'ab'+'ba'. Dos bloques: el primero es 'ab' y el segundo es 'ba'. Ambos en (ab|ba). Por tanto 'abba' ∈ L((ab|ba)*). ✓",
+    "hint": "👾 Descomponer: 'ab'·'ba' = dos bloques válidos de (ab|ba)."
+  },
+  {
+    "id": "u4_r03",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "La ER ∅* = {λ} (la clausura de Kleene del lenguaje vacío contiene solo la cadena vacía).",
+    "correctAnswer": "true",
+    "explanation": "∅* = ∅⁰ ∪ ∅¹ ∪ ∅² ∪ ... = {λ} ∪ ∅ ∪ ∅ ∪ ... = {λ}. La única cadena en ∅* es λ (cero repeticiones de nada = la cadena vacía).",
+    "hint": "👾 ∅* = {λ}. La única forma de usar 0 veces ∅ es generar la cadena vacía."
+  },
+  {
+    "id": "u4_r04",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "¿Cuál ER describe exactamente las cadenas sobre {0,1} con longitud 3?",
+    "options": [
+      "(0|1)(0|1)(0|1)",
+      "(0|1){3}",
+      "(0|1)³",
+      "(0|1)+(0|1)+(0|1)+"
+    ],
+    "correctAnswer": "(0|1)(0|1)(0|1)",
+    "explanation": "Tres factores de (0|1) concatenados = exactamente 3 símbolos. (0|1){3} es azúcar sintáctico válido pero no notación formal pura. (0|1)+(0|1)+(0|1)+ genera longitud ≥3.",
+    "hint": "👾 Longitud exactamente 3: tres factores (0|1)(0|1)(0|1)."
+  },
+  {
+    "id": "u4_r05",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "¿Cuáles son las tres condiciones de la división w = xyz en el Lema de Bombeo?",
+    "correctAnswer": "1) |xy| ≤ n (la parte 'bombeada' y está en los primeros n símbolos). 2) |y| ≥ 1 (y no es vacía; siempre hay algo que bombear). 3) ∀i≥0: xyⁱz ∈ L (bombear cualquier número de veces mantiene la cadena en L). La negación de la condición 3 da la contradicción para probar no-regularidad.",
+    "explanation": "Memorizar las tres condiciones es esencial. La más útil para la contradicción es: ∃i≥0 tal que xyⁱz ∉ L.",
+    "hint": "👾 Tres condiciones: |xy|≤n, |y|≥1, xyⁱz∈L para todo i≥0."
+  },
+  {
+    "id": "u4_r06",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Lenguaje de una ER",
+    "question": "La ER a|b|c describe el lenguaje ______.",
+    "correctAnswer": "{a,b,c}",
+    "alternativeAnswers": [
+      "{a, b, c}",
+      "{'a','b','c'}"
+    ],
+    "explanation": "a|b|c = unión de tres ER simples. El lenguaje es {a,b,c}: las tres cadenas de longitud 1. La unión de singletons.",
+    "hint": "👾 a|b|c = tres cadenas de 1 símbolo."
+  },
+  {
+    "id": "u4_r07",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "Al aplicar el Lema de Bombeo con n constante, clasifica cada valor de 'i' según el efecto al bombear xyⁱz para {aⁿbⁿ} con w=aⁿbⁿ y y=aᵏ.",
+    "categories": [
+      "Cadena en {aⁿbⁿ} (no sirve para contradicción)",
+      "Cadena fuera de {aⁿbⁿ} (contradicción)"
+    ],
+    "items": [
+      {
+        "text": "i=1 (xy¹z = w original)",
+        "category": "Cadena en {aⁿbⁿ} (no sirve para contradicción)"
+      },
+      {
+        "text": "i=0 (xy⁰z = aⁿ⁻ᵏbⁿ, más b's que a's)",
+        "category": "Cadena fuera de {aⁿbⁿ} (contradicción)"
+      },
+      {
+        "text": "i=2 (xy²z = aⁿ⁺ᵏbⁿ, más a's que b's)",
+        "category": "Cadena fuera de {aⁿbⁿ} (contradicción)"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "i=1 siempre da la cadena original (en L). i=0 o i=2 dan cadenas con distinto número de a's y b's → fuera de L → contradicción.",
+    "hint": "👾 i=1: original. i=0 o i=2: desequilibrado → ∉ L."
+  },
+  {
+    "id": "u4_r08",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Gramáticas regulares",
+    "question": "Una gramática lineal por la izquierda (A→Ba, A→a) también genera exactamente los lenguajes regulares.",
+    "correctAnswer": "true",
+    "explanation": "Las gramáticas lineales por la izquierda (todos los no-terminales al inicio de la parte derecha) son equivalentes a las lineales por la derecha en poder generativo: ambas generan exactamente los lenguajes regulares.",
+    "hint": "👾 Lineal izquierda ≡ Lineal derecha en poder. Ambas = regulares."
+  },
+  {
+    "id": "u4_r09",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "ER para cadenas sobre {a,b} que empiezan y terminan con el mismo símbolo:",
+    "options": [
+      "a(a|b)*a | b(a|b)*b | a | b",
+      "(a|b)*",
+      "a*|b*",
+      "a(a|b)a | b(a|b)b"
+    ],
+    "correctAnswer": "a(a|b)*a | b(a|b)*b | a | b",
+    "explanation": "Casos: empieza y termina con 'a': a(a|b)*a o simplemente 'a' (longitud 1). Empieza y termina con 'b': b(a|b)*b o 'b'. La unión cubre todos los casos.",
+    "hint": "👾 Cuatro casos: a...a, b...b, solo 'a', solo 'b'."
+  },
+  {
+    "id": "u4_r10",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Gramáticas regulares",
+    "question": "GR lineal-derecha: S→aS|bA, A→aA|b. Traza la derivación de 'ab'.",
+    "steps": [
+      {
+        "label": "Inicio",
+        "value": "S"
+      },
+      {
+        "label": "S→aS: aplica S→aS",
+        "value": "aS"
+      },
+      {
+        "label": "Ahora S→bA: aplica",
+        "value": "abA"
+      },
+      {
+        "label": "A→b: aplica A→b",
+        "value": "ab"
+      }
+    ],
+    "correctAnswer": "ab",
+    "explanation": "S⇒aS⇒abA⇒ab. La gramática genera cadenas de la forma aⁿb(a|b)*b.",
+    "hint": "👾 Traza: reemplazar siempre el NT más a la izquierda (derivación leftmost)."
+  },
+  {
+    "id": "u4_r11",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Identidades algebraicas",
+    "question": "¿Cuál es la identidad correcta para r⁺ (clausura positiva)?",
+    "options": [
+      "r⁺ = r·r*",
+      "r⁺ = r*·r (ambas son correctas)",
+      "r⁺ = r|r*",
+      "Todas las anteriores son correctas"
+    ],
+    "correctAnswer": "Todas las anteriores son correctas",
+    "explanation": "r⁺ = rr* = r*r (por conmutatividad de ⁺ con *): una o más repeticiones de r. También: r⁺ = r* \\ {λ} (si r no genera λ).",
+    "hint": "👾 r⁺ = rr* = r*r. Un r seguido de cero o más r's."
+  },
+  {
+    "id": "u4_r12",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "No-regularidad",
+    "question": "Para demostrar no-regularidad con el Lema de Bombeo, NOSOTROS (los que prueban) elegimos la cadena w.",
+    "correctAnswer": "true",
+    "explanation": "En la demostración por contradicción: la constante n nos la 'da' el Lema, pero NOSOTROS elegimos w ∈ L con |w|≥n. Debemos elegir w 'inteligentemente' para que la división sea forzosamente problemática.",
+    "hint": "👾 El adversario da n; nosotros elegimos w. El adversario elige xyz; nosotros elegimos i."
+  },
+  {
+    "id": "u4_r13",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Lema de Bombeo",
+    "question": "Para L={ww | w∈{a,b}*}, eligiendo w=aⁿbⁿaⁿbⁿ con la constante de bombeo n. La condición |xy|≤n fuerza a y a estar en el bloque ______ (de los cuatro bloques aⁿ, bⁿ, aⁿ, bⁿ).",
+    "correctAnswer": "primero",
+    "alternativeAnswers": [
+      "primer bloque",
+      "el primero",
+      "1",
+      "primer"
+    ],
+    "explanation": "Con |xy|≤n y w=aⁿbⁿaⁿbⁿ, los primeros n símbolos son todos 'a'. Luego |xy|≤n fuerza xy a estar en el primer bloque de a's. y = aᵏ para 1≤k≤n.",
+    "hint": "👾 Los primeros n símbolos de w=aⁿbⁿaⁿbⁿ son todos 'a' → y está en el primer bloque."
+  },
+  {
+    "id": "u4_r14",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Lenguaje de una ER",
+    "question": "¿Cuántas cadenas distintas contiene el lenguaje de la ER (a|b)(c|d)?",
+    "options": [
+      "4",
+      "2",
+      "8",
+      "3"
+    ],
+    "correctAnswer": "4",
+    "explanation": "(a|b) genera {a,b} y (c|d) genera {c,d}. La concatenación da {ac,ad,bc,bd}: 4 cadenas distintas.",
+    "hint": "👾 2 opciones × 2 opciones = 4 combinaciones."
+  },
+  {
+    "id": "u4_r15",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "Toda expresión regular describe un conjunto finito de cadenas.",
+    "correctAnswer": "false",
+    "explanation": "Falso. La clausura de Kleene (*) puede generar lenguajes infinitos: a* = {λ,a,aa,aaa,...} es infinito. Solo las ER sin '*' ni '+' describen lenguajes finitos.",
+    "hint": "👾 ER con * o + → posiblemente infinito. Sin * ni + → siempre finito."
+  },
+  {
+    "id": "u4_r16",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Diseño de ER",
+    "question": "La ER para cadenas binarias que representan números divisibles por 2 (terminan en 0) es: (0|1)*______.",
+    "correctAnswer": "0",
+    "alternativeAnswers": [
+      "'0'"
+    ],
+    "explanation": "Divisible por 2 = el último dígito es '0'. La ER: (0|1)* para cualquier prefijo, seguido de un '0' obligatorio al final.",
+    "hint": "👾 Divisible por 2 en binario ↔ termina en '0'."
+  },
+  {
+    "id": "u4_patch_01",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Identificación en ER",
+    "question": "¿Cuál cadena pertenece al lenguaje de la ER (ab)*?",
+    "options": [
+      "a",
+      "b",
+      "abab",
+      "aba"
+    ],
+    "correctAnswer": "abab",
+    "explanation": "(ab)* genera {λ, ab, abab, ababab, ...}. Solo abab está en la lista."
+  },
+  {
+    "id": "u4_patch_02",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "ER a lenguaje",
+    "question": "La ER a*b genera el lenguaje {aⁿb | n ≥ 0} = {b, ab, aab, aaab, ...}.",
+    "correctAnswer": "true",
+    "explanation": "a* acepta cero o más 'a', seguido de exactamente una 'b'."
+  },
+  {
+    "id": "u4_patch_03",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "ER a lenguaje",
+    "question": "¿Qué lenguaje describe la ER (a|b)*aa(a|b)*?",
+    "options": [
+      "Cadenas que contienen exactamente 'aa'",
+      "Cadenas sobre {a,b} que contienen al menos una subcadena 'aa'",
+      "Cadenas que terminan en 'aa'",
+      "Cadenas que empiezan con 'aa'"
+    ],
+    "correctAnswer": "Cadenas sobre {a,b} que contienen al menos una subcadena 'aa'",
+    "explanation": "(a|b)* acepta cualquier prefijo, 'aa' obliga la subcadena, (a|b)* acepta cualquier sufijo."
+  },
+  {
+    "id": "u4_patch_04",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Identificación en ER",
+    "question": "La ER 0(0|1)*0 acepta todas las cadenas sobre {0,1} que empiezan y terminan con ___ y tienen longitud al menos ___",
+    "correctAnswer": "0, 2",
+    "explanation": "La cadena debe iniciar con 0, terminar con 0, y el centro puede ser cualquier cosa sobre {0,1}. La mínima es '00' (longitud 2)."
+  },
+  {
+    "id": "u4_patch_05",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "ER a lenguaje",
+    "question": "¿Cuál ER describe exactamente el lenguaje {w ∈ {a,b}* | |w| = 2}?",
+    "options": [
+      "(a|b)²",
+      "(a|b)(a|b)",
+      "aa|ab|ba|bb",
+      "Todas las anteriores son equivalentes"
+    ],
+    "correctAnswer": "Todas las anteriores son equivalentes",
+    "explanation": "(a|b)², (a|b)(a|b) y aa|ab|ba|bb son tres notaciones para el mismo lenguaje: las 4 cadenas de longitud 2."
+  },
+  {
+    "id": "u4_patch_06",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Gramática a AFD",
+    "question": "Una gramática lineal por derecha tiene la producción S → aS | bS | a. ¿Cuál lenguaje genera?",
+    "options": [
+      "(a|b)*a",
+      "a(a|b)*",
+      "(a|b)+a",
+      "a(a|b)*a"
+    ],
+    "correctAnswer": "(a|b)*a",
+    "explanation": "S puede generar cualquier cadena de a's y b's seguida de una a final."
+  },
+  {
+    "id": "u4_patch_07",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Diseño de gramáticas regulares",
+    "question": "La gramática S → aB, B → bS | b es una gramática lineal por derecha.",
+    "correctAnswer": "true",
+    "explanation": "Todas las producciones tienen la forma A → aB o A → a (no terminales solo al final) → lineal por derecha."
+  },
+  {
+    "id": "u4_patch_08",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Gramática a AFD",
+    "question": "Para convertir una gramática lineal por derecha a un AFD, ¿qué corresponde cada no terminal de la gramática?",
+    "options": [
+      "Un símbolo del alfabeto",
+      "Un estado del AFD",
+      "Una transición",
+      "Un estado final"
+    ],
+    "correctAnswer": "Un estado del AFD",
+    "explanation": "En la conversión gramática regular → AFD, cada no terminal se mapea a un estado. Las producciones A → aB se convierten en δ(A,a)=B."
+  },
+  {
+    "id": "u4_patch_09",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Gramática a AFD",
+    "question": "Si una gramática lineal por derecha tiene producciones S → aA | bS y A → b | bA, el estado final del AFD corresponde al no terminal ___",
+    "correctAnswer": "A",
+    "explanation": "Las producciones de la forma A → b (sin no terminal al final) indican que A es un estado desde el que se puede aceptar."
+  },
+  {
+    "id": "u4_patch_10",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Diseño de gramáticas regulares",
+    "question": "¿Cuál gramática lineal por derecha genera el lenguaje {aⁿb | n ≥ 1}?",
+    "options": [
+      "S → aS | b",
+      "S → aS | ab",
+      "S → aA, A → aA | b",
+      "S → ab | aS"
+    ],
+    "correctAnswer": "S → aA, A → aA | b",
+    "explanation": "S → aA fuerza al menos una 'a', luego A → aA agrega más 'a' y A → b termina la cadena."
+  },
+  {
+    "id": "u4_patch_11",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Gramática a AFD",
+    "question": "La gramática S → ε | aS genera el mismo lenguaje que la ER a*.",
+    "correctAnswer": "true",
+    "explanation": "S → ε da λ; S → aS da a, aa, aaa, ... → a* = {λ, a, aa, aaa, ...}."
+  },
+  {
+    "id": "u4_patch_12",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Diseño de gramáticas regulares",
+    "question": "¿Cuál gramática lineal por derecha genera exactamente las cadenas sobre {0,1} con número par de ceros?",
+    "options": [
+      "S → 1S | 0A, A → 1A | 0S | ε",
+      "S → 0S | 1S",
+      "S → 00S | 11S | ε",
+      "S → 1S | 0A, A → 1A | 0S"
+    ],
+    "correctAnswer": "S → 1S | 0A, A → 1A | 0S | ε",
+    "explanation": "S rastrea 'par de ceros' (estado par), A rastrea 'impar de ceros'. ε en S acepta la cadena vacía (0 ceros, par)."
+  },
+  {
+    "id": "u4_patch_13",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Gramática a AFD",
+    "question": "Una gramática lineal por derecha con n no terminales genera un AFD con a lo sumo ___ estados (sin contar el estado de rechazo).",
+    "correctAnswer": "n",
+    "explanation": "Cada no terminal corresponde a un estado. Se puede agregar un estado trampa extra para transiciones indefinidas."
+  },
+  {
+    "id": "u4_patch_14",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Aplicación del Lema de Bombeo",
+    "question": "Para demostrar que L = {aⁿbⁿ | n ≥ 0} no es regular con el Lema de Bombeo, si la constante de bombeo es p, ¿cuál cadena se elige?",
+    "options": [
+      "ap",
+      "apbp",
+      "a^p b^(p+1)",
+      "a^(p+1) b^p"
+    ],
+    "correctAnswer": "apbp",
+    "explanation": "Se elige w = aᵖbᵖ ∈ L con |w| ≥ p. Cualquier descomposición xyz con |xy| ≤ p hace que xy esté en la zona de a's, y bombar con i≠1 rompe el balance."
+  },
+  {
+    "id": "u4_patch_15",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Demostración de no-regularidad",
+    "question": "Si un lenguaje L no satisface el Lema de Bombeo, entonces L no es regular.",
+    "correctAnswer": "true",
+    "explanation": "El Lema de Bombeo es condición necesaria para regularidad. Si L no lo satisface, no puede ser regular."
+  },
+  {
+    "id": "u4_patch_16",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Aplicación del Lema de Bombeo",
+    "question": "En la demostración de no-regularidad, ¿quién elige la descomposición xyz de la cadena w?",
+    "options": [
+      "El demostrador",
+      "El adversario (la descomposición es arbitraria y debe funcionar para todas)",
+      "Ambos la eligen juntos",
+      "La descomposición siempre es x=λ"
+    ],
+    "correctAnswer": "El adversario (la descomposición es arbitraria y debe funcionar para todas)",
+    "explanation": "El demostrador elige w; el adversario elige xyz. El demostrador debe encontrar i tal que xyⁱz ∉ L para esa descomposición."
+  },
+  {
+    "id": "u4_patch_17",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Aplicación del Lema de Bombeo",
+    "question": "Para L = {w ∈ {a,b}* | w = wᴿ} (palíndromos), la cadena testigo típica es w = a^p ___ a^p",
+    "correctAnswer": "b",
+    "explanation": "w = aᵖbaᵖ es el palíndromo testigo clásico. Al bombear la parte de a's del inicio se rompe la simetría."
+  },
+  {
+    "id": "u4_patch_18",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Demostración de no-regularidad",
+    "question": "Si un lenguaje finito no satisface el Lema de Bombeo para alguna cadena, se puede concluir que no es regular.",
+    "correctAnswer": "false",
+    "explanation": "Todo lenguaje finito es regular. El Lema de Bombeo garantiza que lenguajes regulares INFINITOS pueden bombearse; lenguajes finitos pequeños pueden no cumplirlo trivialmente, pero el Lema se aplica con p > max longitud de cadena."
+  },
+  {
+    "id": "u4_patch_19",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Aplicación del Lema de Bombeo",
+    "question": "Sea L = {aⁿ | n es primo}. Al aplicar el Lema de Bombeo con constante p y cadena w=aᵐ (m primo, m≥p), ¿por qué bombear con i=0 no ayuda directamente?",
+    "options": [
+      "Porque y podría ser vacío",
+      "Porque aᵐ⁻|y| puede ser primo",
+      "Porque el Lema requiere i≥0",
+      "Porque i=0 siempre da λ"
+    ],
+    "correctAnswer": "Porque aᵐ⁻|y| puede ser primo",
+    "explanation": "Con i=0 obtenemos aᵐ⁻|y|. Este valor puede ser primo para algún m. Se elige i= m+1 (múltiplo) para garantizar no-primalidad."
+  }
+]

@@ -1,0 +1,2023 @@
+[
+  {
+    "id": "u8_fc1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles y reconocibles",
+    "question": "¿Cuál es la diferencia entre un lenguaje decidible y uno reconocible (Turing-reconocible)?",
+    "correctAnswer": "Un lenguaje L es decidible si existe una MT que siempre se detiene y acepta si w ∈ L, rechaza si w ∉ L. Un lenguaje es reconocible si existe una MT que acepta si w ∈ L, pero puede no detenerse (loop) si w ∉ L.",
+    "explanation": "Todo lenguaje decidible es también reconocible. La diferencia está en qué ocurre con las entradas que NO pertenecen al lenguaje: un decisor siempre rechaza; un reconocedor puede entrar en bucle infinito.",
+    "hint": "👽 Decidible = siempre para; reconocible = para si acepta, pero puede loopar si rechaza."
+  },
+  {
+    "id": "u8_t1",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Decidibilidad",
+    "question": "Todo lenguaje decidible también es Turing-reconocible.",
+    "correctAnswer": "true",
+    "explanation": "Si una MT siempre se detiene (decisor), también es un reconocedor: acepta cuando w ∈ L y rechaza (se detiene en estado de rechazo) cuando w ∉ L. Toda MT que decide también reconoce.",
+    "hint": "👽 Decidible implica reconocible. La contenencia inversa no se cumple."
+  },
+  {
+    "id": "u8_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Problema del paro",
+    "question": "El Problema del Paro (Halting Problem) es decidible.",
+    "correctAnswer": "false",
+    "explanation": "El Problema del Paro (HP = {⟨M,w⟩ : M es una MT que se detiene con entrada w}) es INDECIDIBLE. Turing demostró en 1936 que ninguna MT puede decidir si otra MT se detiene para una entrada dada. Es el ejemplo clásico de problema indecidible.",
+    "hint": "👽 El Problema del Paro es EL ejemplo clásico de indecidibilidad."
+  },
+  {
+    "id": "u8_t3",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "ATM",
+    "question": "El lenguaje A_TM = {⟨M,w⟩ : M es una MT que acepta w} es Turing-reconocible.",
+    "correctAnswer": "true",
+    "explanation": "A_TM es reconocible: la MT Universal simula M sobre w. Si M acepta, la MTU acepta. Si M rechaza o looea, la MTU rechaza o looea. Por tanto existe un reconocedor para A_TM (aunque no un decisor).",
+    "hint": "👽 La MT Universal reconoce A_TM: simula la MT dada y acepta si ella acepta."
+  },
+  {
+    "id": "u8_t4",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "ATM",
+    "question": "A_TM = {⟨M,w⟩ : M es una MT que acepta w} es decidible.",
+    "correctAnswer": "false",
+    "explanation": "A_TM es INDECIDIBLE. La prueba estándar es por diagonalización (similar al argumento de Cantor): suponer que existe un decisor D para A_TM y construir una MT H que contradice su propio comportamiento lleva a una contradicción.",
+    "hint": "👽 Si A_TM fuera decidible, podríamos decidir el Problema del Paro, que también es indecidible."
+  },
+  {
+    "id": "u8_fc2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Reducibilidad",
+    "question": "¿Qué significa que un lenguaje A sea reducible mediante mapeo a un lenguaje B (A ≤_m B)?",
+    "correctAnswer": "A ≤_m B significa que existe una función computable f: Σ* → Σ* tal que para todo w: w ∈ A ⟺ f(w) ∈ B. Si A ≤_m B y B es decidible, entonces A también es decidible. Si A ≤_m B y A es indecidible, entonces B también es indecidible.",
+    "explanation": "La reducción transforma instancias del problema A en instancias del problema B. Si podemos resolver B, podemos resolver A transformando su entrada primero con f.",
+    "hint": "👽 Reducir A a B significa: 'resolver B es suficiente para resolver A'."
+  },
+  {
+    "id": "u8_t5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Reducibilidad",
+    "question": "Si el problema A es reducible al problema B (A ≤_m B), ¿qué podemos concluir?",
+    "options": [
+      "A no es más difícil que B",
+      "B no es más difícil que A",
+      "A y B tienen la misma complejidad",
+      "Si A es indecidible, entonces B también podría ser decidible"
+    ],
+    "correctAnswer": "A no es más difícil que B",
+    "explanation": "Si A ≤_m B, entonces B es 'al menos tan difícil' como A. Resolver B nos permite resolver A. Por contraposición: si A es indecidible y A ≤_m B, entonces B también es indecidible.",
+    "hint": "👽 La reducción 'transfiere' la dificultad de A hacia B."
+  },
+  {
+    "id": "u8_t6",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Complejidad",
+    "question": "4n² = O(n).",
+    "correctAnswer": "false",
+    "explanation": "4n² = O(n²), no O(n). Para que f(n) = O(g(n)), debe existir c > 0 y n₀ tal que f(n) ≤ c·g(n) para todo n ≥ n₀. Pero 4n² ≤ c·n implicaría n ≤ c/4 para todo n, lo cual es imposible.",
+    "hint": "👽 O(n) representa crecimiento lineal; n² crece más rápido que cualquier función lineal."
+  },
+  {
+    "id": "u8_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Complejidad",
+    "question": "3n³ = O(n³).",
+    "correctAnswer": "true",
+    "explanation": "3n³ = O(n³) porque 3n³ ≤ 3·n³ para todo n ≥ 1 (tomando c = 3, n₀ = 1). La notación O ignora constantes multiplicativas.",
+    "hint": "👽 La notación O ignora constantes. 3n³ y n³ tienen el mismo orden de crecimiento."
+  },
+  {
+    "id": "u8_t8",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Complejidad",
+    "question": "2ⁿ = O(n²⁰).",
+    "correctAnswer": "false",
+    "explanation": "2ⁿ crece exponencialmente, mientras que n²⁰ crece polinomialmente. Para cualquier polinomio p(n), eventualmente 2ⁿ > p(n). Por tanto 2ⁿ ≠ O(n²⁰) para ningún exponente fijo.",
+    "hint": "👽 Exponencial siempre supera a cualquier polinomio para n suficientemente grande."
+  },
+  {
+    "id": "u8_fc3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Clases P y NP",
+    "question": "¿Cuáles son las definiciones de las clases P y NP?",
+    "correctAnswer": "P = clase de lenguajes decididos por una MT determinista en tiempo polinomial. NP = clase de lenguajes decididos por una MT no determinista en tiempo polinomial, equivalentemente, lenguajes con verificadores deterministas en tiempo polinomial.",
+    "explanation": "P ⊆ NP (todo lenguaje en P también está en NP). La pregunta P = NP es el mayor problema abierto en ciencias de la computación. La mayoría de los expertos cree que P ≠ NP.",
+    "hint": "👽 P: podemos ENCONTRAR la solución en tiempo polinomial. NP: podemos VERIFICAR una solución en tiempo polinomial."
+  },
+  {
+    "id": "u8_t9",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Clases P y NP",
+    "question": "NP es la clase de lenguajes con verificadores en tiempo polinomial.",
+    "correctAnswer": "true",
+    "explanation": "Una definición equivalente de NP: un lenguaje L ∈ NP si existe un verificador V que corre en tiempo polinomial tal que w ∈ L ⟺ existe un 'certificado' c con |c| polinomial tal que V acepta ⟨w,c⟩.",
+    "hint": "👽 En NP, verificar una solución (dada un 'testigo') es fácil (polinomial), aunque encontrarla puede ser difícil."
+  },
+  {
+    "id": "u8_t10",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Clases P y NP",
+    "question": "La mayoría de los científicos creen que P = NP.",
+    "correctAnswer": "false",
+    "explanation": "La gran mayoría de los investigadores cree que P ≠ NP, aunque no se ha demostrado. Si P = NP, muchos problemas actualmente intratables (criptografía, optimización, IA) se volverían eficientemente resolubles, lo que parece contraintuitivo.",
+    "hint": "👽 El consenso científico es P ≠ NP, aunque todavía no hay demostración formal."
+  },
+  {
+    "id": "u8_fc4",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "NP-completo",
+    "question": "¿Qué significa que un problema sea NP-completo?",
+    "correctAnswer": "Un lenguaje L es NP-completo si: (1) L ∈ NP, y (2) todo lenguaje en NP es reducible en tiempo polinomial a L (L es NP-difícil). Los problemas NP-completos son los 'más difíciles' dentro de NP.",
+    "explanation": "Si se encontrara un algoritmo polinomial para cualquier problema NP-completo, implicaría P = NP. El primer problema demostrado NP-completo fue SAT (problema de satisfacibilidad booleana, Teorema de Cook-Levin).",
+    "hint": "👽 NP-completo = en NP + tan difícil como cualquier problema de NP."
+  },
+  {
+    "id": "u8_t11",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "NP-completo y NP-difícil",
+    "question": "¿Cuál es la diferencia entre NP-completo y NP-difícil?",
+    "options": [
+      "No hay diferencia; son términos sinónimos",
+      "NP-difícil incluye problemas al menos tan difíciles como los de NP, sin necesariamente pertenecer a NP",
+      "NP-completo incluye todos los problemas irresolubles",
+      "NP-difícil solo se aplica a problemas de optimización"
+    ],
+    "correctAnswer": "NP-difícil incluye problemas al menos tan difíciles como los de NP, sin necesariamente pertenecer a NP",
+    "explanation": "NP-difícil (NP-hard): todo problema en NP se reduce polinomialmente a él, pero no necesariamente pertenece a NP (puede ser incluso más difícil). NP-completo = NP-difícil ∩ NP.",
+    "hint": "👽 Todo NP-completo es NP-difícil, pero no todo NP-difícil está en NP."
+  },
+  {
+    "id": "u8_p1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Verdadero o Falso sobre MT y Computabilidad",
+    "question": "Clasifica cada afirmación del problema 381 como Verdadera o Falsa.",
+    "categories": [
+      "Verdadera",
+      "Falsa"
+    ],
+    "items": [
+      {
+        "text": "El alfabeto de entrada Σ siempre contiene el símbolo blanco",
+        "category": "Falsa"
+      },
+      {
+        "text": "Las MTs pueden tener más de un estado de aceptación",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Las MTs deben tener exactamente un estado de rechazo",
+        "category": "Falsa"
+      },
+      {
+        "text": "No es necesario definir δ para toda combinación estado-símbolo",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Un APD puede calcular cosas que una MT no puede",
+        "category": "Falsa"
+      },
+      {
+        "text": "Todos los lenguajes son reconocibles por una MT",
+        "category": "Falsa"
+      }
+    ],
+    "correctAnswer": "El alfabeto de entrada Σ siempre contiene el símbolo blanco:Falsa,Las MTs pueden tener más de un estado de aceptación:Verdadera,Las MTs deben tener exactamente un estado de rechazo:Falsa,No es necesario definir δ para toda combinación estado-símbolo:Verdadera,Un APD puede calcular cosas que una MT no puede:Falsa,Todos los lenguajes son reconocibles por una MT:Falsa",
+    "explanation": "El blanco está en Γ\\Σ. Los estados de aceptación y rechazo pueden ser 0, 1 o más. δ puede ser parcial (no definida = rechazo implícito). Las MTs son más poderosas que los APDs. No todos los lenguajes son reconocibles (hay más lenguajes que MTs posibles).",
+    "hint": "👽 Repasa la definición formal y las propiedades básicas de las Máquinas de Turing."
+  },
+  {
+    "id": "u8_t12",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Decidibilidad",
+    "question": "El lenguaje A_DFA = {⟨B,w⟩ : B es un DFA que acepta la cadena w} es decidible.",
+    "correctAnswer": "true",
+    "explanation": "A_DFA es decidible: dada la descripción de un DFA B y una cadena w, la MT simula B procesando w símbolo a símbolo. Como B siempre se detiene en algún estado, la simulación también termina. Se acepta si B termina en estado de aceptación.",
+    "hint": "👽 Simular un DFA es sencillo: siempre termina porque el DFA siempre termina."
+  },
+  {
+    "id": "u8_t13",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Decidibilidad",
+    "question": "Los APDs deterministas y no deterministas tienen el mismo poder expresivo.",
+    "correctAnswer": "false",
+    "explanation": "A diferencia de los AFDs y AFNs, los APDs deterministas son ESTRICTAMENTE menos poderosos que los no deterministas. Hay lenguajes LIC (como los palíndromos sobre {a,b}) que requieren APDN y no pueden ser reconocidos por un APDD.",
+    "hint": "👽 En autómatas con pila, el no determinismo agrega poder real. ¡Diferente a los AFDs!"
+  },
+  {
+    "id": "u8_p2",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "hard",
+    "topic": "Propiedades de decidibilidad",
+    "question": "¿Cuáles de los siguientes lenguajes son DECIDIBLES?",
+    "options": [
+      "A_DFA = {⟨B,w⟩ : B es un DFA que acepta w}",
+      "A_TM = {⟨M,w⟩ : M es una MT que acepta w}",
+      "E_DFA = {⟨A⟩ : A es un DFA con L(A) = ∅}",
+      "EQ_TM = {⟨M₁,M₂⟩ : L(M₁) = L(M₂)}",
+      "EQ_DFA = {⟨A,B⟩ : A y B son DFAs con L(A) = L(B)}",
+      "HALT = {⟨M,w⟩ : M se detiene con entrada w}"
+    ],
+    "correctAnswer": "A_DFA = {⟨B,w⟩ : B es un DFA que acepta w},E_DFA = {⟨A⟩ : A es un DFA con L(A) = ∅},EQ_DFA = {⟨A,B⟩ : A y B son DFAs con L(A) = L(B)}",
+    "explanation": "A_DFA, E_DFA y EQ_DFA son decidibles porque los DFAs siempre terminan y sus propiedades son verificables algorítmicamente. A_TM, EQ_TM y HALT son indecidibles.",
+    "hint": "👽 Los problemas sobre DFAs son generalmente decidibles; los problemas sobre MTs generalmente no."
+  },
+  {
+    "id": "u8_p3",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Prueba de indecidibilidad de A_TM",
+    "question": "Ordena los pasos de la demostración de que A_TM es indecidible.",
+    "dragItems": [
+      "Suponer que existe una MT H que decide A_TM: H acepta ⟨M,w⟩ si M acepta w; rechaza si M no acepta w.",
+      "Construir la MT D: con entrada ⟨M⟩, ejecuta H sobre ⟨M,⟨M⟩⟩. Si H acepta, D rechaza; si H rechaza, D acepta.",
+      "Ejecutar D sobre su propia descripción: D(⟨D⟩).",
+      "Si D acepta ⟨D⟩: por definición de D, H rechazó ⟨D,⟨D⟩⟩, lo que significa que D no acepta ⟨D⟩. Contradicción.",
+      "Si D rechaza ⟨D⟩: por definición de D, H aceptó ⟨D,⟨D⟩⟩, lo que significa que D acepta ⟨D⟩. Contradicción.",
+      "La contradicción en ambos casos prueba que H no puede existir: A_TM es indecidible. □"
+    ],
+    "correctAnswer": "0,1,2,3,4,5",
+    "explanation": "Esta es la prueba por diagonalización de Turing. La clave es la auto-referencia: D se aplica a su propia descripción, creando una paradoja lógica que demuestra que el supuesto decisor H no puede existir.",
+    "hint": "👽 La prueba sigue el patrón: suponer decisor → construir MT contradictoria → contradicción → indecidible."
+  },
+  {
+    "id": "u8_fc5",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Lenguaje co-reconocible",
+    "question": "¿Qué es un lenguaje co-Turing-reconocible?",
+    "correctAnswer": "Un lenguaje L es co-Turing-reconocible si su complemento L̄ = Σ* \\ L es Turing-reconocible. Equivalentemente, existe una MT que rechaza si w ∉ L, pero puede no detenerse si w ∈ L.",
+    "explanation": "Un lenguaje es decidible si y solo si es tanto Turing-reconocible como co-Turing-reconocible. A_TM es Turing-reconocible pero no co-Turing-reconocible, por lo que no es decidible.",
+    "hint": "👽 Si L y L̄ son ambos reconocibles, entonces L es decidible: corre ambos reconocedores en paralelo."
+  },
+  {
+    "id": "u8_t14",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Función de transición",
+    "question": "Para una MT, ¿cuál es el dominio y rango de la función de transición δ?",
+    "options": [
+      "δ: Q × Γ → Q × Γ × {L, R}",
+      "δ: Q × Σ → Q × Σ × {L, R}",
+      "δ: Q × Γ → P(Q × Γ × {L, R}) para MT determinista",
+      "δ: Q × Σ → Q"
+    ],
+    "correctAnswer": "δ: Q × Γ → Q × Γ × {L, R}",
+    "explanation": "La función de transición de una MT determinista es δ: Q × Γ → Q × Γ × {L,R}. Lee el estado actual y el símbolo en la cinta (de Γ, no de Σ, pues puede leer blancos), y produce el nuevo estado, el símbolo a escribir y la dirección de movimiento.",
+    "hint": "👽 La MT lee y escribe en la cinta (alfabeto Γ), no solo en la entrada (Σ)."
+  },
+  {
+    "id": "u8_fc6",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles",
+    "question": "¿Qué es un lenguaje 'decidible' (o recursivo)?",
+    "correctAnswer": "L es decidible si existe una MT M (llamada 'decididor') que siempre se detiene y acepta w ∈ L y rechaza w ∉ L. La clave es que M NUNCA entra en bucle: siempre da una respuesta en tiempo finito.",
+    "explanation": "Los lenguajes decidibles incluyen todos los regulares, todos los LIC, y muchos más. Son los lenguajes 'computables' en el sentido más fuerte.",
+    "hint": "👾 Decidible = siempre para (sí o no). Reconocible = puede hacer bucle."
+  },
+  {
+    "id": "u8_fc7",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Problema de la parada",
+    "question": "¿Qué es el Problema de la Parada (Halting Problem) y por qué es famoso?",
+    "correctAnswer": "HALT_TM = {⟨M, w⟩ | M es una MT que se detiene sobre la entrada w}. Es el problema más famoso de la teoría de computabilidad: demostrar que no existe una MT que siempre decida si otra MT se detiene o no. La prueba usa diagonalización (Turing, 1936).",
+    "explanation": "El Problema de la Parada demuestra que hay límites fundamentales a lo que los computadores pueden calcular. Es la base de muchos resultados de indecidibilidad.",
+    "hint": "👾 Halting Problem: ¿para esta MT sobre esta entrada? Indecidible."
+  },
+  {
+    "id": "u8_fc8",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Diagonalización",
+    "question": "¿Cómo prueba la diagonalización que A_TM = {⟨M,w⟩ | M acepta w} es indecidible?",
+    "correctAnswer": "Suponer que existe un decididor H para A_TM. Construir D que sobre ⟨M⟩: ejecuta H(⟨M,⟨M⟩⟩) y hace lo opuesto. Si H acepta (M acepta ⟨M⟩): D rechaza. Si H rechaza: D acepta. Pregunta: ¿qué hace D(⟨D⟩)? Contradicción: D acepta ⟨D⟩ ↔ D rechaza ⟨D⟩. Por tanto H no puede existir.",
+    "explanation": "La diagonalización es elegante: construye una máquina que contradice su propia descripción, similar a la paradoja del mentiroso.",
+    "hint": "👾 Diagonalización: 'esta máquina hace lo contrario de lo que diría el decididor sobre sí misma'."
+  },
+  {
+    "id": "u8_fc9",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Clase NP",
+    "question": "¿Cuáles son las dos definiciones equivalentes de la clase NP?",
+    "correctAnswer": "1) NP = lenguajes decidibles en tiempo polinomial por una MT NO DETERMINISTA. 2) NP = lenguajes VERIFICABLES en tiempo polinomial: existe un verificador V tal que w ∈ L ↔ ∃ certificado c con V(w,c) que acepta en tiempo polinomial en |w|.",
+    "explanation": "La equivalencia entre estas dos definiciones se demuestra simulando la MTND con el verificador: el 'certificado' es el camino de aceptación no determinista.",
+    "hint": "👾 NP: verificable en tiempo poli (no necesariamente resoluble en tiempo poli)."
+  },
+  {
+    "id": "u8_t23",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles",
+    "question": "Todo lenguaje regular es decidible.",
+    "correctAnswer": "true",
+    "explanation": "Todo lenguaje regular es reconocido por un AFD que SIEMPRE se detiene (después de leer toda la entrada). Por tanto, es decidible. Regulares ⊂ LIC ⊂ Decidibles ⊂ T-Reconocibles.",
+    "hint": "👾 AFD siempre para → todos los lenguajes regulares son decidibles."
+  },
+  {
+    "id": "u8_t24",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Turing-reconocibles",
+    "question": "Todo lenguaje decidible es también Turing-reconocible.",
+    "correctAnswer": "true",
+    "explanation": "Sí. Si L es decidible, existe un decididor M. M acepta todas las cadenas de L (y rechaza las de ∉L, sin hacer bucle). En particular, M es un reconocedor (posiblemente sin bucles). Por tanto L es T-reconocible.",
+    "hint": "👾 Decidible ⊂ T-Reconocible. Todo decididor es también reconocedor."
+  },
+  {
+    "id": "u8_t25",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Indecidibilidad",
+    "question": "Si L es T-reconocible, entonces L̄ (el complemento) también es T-reconocible.",
+    "correctAnswer": "false",
+    "explanation": "FALSO. Ejemplo: A_TM es T-reconocible pero su complemento Ā_TM no lo es. Un lenguaje L es decidible si y SOLO SI tanto L como L̄ son T-reconocibles.",
+    "hint": "👾 T-Reconocible no es cerrado bajo complemento. Si L y L̄ son T-reconocibles → L decidible."
+  },
+  {
+    "id": "u8_t26",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Problema de la parada",
+    "question": "El Problema de la Parada es Turing-reconocible.",
+    "correctAnswer": "true",
+    "explanation": "HALT_TM = {⟨M,w⟩ | M para sobre w} ES T-reconocible: simular M sobre w; si M acepta → aceptar; si M rechaza → aceptar (ambos son casos de 'para'). Pero si M hace bucle, la simulación también hace bucle. Por eso HALT_TM es T-reconocible pero no decidible.",
+    "hint": "👾 Halting Problem: T-reconocible (simulamos y vemos si para) pero no decidible."
+  },
+  {
+    "id": "u8_t27",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Reducciones computacionales",
+    "question": "Si A ≤_m B (A se reduce a B) y A es indecidible, entonces B también es indecidible.",
+    "correctAnswer": "true",
+    "explanation": "Si existiera un decididor para B, podríamos usarlo para decidir A: dado w, calcular f(w) y ejecutar el decididor de B sobre f(w). Como A es indecidible, tal decididor para B no puede existir. La contrapositiva: si A≤_m B y A indecidible → B indecidible.",
+    "hint": "👾 Reducción: si A≤_m B y A es difícil → B es al menos tan difícil."
+  },
+  {
+    "id": "u8_t28",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Clase P",
+    "question": "Todo lenguaje regular pertenece a la clase P (tiempo polinomial).",
+    "correctAnswer": "true",
+    "explanation": "Los lenguajes regulares son reconocidos por AFDs en tiempo O(n) (lineal). O(n) es polinomial, así que todos los lenguajes regulares ∈ P. Incluso más: están en DTIME(n) ⊆ P.",
+    "hint": "👾 AFD recorre la entrada una sola vez → O(n) → P."
+  },
+  {
+    "id": "u8_t29",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "Si se encontrara un algoritmo polinomial para cualquier problema NP-completo, entonces P = NP.",
+    "correctAnswer": "true",
+    "explanation": "Los problemas NP-completos son los 'más difíciles' de NP: todo problema en NP se reduce a ellos en tiempo polinomial. Si se resuelve uno en tiempo polinomial, la reducción permite resolver todos los problemas de NP en tiempo polinomial, dando P=NP.",
+    "hint": "👾 NP-completo = 'el más difícil de NP'. Un algoritmo poli para uno → P=NP."
+  },
+  {
+    "id": "u8_t30",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "co-Turing-reconocible",
+    "question": "Un lenguaje L es decidible si y solo si tanto L como su complemento L̄ son Turing-reconocibles.",
+    "correctAnswer": "true",
+    "explanation": "Teorema fundamental: L decidible ↔ L T-reconocible Y L̄ T-reconocible. Prueba (←): si M₁ reconoce L y M₂ reconoce L̄, ejecutarlos en paralelo. Alguno parará: si M₁ para primero → aceptar; si M₂ para primero → rechazar.",
+    "hint": "👾 Decidible = T-reconocible ∩ co-T-reconocible."
+  },
+  {
+    "id": "u8_mc1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles",
+    "question": "¿Cuál de los siguientes lenguajes NO es decidible?",
+    "options": [
+      "A_TM = {⟨M,w⟩ | M es una MT que acepta w}",
+      "{⟨G,w⟩ | G es una GIC y w ∈ L(G)}",
+      "{⟨A⟩ | A es un AFD que acepta λ}",
+      "{w ∈ {0,1}* | w tiene longitud par}"
+    ],
+    "correctAnswer": "A_TM = {⟨M,w⟩ | M es una MT que acepta w}",
+    "explanation": "A_TM es el lenguaje de aceptación universal: indecidible por el argumento de diagonalización. Los otros tres son decidibles: reconocimiento de GIC (APD), verificar si un AFD acepta λ, y verificar paridad.",
+    "hint": "👾 A_TM es el lenguaje indecidible más famoso."
+  },
+  {
+    "id": "u8_mc2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Problema de la parada",
+    "question": "¿Qué técnica usó Turing en 1936 para demostrar que el Problema de la Parada es indecidible?",
+    "options": [
+      "Diagonalización: construir una MT que contradice su propia descripción",
+      "Inducción matemática sobre el número de estados",
+      "El principio del palomar aplicado a las transiciones",
+      "Demostración constructiva exhibiendo un algoritmo"
+    ],
+    "correctAnswer": "Diagonalización: construir una MT que contradice su propia descripción",
+    "explanation": "Turing usó la diagonalización de Cantor: construyó una MT D que hace lo contrario de lo que predicaría el hipotético decididor H(⟨M,⟨M⟩⟩). Preguntar qué hace D(⟨D⟩) produce una contradicción.",
+    "hint": "👾 Diagonalización = la máquina 'se miente a sí misma'."
+  },
+  {
+    "id": "u8_mc3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Clase P",
+    "question": "¿Cuál de los siguientes algoritmos NO está en P?",
+    "options": [
+      "Búsqueda exhaustiva en 2ⁿ posibilidades",
+      "Ordenamiento por mezcla (merge sort): O(n log n)",
+      "Búsqueda binaria: O(log n)",
+      "Algoritmo CYK para parsing de GIC: O(n³)"
+    ],
+    "correctAnswer": "Búsqueda exhaustiva en 2ⁿ posibilidades",
+    "explanation": "2ⁿ es exponencial, NO polinomial. Los otros tres son polinomiales: O(n log n), O(log n), O(n³) son todos polinomios en n.",
+    "hint": "👾 P = tiempo polinomial nᵏ para algún k. 2ⁿ es exponencial ≠ polinomial."
+  },
+  {
+    "id": "u8_mc4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "¿Qué establece el Teorema de Cook (1971)?",
+    "options": [
+      "SAT (satisfacibilidad booleana) es NP-completo",
+      "P = NP para todos los lenguajes regulares",
+      "Todo problema en NP puede resolverse en tiempo O(n³)",
+      "El Problema de la Parada está en NP"
+    ],
+    "correctAnswer": "SAT (satisfacibilidad booleana) es NP-completo",
+    "explanation": "El Teorema de Cook-Levin (1971) fue el primero en demostrar que un problema específico (SAT) es NP-completo. Todo lo demás en NP se puede reducir a SAT en tiempo polinomial.",
+    "hint": "👾 Cook (1971): SAT es el primer NP-completo demostrado formalmente."
+  },
+  {
+    "id": "u8_mc5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Reducciones computacionales",
+    "question": "Si A ≤_m B y B es decidible, ¿qué podemos concluir sobre A?",
+    "options": [
+      "A también es decidible",
+      "A es indecidible",
+      "A es T-reconocible pero no decidible",
+      "Nada, la reducción no da información sobre A"
+    ],
+    "correctAnswer": "A también es decidible",
+    "explanation": "Si existe una reducción A ≤_m B (f computable tal que w∈A ↔ f(w)∈B) y B es decidible, entonces A también es decidible: para decidir w∈A, calculamos f(w) y ejecutamos el decididor de B sobre f(w).",
+    "hint": "👾 A≤_m B: B fácil → A fácil. B difícil → A difícil (o igual de difícil)."
+  },
+  {
+    "id": "u8_mc6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Jerarquía de lenguajes",
+    "question": "¿Cuál es el orden correcto de la jerarquía de Chomsky (de menor a mayor poder)?",
+    "options": [
+      "Regulares ⊂ LIC ⊂ Decidibles ⊂ T-Reconocibles",
+      "T-Reconocibles ⊂ Decidibles ⊂ LIC ⊂ Regulares",
+      "LIC ⊂ Regulares ⊂ T-Reconocibles ⊂ Decidibles",
+      "Decidibles ⊂ T-Reconocibles ⊂ LIC ⊂ Regulares"
+    ],
+    "correctAnswer": "Regulares ⊂ LIC ⊂ Decidibles ⊂ T-Reconocibles",
+    "explanation": "La jerarquía correcta es: Regulares ⊂ LIC ⊂ Sensibles al Contexto ⊂ Decidibles ⊂ T-Reconocibles. Todos son inclusiones estrictas: cada clase contiene ejemplos que no pertenecen a la clase inferior.",
+    "hint": "👾 De más simple a más poderoso: Regular → LIC → Decidible → T-Reconocible."
+  },
+  {
+    "id": "u8_ms1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Lenguajes decidibles",
+    "question": "¿Cuáles de los siguientes problemas son DECIDIBLES? (Selecciona todos los correctos)",
+    "options": [
+      "{⟨A⟩ | A es un AFD y L(A) = ∅}",
+      "A_TM = {⟨M,w⟩ | M acepta w}",
+      "{⟨G,w⟩ | G es GIC y w ∈ L(G)}",
+      "HALT_TM = {⟨M,w⟩ | M para sobre w}",
+      "{⟨A,B⟩ | A,B AFDs con L(A)=L(B)}",
+      "{w ∈ {0,1}* | w tiene el mismo número de 0s que de 1s}"
+    ],
+    "correctAnswer": "{⟨A⟩ | A es un AFD y L(A) = ∅},{⟨G,w⟩ | G es GIC y w ∈ L(G)},{⟨A,B⟩ | A,B AFDs con L(A)=L(B)},{w ∈ {0,1}* | w tiene el mismo número de 0s que de 1s}",
+    "explanation": "Son decidibles: vacuidad de AFD, pertenencia a GIC, equivalencia de AFDs, y el lenguaje {0ⁿ1ⁿ} (decidible por MT). A_TM y HALT_TM son indecidibles.",
+    "hint": "👾 Decidibles: problemas sobre AFDs/GICs bien definidos. Indecidibles: preguntas sobre MTs generales."
+  },
+  {
+    "id": "u8_ms2",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "¿Cuáles de los siguientes son problemas NP-completos clásicos? (Selecciona todos)",
+    "options": [
+      "SAT (satisfacibilidad booleana)",
+      "3-SAT",
+      "Coloreado de grafos con 3 colores",
+      "Ordenamiento (sorting)",
+      "Problema del viajante (TSP)",
+      "Búsqueda en lista no ordenada"
+    ],
+    "correctAnswer": "SAT (satisfacibilidad booleana),3-SAT,Coloreado de grafos con 3 colores,Problema del viajante (TSP)",
+    "explanation": "SAT, 3-SAT, coloreado y TSP son NP-completos clásicos. Ordenamiento es O(n log n) ∈ P. Búsqueda es O(n) ∈ P.",
+    "hint": "👾 NP-completos: SAT, 3-SAT, k-Color, TSP, Clique, Mochila, etc."
+  },
+  {
+    "id": "u8_mp1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Jerarquía de lenguajes",
+    "question": "Relaciona cada clase de lenguaje con el modelo computacional que la define.",
+    "pairs": {
+      "Lenguajes Regulares": "AFD / AFN / Expresiones Regulares",
+      "Lenguajes Independientes del Contexto": "APD / GIC",
+      "Lenguajes Decidibles": "MT que siempre para (decididor)",
+      "Lenguajes T-Reconocibles": "MT (puede hacer bucle en rechazo)"
+    },
+    "correctAnswer": "",
+    "explanation": "Cada clase de lenguaje tiene su modelo computacional característico en la Jerarquía de Chomsky.",
+    "hint": "👾 Regular↔AFD, LIC↔APD, Decidible↔MT que para, T-Reconocible↔MT."
+  },
+  {
+    "id": "u8_mp2",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "hard",
+    "topic": "Problema de la parada",
+    "question": "Relaciona cada problema con su clasificación de decidibilidad.",
+    "pairs": {
+      "A_TM = {⟨M,w⟩ | M acepta w}": "T-Reconocible, NO decidible",
+      "{⟨A⟩ | A es AFD y L(A) ≠ ∅}": "Decidible",
+      "Ā_TM (complemento de A_TM)": "NO T-Reconocible",
+      "EQ_TM = {⟨M₁,M₂⟩ | L(M₁)=L(M₂)}": "NO T-Reconocible"
+    },
+    "correctAnswer": "",
+    "explanation": "A_TM es T-reconocible: se simula M y si acepta, aceptamos. Vacuidad de AFD es decidible. Ā_TM y EQ_TM ni siquiera son T-reconocibles.",
+    "hint": "👾 A_TM: T-rec pero no dec. Su complemento y EQ_TM: ni T-reconocibles."
+  },
+  {
+    "id": "u8_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Clasificación de lenguajes",
+    "question": "Un lenguaje L es ______ si existe una MT que acepta todas las cadenas de L y puede rechazar o hacer bucle para las cadenas fuera de L.",
+    "correctAnswer": "Turing-reconocible",
+    "alternativeAnswers": [
+      "T-reconocible",
+      "recursivamente enumerable",
+      "reconocible"
+    ],
+    "explanation": "Un lenguaje T-reconocible (o recursivamente enumerable) tiene un reconocedor (no necesariamente decididor): acepta L, pero no garantiza parar sobre cadenas ∉L.",
+    "hint": "👾 T-reconocible = reconocedor existe. Decidible = decididor existe (siempre para)."
+  },
+  {
+    "id": "u8_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Decidibilidad",
+    "question": "El lenguaje {⟨G⟩ | G es una GIC y L(G) = ∅} es ______ (decidible/indecidible).",
+    "correctAnswer": "decidible",
+    "explanation": "Verificar si una GIC genera el lenguaje vacío es DECIDIBLE. Se puede convertir G a FNC y verificar si el símbolo inicial S genera alguna cadena. Algoritmo: si ningún no-terminal es 'productivo' desde S, L(G)=∅.",
+    "hint": "👾 Vacuidad de GIC = decidible. (Vacuidad de MT = indecidible.)"
+  },
+  {
+    "id": "u8_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Demostración de indecidibilidad",
+    "question": "Para demostrar que HALT_TM es indecidible, se reduce ______ a HALT_TM.",
+    "correctAnswer": "A_TM",
+    "alternativeAnswers": [
+      "el problema de aceptación",
+      "ATM"
+    ],
+    "explanation": "Si hubiera un decididor H para HALT_TM, podríamos construir un decididor para A_TM: ejecutar H(⟨M,w⟩); si M para, simular M; si acepta, aceptar. Como A_TM es indecidible, H no puede existir.",
+    "hint": "👾 A_TM ≤_m HALT_TM: resolver Halting implicaría resolver aceptación."
+  },
+  {
+    "id": "u8_ds1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Clasificación de lenguajes",
+    "question": "Ordena los siguientes conjuntos de lenguajes de MENOR a MAYOR (en términos de inclusión).",
+    "dragItems": [
+      "Lenguajes Regulares",
+      "Lenguajes Independientes del Contexto",
+      "Lenguajes Decidibles",
+      "Lenguajes Turing-Reconocibles",
+      "Todos los lenguajes (incluyendo no computables)"
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La jerarquía es: Regulares ⊂ LIC ⊂ Decidibles ⊂ T-Reconocibles ⊂ Todos. Cada inclusión es estricta: hay ejemplos en cada clase que no están en la inferior.",
+    "hint": "👾 La jerarquía de Chomsky extendida: de más simple a más general."
+  },
+  {
+    "id": "u8_ds2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Demostración de indecidibilidad",
+    "question": "Ordena los pasos de la demostración por diagonalización de que A_TM es indecidible.",
+    "dragItems": [
+      "Suponer que existe un decididor H para A_TM: H acepta ⟨M,w⟩ ↔ M acepta w.",
+      "Construir D: sobre entrada ⟨M⟩, ejecutar H(⟨M,⟨M⟩⟩) y hacer lo contrario.",
+      "Considerar D(⟨D⟩): si H(⟨D,⟨D⟩⟩) acepta, D rechaza. Si H rechaza, D acepta.",
+      "Contradicción: D acepta ⟨D⟩ ↔ D rechaza ⟨D⟩.",
+      "Conclusión: H no puede existir → A_TM es indecidible."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La diagonalización construye D que 'miente' sobre sí misma, produciendo una contradicción lógica.",
+    "hint": "👾 El flujo: suponer decididor → construir D que hace lo opuesto → D(D) = contradicción."
+  },
+  {
+    "id": "u8_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Verificación en NP",
+    "question": "Clasifica cada problema según su clase de complejidad conocida.",
+    "categories": [
+      "En P",
+      "En NP (posiblemente no en P)",
+      "Fuera de NP (indecidible o peor)"
+    ],
+    "items": [
+      {
+        "text": "Ordenamiento de n números",
+        "category": "En P"
+      },
+      {
+        "text": "SAT (satisfacibilidad booleana)",
+        "category": "En NP (posiblemente no en P)"
+      },
+      {
+        "text": "A_TM (aceptación universal)",
+        "category": "Fuera de NP (indecidible o peor)"
+      },
+      {
+        "text": "Camino mínimo en grafo (Dijkstra)",
+        "category": "En P"
+      },
+      {
+        "text": "Coloreado de grafos con k colores (k≥3)",
+        "category": "En NP (posiblemente no en P)"
+      },
+      {
+        "text": "HALT_TM (parada de MT)",
+        "category": "Fuera de NP (indecidible o peor)"
+      }
+    ],
+    "correctAnswer": "Ordenamiento de n números:En P,SAT (satisfacibilidad booleana):En NP (posiblemente no en P),A_TM (aceptación universal):Fuera de NP (indecidible o peor),Camino mínimo en grafo (Dijkstra):En P,Coloreado de grafos con k colores (k≥3):En NP (posiblemente no en P),HALT_TM (parada de MT):Fuera de NP (indecidible o peor)",
+    "explanation": "P⊆NP⊆Decidibles. Los problemas indecidibles están completamente fuera de NP (NP requiere decidibilidad en tiempo polinomial).",
+    "hint": "👾 P⊆NP. Indecidibles están fuera de ambos."
+  },
+  {
+    "id": "u8_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Reducción mapping",
+    "question": "Clasifica cada afirmación sobre reducciones como CORRECTA o INCORRECTA.",
+    "categories": [
+      "Correcta",
+      "Incorrecta"
+    ],
+    "items": [
+      {
+        "text": "Si A≤_m B y B decidible → A decidible",
+        "category": "Correcta"
+      },
+      {
+        "text": "Si A≤_m B y A indecidible → B indecidible",
+        "category": "Correcta"
+      },
+      {
+        "text": "Si A≤_m B y B T-reconocible → A T-reconocible",
+        "category": "Correcta"
+      },
+      {
+        "text": "Si A≤_m B y A decidible → B decidible",
+        "category": "Incorrecta"
+      },
+      {
+        "text": "Si A≤_m B y B indecidible → A indecidible",
+        "category": "Incorrecta"
+      },
+      {
+        "text": "A≤_m B significa que B es 'al menos tan difícil' como A",
+        "category": "Correcta"
+      }
+    ],
+    "correctAnswer": "Si A≤_m B y B decidible → A decidible:Correcta,Si A≤_m B y A indecidible → B indecidible:Correcta,Si A≤_m B y B T-reconocible → A T-reconocible:Correcta,Si A≤_m B y A decidible → B decidible:Incorrecta,Si A≤_m B y B indecidible → A indecidible:Incorrecta,A≤_m B significa que B es 'al menos tan difícil' como A:Correcta",
+    "explanation": "A≤_m B dice: 'si puedo resolver B, puedo resolver A'. Por tanto: B fácil → A fácil; A difícil → B difícil. Pero A fácil no dice nada sobre B, y B difícil no dice nada sobre A.",
+    "hint": "👾 La reducción transmite facilidad hacia A y dificultad hacia B."
+  },
+  {
+    "id": "u8_seq1",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Decidibilidad",
+    "question": "Para decidir si el AFD A acepta λ, ¿cuál es el procedimiento?",
+    "steps": [
+      {
+        "label": "Paso 1",
+        "value": "Examinar el estado inicial q₀ del AFD A"
+      },
+      {
+        "label": "Paso 2",
+        "value": "Verificar si q₀ ∈ F (conjunto de estados de aceptación)"
+      },
+      {
+        "label": "Si q₀ ∈ F",
+        "value": "λ ∈ L(A): ACEPTA ⟨A⟩"
+      },
+      {
+        "label": "Si q₀ ∉ F",
+        "value": "λ ∉ L(A): RECHAZA ⟨A⟩"
+      }
+    ],
+    "correctAnswer": "Verificar si q₀ ∈ F",
+    "explanation": "El AFD acepta λ si y solo si q₀ ∈ F, porque δ̂(q₀,λ)=q₀. El procedimiento es inmediato: solo hay que ver si el estado inicial está en F.",
+    "hint": "👾 λ aceptada ↔ q₀ ∈ F. No se necesita ejecutar el AFD."
+  },
+  {
+    "id": "u8_seq2",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Reducción desde A_TM",
+    "question": "Para demostrar que HALT_TM es indecidible reduciendo A_TM ≤_m HALT_TM.",
+    "steps": [
+      {
+        "label": "Suponer decididor H para HALT_TM",
+        "value": "H(⟨M,w⟩) acepta si M para sobre w"
+      },
+      {
+        "label": "Construir decididor D' para A_TM",
+        "value": "D'(⟨M,w⟩): ejecutar H(⟨M,w⟩)"
+      },
+      {
+        "label": "Si H rechaza",
+        "value": "M hace bucle sobre w → rechazar"
+      },
+      {
+        "label": "Si H acepta",
+        "value": "Simular M sobre w. Si acepta → aceptar, si rechaza → rechazar"
+      },
+      {
+        "label": "Conclusión",
+        "value": "D' decide A_TM → contradicción → H no existe"
+      }
+    ],
+    "correctAnswer": "HALT_TM indecidible",
+    "explanation": "Si HALT_TM fuera decidible, podríamos decidir A_TM: sabemos si para (HALT), y si para podemos simular y ver si acepta. Como A_TM es indecidible, HALT_TM también lo es.",
+    "hint": "👾 A_TM ≤_m HALT_TM: resolver parada implica poder resolver aceptación."
+  },
+  {
+    "id": "u8_p4",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Clase P",
+    "question": "El algoritmo CYK para determinar si w ∈ L(G) (G en FNC) tiene complejidad O(n______|G|).",
+    "correctAnswer": "³",
+    "alternativeAnswers": [
+      "3",
+      "cúbico",
+      "n^3"
+    ],
+    "explanation": "El algoritmo CYK (Cocke-Younger-Kasami) tiene complejidad O(n³·|G|) donde n=|w| y |G| es el tamaño de la gramática. Es polinomial en n, lo que hace que todos los LIC estén en P.",
+    "hint": "👾 CYK: O(n³). Parsing cúbico para cualquier GIC en FNC."
+  },
+  {
+    "id": "u8_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Problema P vs NP",
+    "question": "El problema 'P vs NP' es uno de los ______ 'Problemas del Milenio' del Clay Mathematics Institute.",
+    "correctAnswer": "7",
+    "alternativeAnswers": [
+      "siete"
+    ],
+    "explanation": "El Clay Mathematics Institute anunció en 2000 los '7 Problemas del Milenio', cada uno con premio de 1 millón de dólares. P vs NP es uno de ellos y permanece sin resolver.",
+    "hint": "👾 7 Problemas del Milenio. P vs NP es el más importante para la computación."
+  },
+  {
+    "id": "u8_t31",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Clase P",
+    "question": "La clase P es cerrada bajo complemento: si L ∈ P, entonces L̄ ∈ P.",
+    "correctAnswer": "true",
+    "explanation": "Si M decide L en tiempo polinomial, podemos construir M' que decide L̄: M' simula M y al final invierte la respuesta (acepta si M rechaza, rechaza si M acepta). M' tiene el mismo tiempo de cómputo que M. Por tanto L̄ ∈ P.",
+    "hint": "👾 P es cerrado bajo complemento (a diferencia de NP, que probablemente no lo es)."
+  },
+  {
+    "id": "u8_t32",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles",
+    "question": "El lenguaje {⟨A,B⟩ | A y B son AFDs y L(A) = L(B)} es decidible.",
+    "correctAnswer": "true",
+    "explanation": "La igualdad de AFDs es decidible: L(A)=L(B) ↔ L(A)△L(B) = ∅ (diferencia simétrica es vacía). La diferencia simétrica de dos lenguajes regulares es regular y la vacuidad es decidible.",
+    "hint": "👾 Igualdad de AFDs = vacuidad de la diferencia simétrica. Todo decidible."
+  },
+  {
+    "id": "u8_mc7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Clase P",
+    "question": "¿Cuál de los siguientes algoritmos está en P (tiempo polinomial)?",
+    "options": [
+      "Verificar si un número n es primo (test AKS: O(log⁶n))",
+      "Factorizar un número n en factores primos",
+      "Resolver SAT (satisfacibilidad booleana)",
+      "Encontrar el recorrido más corto que visita todas las ciudades (TSP exacto)"
+    ],
+    "correctAnswer": "Verificar si un número n es primo (test AKS: O(log⁶n))",
+    "explanation": "El test de primalidad AKS (2002) es el primero polinomial en el TAMAÑO de la entrada (número de bits de n). Factorización, SAT, y TSP exacto no se conocen algoritmos polinomiales.",
+    "hint": "👾 Primalidad ∈ P (AKS 2002). Factorización puede no estar en P."
+  },
+  {
+    "id": "u8_ms3",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "easy",
+    "topic": "Jerarquía de lenguajes",
+    "question": "¿Cuáles de las siguientes afirmaciones sobre la jerarquía de Chomsky son correctas? (Selecciona todas)",
+    "options": [
+      "Regulares ⊂ LIC (inclusión estricta)",
+      "Decidibles ⊂ T-Reconocibles (inclusión estricta)",
+      "LIC ⊂ Decidibles (inclusión estricta)",
+      "T-Reconocibles = todos los lenguajes posibles",
+      "Los lenguajes NP-completos están en T-Reconocibles"
+    ],
+    "correctAnswer": "Regulares ⊂ LIC (inclusión estricta),Decidibles ⊂ T-Reconocibles (inclusión estricta),LIC ⊂ Decidibles (inclusión estricta),Los lenguajes NP-completos están en T-Reconocibles",
+    "explanation": "Todas las inclusiones son estrictas. T-Reconocibles ≠ todos los lenguajes: hay lenguajes no-T-reconocibles. Los NP-completos son decidibles (con algoritmos exponenciales), y decidibles ⊂ T-reconocibles.",
+    "hint": "👾 La jerarquía es estricta en cada nivel. Hay lenguajes fuera de T-reconocibles."
+  },
+  {
+    "id": "u8_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Indecidibilidad",
+    "question": "Si L es decidible, entonces su complemento L̄ es ______ (completa con 'decidible' o 'solo T-reconocible').",
+    "correctAnswer": "decidible",
+    "explanation": "Los lenguajes decidibles son cerrados bajo complemento: si M decide L, invertir la respuesta de M decide L̄. Ambos son decidibles.",
+    "hint": "👾 Decidible ↔ ambos (L y L̄) son T-reconocibles. Si L decidible → L̄ también."
+  },
+  {
+    "id": "u8_ext_t1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles",
+    "question": "¿Qué significa que un lenguaje L sea 'co-Turing-reconocible'?",
+    "options": [
+      "El complemento L̄ es Turing-reconocible",
+      "L es decidible pero no T-reconocible",
+      "L es vacío",
+      "L contiene solo cadenas de longitud finita"
+    ],
+    "correctAnswer": "El complemento L̄ es Turing-reconocible",
+    "explanation": "L es co-T-reconocible si L̄ (el complemento de L) es T-reconocible. Teorema clave: L es decidible ↔ L es T-reconocible Y L es co-T-reconocible.",
+    "hint": "👾 co-T-rec = complemento T-reconocible. Decidible = T-rec ∩ co-T-rec."
+  },
+  {
+    "id": "u8_ext_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Problema de la parada",
+    "question": "El Problema de la Parada (HALT_TM) es Turing-reconocible.",
+    "correctAnswer": "true",
+    "explanation": "HALT_TM = {⟨M,w⟩ | M para sobre w}. Es T-reconocible: simular M sobre w; si M acepta o rechaza (para), aceptar ⟨M,w⟩. Si M hace bucle, la simulación también hace bucle. Por eso es T-reconocible pero no decidible.",
+    "hint": "👾 HALT_TM: T-reconocible (simulamos y vemos si para), pero no decidible."
+  },
+  {
+    "id": "u8_ext_t3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Diagonalización",
+    "question": "¿Por qué la diagonalización de Turing prueba que A_TM es indecidible?",
+    "correctAnswer": "Se asume que existe un decididor H para A_TM. Se construye D: D(⟨M⟩) acepta si H(⟨M,⟨M⟩⟩) rechaza, y rechaza si H acepta. Al preguntar D(⟨D⟩): si D acepta, H dice que D acepta ⟨D⟩, por lo tanto D debería rechazar. Contradicción. Esto prueba que H no puede existir.",
+    "explanation": "La diagonalización construye una MT que contradice cualquier hipotético decididor, produciendo una paradoja lógica (similar a la paradoja del mentiroso).",
+    "hint": "👾 D(D): si acepta → debería rechazar. Contradicción → H no existe."
+  },
+  {
+    "id": "u8_ext_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Clase P",
+    "question": "¿Por qué todos los lenguajes regulares están en P?",
+    "options": [
+      "Los AFDs reconocen cualquier cadena en tiempo O(n) (lineal), que es polinomial",
+      "Los lenguajes regulares son finitos",
+      "Los AFDs usan solo O(log n) memoria",
+      "Los lenguajes regulares son co-T-reconocibles"
+    ],
+    "correctAnswer": "Los AFDs reconocen cualquier cadena en tiempo O(n) (lineal), que es polinomial",
+    "explanation": "Un AFD hace exactamente |w| pasos para leer w (uno por símbolo). O(|w|) = O(n) es tiempo polinomial (de hecho lineal). Por tanto, todos los lenguajes regulares están en P.",
+    "hint": "👾 AFD: O(n) pasos → polinomial → en P."
+  },
+  {
+    "id": "u8_ext_t5",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "Si se demostrara que P = NP, todos los problemas NP-completos serían resolubles en tiempo polinomial.",
+    "correctAnswer": "true",
+    "explanation": "Los problemas NP-completos son los 'más difíciles' de NP. Si P=NP, entonces NP ⊆ P, lo que significa que todo problema en NP (incluyendo los NP-completos) se resuelve en tiempo polinomial.",
+    "hint": "👾 NP-completo en NP, y si P=NP entonces todo NP ⊆ P."
+  },
+  {
+    "id": "u8_ext_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Reducciones computacionales",
+    "question": "Si A ≤_m B (reducción mapping) y B es decidible, ¿qué se puede concluir sobre A?",
+    "options": [
+      "A también es decidible",
+      "A es indecidible",
+      "A es T-reconocible pero no decidible",
+      "No se puede concluir nada sobre A"
+    ],
+    "correctAnswer": "A también es decidible",
+    "explanation": "Si existe una función de reducción computable f tal que w∈A ↔ f(w)∈B, y B es decidible: para decidir w∈A, calcular f(w) y ejecutar el decididor de B. Resultado: A también es decidible.",
+    "hint": "👾 A≤_m B: 'A se reduce a B'. Si B fácil → A fácil."
+  },
+  {
+    "id": "u8_ext_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Lenguajes decidibles",
+    "question": "Todo lenguaje independiente del contexto (LIC) es decidible.",
+    "correctAnswer": "true",
+    "explanation": "Sí. El algoritmo CYK (Cocke-Younger-Kasami) decide en tiempo O(n³|G|) si w ∈ L(G) para cualquier GIC G. Por tanto, todos los LIC tienen un decididor y son decidibles.",
+    "hint": "👾 LIC decidible: algoritmo CYK O(n³). LIC ⊆ Decidibles."
+  },
+  {
+    "id": "u8_ext_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "¿Qué establece el Teorema de Cook-Levin (1971)?",
+    "options": [
+      "SAT (satisfacibilidad booleana) es NP-completo",
+      "P = NP para lenguajes regulares",
+      "Todo problema NP es decidible en tiempo O(n³)",
+      "El Problema de la Parada está en NP"
+    ],
+    "correctAnswer": "SAT (satisfacibilidad booleana) es NP-completo",
+    "explanation": "Cook y Levin demostraron independientemente que SAT es NP-completo: SAT ∈ NP, y todo problema en NP se reduce a SAT en tiempo polinomial. SAT fue el primer problema demostrado NP-completo.",
+    "hint": "👾 Cook-Levin: SAT es el primer NP-completo. Publicado en 1971."
+  },
+  {
+    "id": "u8_ext_t9",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Jerarquía de lenguajes",
+    "question": "Todo lenguaje decidible es también Turing-reconocible (T-reconocible).",
+    "correctAnswer": "true",
+    "explanation": "Si L es decidible, existe un decididor D que siempre para. D es también un reconocedor (que simplemente nunca hace bucle). Por tanto L es T-reconocible. La jerarquía es: Decidibles ⊂ T-Reconocibles.",
+    "hint": "👾 Decidible ⊆ T-Reconocible. Todo decididor es un reconocedor (que siempre para)."
+  },
+  {
+    "id": "u8_ext_t10",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Problema de la parada",
+    "question": "¿Cómo se demuestra que HALT_TM es indecidible (reduciendo A_TM a HALT_TM)?",
+    "correctAnswer": "Suponer que hay un decididor H para HALT_TM. Construir D' para A_TM: dado ⟨M,w⟩, ejecutar H(⟨M,w⟩). Si H rechaza (M hace bucle), rechazar. Si H acepta (M para), simular M en w: si acepta, aceptar; si rechaza, rechazar. D' decide A_TM. Pero A_TM es indecidible → contradicción → H no existe.",
+    "explanation": "La reducción A_TM ≤_m HALT_TM muestra que si HALT_TM fuera decidible, A_TM también lo sería. Como A_TM no lo es, HALT_TM tampoco.",
+    "hint": "👾 A_TM ≤_m HALT_TM → si HALT decidible, A_TM sería decidible. Contradicción."
+  },
+  {
+    "id": "u8_ext_t11",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Jerarquía de lenguajes",
+    "question": "Relaciona cada clase de lenguaje con un ejemplo representativo.",
+    "pairs": {
+      "Regular": "Cadenas binarias con número par de 1s",
+      "LIC (no regular)": "{aⁿbⁿ | n≥0}",
+      "Decidible (no LIC)": "{aⁿbⁿcⁿ | n≥0}",
+      "T-Reconocible (no decidible)": "A_TM = {⟨M,w⟩ | M acepta w}"
+    },
+    "correctAnswer": "",
+    "explanation": "La jerarquía de Chomsky: Regular ⊂ LIC ⊂ Decidible ⊂ T-Reconocible. Cada nivel incluye ejemplos que no están en el nivel inferior.",
+    "hint": "👾 Jerarquía estricta: Regular⊂LIC⊂Decidible⊂T-Rec."
+  },
+  {
+    "id": "u8_ext_t12",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "¿Cuáles de los siguientes son problemas NP-completos conocidos? (Selecciona todos)",
+    "options": [
+      "SAT (satisfacibilidad booleana)",
+      "3-SAT",
+      "Problema de la mochila (Knapsack)",
+      "Buscar el mínimo en una lista",
+      "Coloración de grafos con 3 colores",
+      "Multiplicación de matrices"
+    ],
+    "correctAnswer": "SAT (satisfacibilidad booleana),3-SAT,Problema de la mochila (Knapsack),Coloración de grafos con 3 colores",
+    "explanation": "NP-completos: SAT, 3-SAT, Knapsack, 3-Coloración (y muchos más). Búsqueda de mínimo es O(n) ∈ P. Multiplicación de matrices es O(n^2.37...) ∈ P.",
+    "hint": "👾 NP-completos: SAT, 3-SAT, Knapsack, 3-Coloración, TSP, Clique, etc."
+  },
+  {
+    "id": "u8_ext_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles",
+    "question": "El lenguaje {⟨A⟩ | A es un AFD y L(A) = ∅} es ______ (decidible/indecidible/T-reconocible).",
+    "correctAnswer": "decidible",
+    "explanation": "La vacuidad de un AFD es decidible: construir el grafo de estados del AFD y verificar si hay algún estado de aceptación accesible desde q₀ (BFS/DFS). Si no hay, L(A)=∅.",
+    "hint": "👾 Vacuidad de AFD = accesibilidad en grafo = decidible."
+  },
+  {
+    "id": "u8_ext_p2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Diagonalización",
+    "question": "Ordena los pasos de la demostración por diagonalización de que A_TM es indecidible.",
+    "dragItems": [
+      "Suponer que existe el decididor H para A_TM: H(⟨M,w⟩)=acepta ↔ M acepta w.",
+      "Construir D: D(⟨M⟩) ejecuta H(⟨M,⟨M⟩⟩) y hace lo opuesto.",
+      "Evaluar D(⟨D⟩): si H acepta ⟨D,⟨D⟩⟩ → D rechaza ⟨D⟩.",
+      "Si H rechaza ⟨D,⟨D⟩⟩ → D acepta ⟨D⟩. Contradicción en ambos casos.",
+      "Conclusión: H no puede existir → A_TM es indecidible."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La diagonalización construye D que contradice H, probando que H no puede existir.",
+    "hint": "👾 Pasos: suponer H → construir D → D(D) → contradicción → ∄H."
+  },
+  {
+    "id": "u8_ext_p3",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Jerarquía de lenguajes",
+    "question": "Clasifica cada lenguaje en su clase correcta de la jerarquía.",
+    "categories": [
+      "Regular",
+      "LIC (no regular)",
+      "Decidible (no LIC)",
+      "T-Reconocible (no decidible)"
+    ],
+    "items": [
+      {
+        "text": "{w | w termina en '01'}",
+        "category": "Regular"
+      },
+      {
+        "text": "{aⁿbⁿ | n≥1}",
+        "category": "LIC (no regular)"
+      },
+      {
+        "text": "{aⁿbⁿcⁿ | n≥0}",
+        "category": "Decidible (no LIC)"
+      },
+      {
+        "text": "A_TM",
+        "category": "T-Reconocible (no decidible)"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "La jerarquía es estricta en cada nivel. Cada ejemplo ilustra un nivel distinto.",
+    "hint": "👾 Regular⊂LIC⊂Decidible⊂T-Rec."
+  },
+  {
+    "id": "u8_ext_p4",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Problema de la parada",
+    "question": "HALT_TM y A_TM son ambos T-reconocibles pero ninguno es decidible.",
+    "correctAnswer": "true",
+    "explanation": "A_TM: T-reconocible (simulamos M sobre w; si acepta, aceptamos) pero no decidible. HALT_TM: T-reconocible (simulamos M; si para, aceptamos) pero no decidible. Ambos casos: si M hace bucle, la simulación hace bucle.",
+    "hint": "👾 A_TM y HALT_TM: T-rec pero no decidibles. Los 'dos grandes' indecidibles."
+  },
+  {
+    "id": "u8_ext_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Clase P",
+    "question": "El algoritmo CYK para parsing de GIC tiene complejidad O(n³·|G|) donde n=|w| y |G| es el tamaño de la gramática. Esto muestra que todos los LIC están en la clase ______.",
+    "correctAnswer": "P",
+    "explanation": "O(n³·|G|) es polinomial en n (para |G| fijo). Por tanto, la pertenencia a cualquier LIC puede decidirse en tiempo polinomial. Todos los LIC ⊆ P.",
+    "hint": "👾 CYK: O(n³) → polinomial → LIC ⊆ P."
+  },
+  {
+    "id": "u8_ext_p6",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Reducciones computacionales",
+    "question": "Dado A ≤_m B (reducción de A a B), ¿cuáles conclusiones son válidas? (Selecciona todas)",
+    "options": [
+      "Si B decidible → A decidible",
+      "Si A indecidible → B indecidible",
+      "Si B T-reconocible → A T-reconocible",
+      "Si A decidible → B decidible",
+      "Si B indecidible → A indecidible"
+    ],
+    "correctAnswer": "Si B decidible → A decidible,Si A indecidible → B indecidible,Si B T-reconocible → A T-reconocible",
+    "explanation": "A≤_m B significa: resolver B implica poder resolver A. Por tanto: B fácil → A fácil; A difícil → B difícil. Pero A fácil no dice nada de B; B difícil no dice nada de A.",
+    "hint": "👾 A≤_m B: la facilidad fluye B→A; la dificultad fluye A→B."
+  },
+  {
+    "id": "u8_ext_p7",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "Clasifica cada afirmación sobre P, NP y NP-completo como verdadera o falsa.",
+    "categories": [
+      "Verdadera",
+      "Falsa"
+    ],
+    "items": [
+      {
+        "text": "P ⊆ NP (todo problema en P también está en NP)",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Si P=NP, todo problema NP se resuelve en tiempo polinomial",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Los problemas NP-completos son los más fáciles de NP",
+        "category": "Falsa"
+      },
+      {
+        "text": "NP-completo significa que el problema es irresoluble",
+        "category": "Falsa"
+      },
+      {
+        "text": "Si algún NP-completo está en P, entonces P=NP",
+        "category": "Verdadera"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "NP-completos = los más difíciles de NP (no los más fáciles). NP-completo no es sinónimo de irresoluble (existen algoritmos exponenciales). P⊆NP siempre.",
+    "hint": "👾 NP-completo = más difícil de NP. No irresoluble."
+  },
+  {
+    "id": "u8_ext_p8",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Jerarquía de lenguajes",
+    "question": "Un lenguaje L es decidible si y solo si L es T-reconocible Y L̄ es ______.",
+    "correctAnswer": "T-reconocible",
+    "alternativeAnswers": [
+      "Turing-reconocible",
+      "co-T-reconocible",
+      "también T-reconocible"
+    ],
+    "explanation": "Teorema fundamental: L decidible ↔ L T-reconocible AND L̄ T-reconocible. Si tenemos reconocedores para L y L̄, los ejecutamos en paralelo: alguno parará primero.",
+    "hint": "👾 Decidible = T-rec + co-T-rec (complemento también T-rec)."
+  },
+  {
+    "id": "u8_ext_p9",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Reducciones computacionales",
+    "question": "Para probar que HALT_TM es indecidible, se hace A_TM ≤_m HALT_TM. Ordena los pasos.",
+    "steps": [
+      {
+        "label": "Suponer decididor H para HALT_TM",
+        "value": "H(⟨M,w⟩) acepta si M para"
+      },
+      {
+        "label": "Construir D' para A_TM",
+        "value": "D'(⟨M,w⟩): llamar H(⟨M,w⟩)"
+      },
+      {
+        "label": "Si H rechaza (M hace bucle)",
+        "value": "Rechazar (M no acepta w)"
+      },
+      {
+        "label": "Si H acepta (M para)",
+        "value": "Simular M en w: si acepta→aceptar, rechaza→rechazar"
+      },
+      {
+        "label": "Conclusión",
+        "value": "D' decide A_TM → contradicción → HALT_TM indecidible"
+      }
+    ],
+    "correctAnswer": "HALT_TM es indecidible",
+    "explanation": "Si HALT_TM fuera decidible, podríamos decidir A_TM (primero verificar si para, luego simular). Como A_TM es indecidible, HALT_TM también lo es.",
+    "hint": "👾 A_TM ≤_m HALT_TM: si puedo resolver 'para', puedo resolver 'acepta'."
+  },
+  {
+    "id": "u8_ext_p10",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Clase P",
+    "question": "¿Cuál de los siguientes problemas está conocidamente en P (tiempo polinomial)?",
+    "options": [
+      "Ordenamiento (Merge Sort: O(n log n))",
+      "SAT (satisfacibilidad booleana)",
+      "El Problema del Viajante (TSP exacto)",
+      "Factorización de enteros"
+    ],
+    "correctAnswer": "Ordenamiento (Merge Sort: O(n log n))",
+    "explanation": "Ordenamiento (Merge Sort) es O(n log n) = polinomial → en P. SAT y TSP exacto son NP-completos (no se sabe si están en P). Factorización no se sabe si está en P (probablemente no).",
+    "hint": "👾 Ordenamiento = P. SAT, TSP = NP-completo. Factorización = incierto."
+  },
+  {
+    "id": "u8_ext_p11",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Lenguajes decidibles",
+    "question": "El problema de determinar si dos GICs G₁ y G₂ generan el mismo lenguaje (EQ_CFG) es decidible.",
+    "correctAnswer": "false",
+    "explanation": "EQ_CFG = {⟨G₁,G₂⟩ | L(G₁)=L(G₂)} es INDECIDIBLE. Incluso es co-T-reconocible pero no T-reconocible. (A diferencia de EQ_DFA que sí es decidible.)",
+    "hint": "👾 EQ_DFA = decidible. EQ_CFG = indecidible. Igualdad de GICs es más difícil."
+  },
+  {
+    "id": "u8_ext_p12",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Lenguajes decidibles",
+    "question": "Clasifica cada problema de decisión como DECIDIBLE o INDECIDIBLE.",
+    "categories": [
+      "Decidible",
+      "Indecidible"
+    ],
+    "items": [
+      {
+        "text": "¿L(A) = ∅ para un AFD A dado?",
+        "category": "Decidible"
+      },
+      {
+        "text": "¿L(M) = ∅ para una MT M dada?",
+        "category": "Indecidible"
+      },
+      {
+        "text": "¿w ∈ L(G) para una GIC G y cadena w?",
+        "category": "Decidible"
+      },
+      {
+        "text": "¿L(G₁) = L(G₂) para dos GICs dadas?",
+        "category": "Indecidible"
+      },
+      {
+        "text": "¿L(A₁) = L(A₂) para dos AFDs dados?",
+        "category": "Decidible"
+      },
+      {
+        "text": "¿M para sobre toda entrada? (TOTALIDAD)",
+        "category": "Indecidible"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Problemas sobre AFDs y GICs específicos: generalmente decidibles. Problemas generales sobre MTs: generalmente indecidibles (Teorema de Rice).",
+    "hint": "👾 AFD/GIC = decidible. MT general = sospechoso de indecidible."
+  },
+  {
+    "id": "u8_r01",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles",
+    "question": "¿Cuál de los siguientes es un ejemplo de problema decidible?",
+    "options": [
+      "Dado un AFD A y una cadena w, ¿acepta A a w?",
+      "Dado una MT M y una cadena w, ¿acepta M a w?",
+      "Dado una MT M, ¿acepta M alguna cadena?",
+      "Dado una MT M, ¿es L(M) igual a Σ*?"
+    ],
+    "correctAnswer": "Dado un AFD A y una cadena w, ¿acepta A a w?",
+    "explanation": "A_DFA = {⟨A,w⟩ | A es AFD y A acepta w} es decidible: simular A sobre w (el AFD siempre para en O(n) pasos). Las otras preguntas sobre MTs son generalmente indecidibles.",
+    "hint": "👾 AFD: O(n) → decidible. MT general: problema de aceptación = indecidible."
+  },
+  {
+    "id": "u8_r02",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Jerarquía de lenguajes",
+    "question": "Si L es decidible, entonces su complemento L̄ también es decidible.",
+    "correctAnswer": "true",
+    "explanation": "Si M es un decididor para L, construir M': M'(w) = 'acepta' si M(w) rechaza; 'rechaza' si M(w) acepta. M' decide L̄. Los lenguajes decidibles son cerrados bajo complemento.",
+    "hint": "👾 Decidible cerrado bajo complemento. Intercambiar q_acepta y q_rechaza."
+  },
+  {
+    "id": "u8_r03",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Problema de la parada",
+    "question": "El problema de la parada (HALT_TM) fue demostrado indecidible por ______ en 1936.",
+    "correctAnswer": "Turing",
+    "alternativeAnswers": [
+      "Alan Turing",
+      "A. Turing"
+    ],
+    "explanation": "Alan Turing demostró en 1936 (antes de que existieran los computadores físicos) que el problema de la parada es indecidible, usando una variante de la diagonalización de Cantor.",
+    "hint": "👾 HALT_TM indecidible: Alan Turing, 1936."
+  },
+  {
+    "id": "u8_r04",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Clase P",
+    "question": "¿Cuál de las siguientes afirmaciones sobre la clase P es CORRECTA?",
+    "options": [
+      "P es la clase de problemas solubles en tiempo polinomial por una MT determinista",
+      "P solo contiene problemas con soluciones de longitud polinomial",
+      "P es equivalente a NP si P=NP es verdadero",
+      "P contiene solo problemas de grafos y cadenas"
+    ],
+    "correctAnswer": "P es la clase de problemas solubles en tiempo polinomial por una MT determinista",
+    "explanation": "P = DTIME(poly): problemas decidibles en tiempo O(nᵏ) por alguna MT determinista. Incluye problemas de grafos, cadenas, álgebra, etc. La relación P vs NP sigue sin resolverse.",
+    "hint": "👾 P = tiempo polinomial, MT determinista."
+  },
+  {
+    "id": "u8_r05",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Lenguajes decidibles",
+    "question": "Clasifica cada problema de decisión sobre AFDs como decidible o indecidible.",
+    "categories": [
+      "Decidible",
+      "Indecidible"
+    ],
+    "items": [
+      {
+        "text": "¿L(A)=∅? (vacuidad)",
+        "category": "Decidible"
+      },
+      {
+        "text": "¿L(A)=Σ*? (universalidad)",
+        "category": "Decidible"
+      },
+      {
+        "text": "¿L(A₁)=L(A₂)? (equivalencia)",
+        "category": "Decidible"
+      },
+      {
+        "text": "¿w∈L(A)? (membresía)",
+        "category": "Decidible"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Todos los problemas de decisión sobre AFDs (vacuidad, universalidad, equivalencia, membresía) son decidibles mediante algoritmos de grafo o minimización.",
+    "hint": "👾 Todo sobre AFDs: decidible. Todo sobre MTs generales: sospechoso."
+  },
+  {
+    "id": "u8_r06",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Diagonalización",
+    "question": "El complemento de A_TM (es decir, co-A_TM) no es Turing-reconocible.",
+    "correctAnswer": "true",
+    "explanation": "A_TM es T-reconocible pero no decidible. Si co-A_TM fuera T-reconocible, entonces A_TM sería decidible (por el teorema: decidible ↔ T-rec Y co-T-rec). Pero A_TM no es decidible. Por tanto, co-A_TM NO es T-reconocible.",
+    "hint": "👾 A_TM T-rec + no decidible → co-A_TM NO T-rec."
+  },
+  {
+    "id": "u8_r07",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Reducciones computacionales",
+    "question": "Ordena los pasos para usar una reducción A_TM ≤_m HALT_TM para probar que HALT_TM es indecidible.",
+    "dragItems": [
+      "Suponer que existe un decididor H para HALT_TM.",
+      "Construir D para A_TM: dado ⟨M,w⟩, ejecutar H(⟨M,w⟩).",
+      "Si H rechaza (M hace bucle): rechazar (M no acepta).",
+      "Si H acepta (M para): simular M en w y usar su resultado.",
+      "D decide A_TM → contradicción → H no existe."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La reducción convierte cualquier instancia de A_TM en una de HALT_TM. Si HALT_TM fuera decidible, A_TM también lo sería.",
+    "hint": "👾 Reducción A→B: si puedo resolver B, puedo resolver A."
+  },
+  {
+    "id": "u8_r08",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "Si un problema X está en P, ¿qué se puede afirmar sobre X respecto a NP?",
+    "options": [
+      "X ∈ NP también (ya que P ⊆ NP)",
+      "X ∉ NP",
+      "X es NP-completo",
+      "No se puede afirmar nada"
+    ],
+    "correctAnswer": "X ∈ NP también (ya que P ⊆ NP)",
+    "explanation": "P ⊆ NP siempre (una MT determinista es un caso especial de MT no determinista). Todo problema en P también está en NP. Lo que no se sabe es si NP ⊆ P.",
+    "hint": "👾 P ⊆ NP siempre. Si X∈P entonces X∈NP."
+  },
+  {
+    "id": "u8_r09",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Jerarquía de lenguajes",
+    "question": "La relación de inclusión entre las clases es: Regular ⊂ LIC ⊂ Decidible ⊂ ______.",
+    "correctAnswer": "T-Reconocible",
+    "alternativeAnswers": [
+      "Turing-reconocible",
+      "T-reconocible",
+      "Reconocible"
+    ],
+    "explanation": "La jerarquía de Chomsky (extendida): Regular ⊂ LIC ⊂ Decidible ⊂ T-Reconocible ⊂ Todos los lenguajes. Cada inclusión es estricta.",
+    "hint": "👾 Jerarquía: Regular ⊂ LIC ⊂ Decidible ⊂ T-Reconocible."
+  },
+  {
+    "id": "u8_r10",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Clase P",
+    "question": "¿Cuáles de los siguientes problemas están conocidamente en P? (Selecciona todos)",
+    "options": [
+      "Verificar si un número n es primo (AKS)",
+      "Encontrar el camino más corto en un grafo (Dijkstra)",
+      "El problema de la mochila (Knapsack exacto)",
+      "Ordenar una lista de n elementos",
+      "Determinar si dos grafos son isomorfos"
+    ],
+    "correctAnswer": "Verificar si un número n es primo (AKS),Encontrar el camino más corto en un grafo (Dijkstra),Ordenar una lista de n elementos",
+    "explanation": "En P: primalidad (AKS, O(log⁶n)), camino más corto (Dijkstra O(n²)), ordenamiento (O(n log n)). Knapsack exacto es NP-completo. Isomorfismo de grafos: incierto (ni en P ni NP-completo conocido).",
+    "hint": "👾 AKS, Dijkstra, MergeSort = P. Knapsack = NP-completo. Isomorfismo grafos = incierto."
+  },
+  {
+    "id": "u8_r11",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Reducciones computacionales",
+    "question": "Si A ≤_m B y A es T-reconocible, entonces B también es T-reconocible.",
+    "correctAnswer": "true",
+    "explanation": "Si f es la función de reducción (computable) y M_B reconoce B: para reconocer A, calcular f(w) y ejecutar M_B en f(w). Si M_B acepta, aceptar. Por tanto A es T-reconocible si B lo es.",
+    "hint": "👾 A≤_m B: facilidad fluye de B a A. B T-rec → A T-rec."
+  },
+  {
+    "id": "u8_r12",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "NP-completitud",
+    "question": "Clasifica cada afirmación sobre P vs NP.",
+    "categories": [
+      "Conocido como verdadero",
+      "Abierto (no demostrado)",
+      "Conocido como falso"
+    ],
+    "items": [
+      {
+        "text": "P ⊆ NP",
+        "category": "Conocido como verdadero"
+      },
+      {
+        "text": "P = NP",
+        "category": "Abierto (no demostrado)"
+      },
+      {
+        "text": "P ≠ NP",
+        "category": "Abierto (no demostrado)"
+      },
+      {
+        "text": "NP-completo ⊆ NP",
+        "category": "Conocido como verdadero"
+      },
+      {
+        "text": "Todos los problemas son decidibles",
+        "category": "Conocido como falso"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "P⊆NP y NP-completo⊆NP son verdaderos por definición. P=NP y P≠NP son preguntas abiertas (el mayor problema de matemáticas/CS). Hay problemas indecidibles → no todos son decidibles.",
+    "hint": "👾 P⊆NP: verdadero. P=NP o P≠NP: abierto. Existen indecidibles: verdadero."
+  },
+  {
+    "id": "u8_r13",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Lenguajes decidibles",
+    "question": "Todo lenguaje finito es decidible.",
+    "correctAnswer": "true",
+    "explanation": "Un lenguaje finito L = {w₁, w₂, ..., wₖ} es decidible: construir una MT que compare la entrada con cada wᵢ. Si coincide con alguno, aceptar; si no, rechazar. El número finito de comparaciones garantiza que la MT siempre para.",
+    "hint": "👾 Finito → lista fija de cadenas → MT con k comparaciones → decidible."
+  },
+  {
+    "id": "u8_r14",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Diagonalización",
+    "question": "La diagonalización de Cantor (1874) inspiró la diagonalización de Turing. ¿Qué probó Cantor con su argumento?",
+    "options": [
+      "El conjunto de números reales es 'más grande' que el de los naturales (no numerable)",
+      "Todos los conjuntos infinitos tienen el mismo tamaño",
+      "Los números racionales son no numerables",
+      "Los números naturales son no contables"
+    ],
+    "correctAnswer": "El conjunto de números reales es 'más grande' que el de los naturales (no numerable)",
+    "explanation": "Cantor demostró que no existe una biyección entre ℕ y ℝ: los reales son 'más numerosos'. Su argumento diagonal construye un número real que difiere del n-ésimo real de cualquier listado propuesto.",
+    "hint": "👾 Cantor: ℝ no numerable. La diagonal 'escapa' de cualquier listado."
+  },
+  {
+    "id": "u8_r15",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Reducciones computacionales",
+    "question": "La función de reducción f en A ≤_m B debe ser ______ (qué tipo de función).",
+    "correctAnswer": "computable",
+    "alternativeAnswers": [
+      "Turing-computable",
+      "calculable",
+      "computable por MT"
+    ],
+    "explanation": "La reducción mapping (muchos-a-uno) A ≤_m B requiere una función f computable (calculable por una MT) tal que w∈A ↔ f(w)∈B. La computabilidad de f es esencial para que la reducción sea válida.",
+    "hint": "👾 f debe ser computable (MT que la calcula). Si f no es computable, la reducción no vale."
+  },
+  {
+    "id": "u8_r16",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Problema de la parada",
+    "question": "¿Qué implica el Teorema de Rice para los problemas sobre propiedades no triviales de MT?",
+    "options": [
+      "Toda propiedad no trivial sobre el lenguaje L(M) de una MT M es indecidible",
+      "Todo problema sobre MTs es indecidible",
+      "Las MTs no pueden decidir ningún problema",
+      "Las propiedades triviales también son indecidibles"
+    ],
+    "correctAnswer": "Toda propiedad no trivial sobre el lenguaje L(M) de una MT M es indecidible",
+    "explanation": "Teorema de Rice: si P es una propiedad no trivial de lenguajes T-reconocibles (ni siempre verdadera ni siempre falsa), entonces {⟨M⟩ | L(M) tiene la propiedad P} es indecidible. Cubre: ¿L(M)=∅?, ¿L(M) es regular?, ¿L(M) contiene 'abc'?, etc.",
+    "hint": "👾 Rice: propiedad no trivial de L(M) = indecidible. Generaliza muchos resultados."
+  },
+  {
+    "id": "u8_patch_01",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Clasificación de lenguajes",
+    "question": "¿En cuál clase se encuentra el lenguaje A_TM = {⟨M,w⟩ | M es una MT que acepta w}?",
+    "options": [
+      "Decidible",
+      "Turing-reconocible pero no decidible",
+      "co-Turing-reconocible",
+      "Ni Turing-reconocible ni co-Turing-reconocible"
+    ],
+    "correctAnswer": "Turing-reconocible pero no decidible",
+    "explanation": "A_TM es Turing-reconocible (se puede simular M con w y aceptar si acepta), pero no es decidible (el Problema de la Parada implica que no existe MT que lo decida)."
+  },
+  {
+    "id": "u8_patch_02",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Decidibilidad",
+    "question": "El problema de determinar si una MT M acepta alguna cadena (E_TM = {⟨M⟩ | L(M) = ∅}) es indecidible.",
+    "correctAnswer": "true",
+    "explanation": "E_TM es indecidible. Se puede demostrar reduciendo A_TM a su complemento o usando el Teorema de Rice."
+  },
+  {
+    "id": "u8_patch_03",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Clasificación de lenguajes",
+    "question": "¿Cuál lenguaje es decidible?",
+    "options": [
+      "A_TM",
+      "HALT_TM",
+      "A_AFD = {⟨M,w⟩ | M es un AFD que acepta w}",
+      "E_TM"
+    ],
+    "correctAnswer": "A_AFD = {⟨M,w⟩ | M es un AFD que acepta w}",
+    "explanation": "Simular un AFD con entrada w siempre termina en tiempo finito (|w| pasos). Los otros tres son indecidibles."
+  },
+  {
+    "id": "u8_patch_04",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Demostración de indecidibilidad",
+    "question": "¿Qué técnica usa Turing para demostrar que A_TM es indecidible?",
+    "options": [
+      "Inducción matemática",
+      "Diagonalización",
+      "Reducción desde HALT_TM",
+      "Construcción de APD"
+    ],
+    "correctAnswer": "Diagonalización",
+    "explanation": "Turing construye una MT D que diagonaliza: D acepta ⟨M⟩ ssi M no acepta ⟨M⟩. Si A_TM fuera decidible, D llevaría a contradicción."
+  },
+  {
+    "id": "u8_patch_05",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Reducción desde A_TM",
+    "question": "Si A_TM ≤_m B, entonces B también es indecidible.",
+    "correctAnswer": "true",
+    "explanation": "Si A_TM se reduce en muchos a uno a B, y A_TM es indecidible, entonces B no puede ser decidible (un decisor para B daría un decisor para A_TM)."
+  },
+  {
+    "id": "u8_patch_06",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Demostración de indecidibilidad",
+    "question": "El Teorema de Rice establece que para cualquier propiedad no trivial P del lenguaje de una MT:",
+    "options": [
+      "P es decidible si P es una propiedad semántica",
+      "El lenguaje {⟨M⟩ | L(M) satisface P} es indecidible",
+      "P es reconocible pero no decidible",
+      "Solo las propiedades sintácticas son decidibles"
+    ],
+    "correctAnswer": "El lenguaje {⟨M⟩ | L(M) satisface P} es indecidible",
+    "explanation": "El Teorema de Rice generaliza la indecidibilidad: toda propiedad no trivial sobre el lenguaje de una MT es indecidible."
+  },
+  {
+    "id": "u8_patch_07",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Reducción desde A_TM",
+    "question": "Para demostrar que HALT_TM es indecidible se usa la reducción A_TM ≤_m HALT_TM. La función de reducción transforma ⟨M,w⟩ en ⟨M',w⟩ donde M' modifica M para que en lugar de rechazar, ___",
+    "correctAnswer": "entre en un bucle infinito",
+    "explanation": "M' acepta igual que M, pero en vez de rechazar entra en un bucle. Así HALT_TM(M',w) = true ssi M acepta w = A_TM(M,w)."
+  },
+  {
+    "id": "u8_patch_08",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Demostración de indecidibilidad",
+    "question": "¿Cuál propiedad NO es una propiedad del lenguaje de una MT (y por lo tanto podría ser decidible)?",
+    "options": [
+      "L(M) = ∅",
+      "L(M) es regular",
+      "L(M) contiene alguna cadena palindrómica",
+      "M tiene exactamente 5 estados"
+    ],
+    "correctAnswer": "M tiene exactamente 5 estados",
+    "explanation": "'M tiene exactamente 5 estados' es una propiedad sintáctica/estructural de la MT, no una propiedad de su lenguaje. El Teorema de Rice no aplica."
+  },
+  {
+    "id": "u8_patch_09",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Reducción desde A_TM",
+    "question": "EQ_TM = {⟨M₁,M₂⟩ | L(M₁) = L(M₂)} es indecidible por el Teorema de Rice.",
+    "correctAnswer": "false",
+    "explanation": "EQ_TM es indecidible, pero el Teorema de Rice no aplica directamente porque EQ_TM involucra dos máquinas. Se demuestra por reducción desde A_TM o HALT_TM."
+  },
+  {
+    "id": "u8_patch_10",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Reducción desde A_TM",
+    "question": "Para demostrar que E_TM = {⟨M⟩ | L(M) = ∅} es indecidible reduciendo desde A_TM, se construye M' tal que:",
+    "options": [
+      "M' acepta todas las cadenas si M acepta w",
+      "M' acepta w y solo w",
+      "M' es idéntica a M",
+      "M' acepta Σ* si M rechaza w"
+    ],
+    "correctAnswer": "M' acepta todas las cadenas si M acepta w",
+    "explanation": "Dado ⟨M,w⟩, construir M' que ignora su entrada y simula M con w: si M acepta, M' acepta cualquier cadena (L(M')=Σ*≠∅). Si M no acepta, L(M')=∅."
+  },
+  {
+    "id": "u8_patch_11",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "hard",
+    "topic": "co-Turing-reconocible",
+    "question": "Un lenguaje L es co-Turing-reconocible si y solo si:",
+    "options": [
+      "L es decidible",
+      "Su complemento L̄ es Turing-reconocible",
+      "L es Turing-reconocible",
+      "L no es Turing-reconocible"
+    ],
+    "correctAnswer": "Su complemento L̄ es Turing-reconocible",
+    "explanation": "Por definición, L es co-T-reconocible ssi L̄ ∈ RE. Equivalentemente, existe una MT que reconoce L̄."
+  },
+  {
+    "id": "u8_patch_12",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Reducción mapping",
+    "question": "La reducción mapping (many-one reduction) A ≤_m B significa:",
+    "options": [
+      "B es más difícil que A",
+      "Existe una función computable f tal que w ∈ A ⟺ f(w) ∈ B",
+      "A y B son equivalentes",
+      "B decide A en tiempo polinomial"
+    ],
+    "correctAnswer": "Existe una función computable f tal que w ∈ A ⟺ f(w) ∈ B",
+    "explanation": "f transforma instancias de A en instancias de B preservando la membresía. Si B es decidible/reconocible, también lo es A."
+  },
+  {
+    "id": "u8_patch_13",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Clasificación de problemas",
+    "question": "Si A ≤_m B y A es Turing-reconocible, entonces B también es Turing-reconocible.",
+    "correctAnswer": "false",
+    "explanation": "La reducción va en la dirección contraria: A ≤_m B significa que las propiedades 'buenas' de B se transfieren a A, no al revés. Si B es T-reconocible y A ≤_m B, entonces A es T-reconocible."
+  },
+  {
+    "id": "u8_patch_14",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Reducción mapping",
+    "question": "Si A ≤_m B y B es decidible, entonces:",
+    "options": [
+      "A es decidible",
+      "A es Turing-reconocible pero puede no ser decidible",
+      "Nada se puede concluir sobre A",
+      "A es indecidible"
+    ],
+    "correctAnswer": "A es decidible",
+    "explanation": "Dados decididor D_B para B y la función f de reducción: para decidir A con entrada w, computar f(w) y correr D_B en f(w)."
+  },
+  {
+    "id": "u8_patch_15",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Clasificación de problemas",
+    "question": "A_TM ≤_m HALT_TM y HALT_TM ≤_m A_TM. Por lo tanto A_TM y HALT_TM son ___ entre sí (misma clase de dificultad).",
+    "correctAnswer": "Turing-equivalentes",
+    "explanation": "Dos lenguajes que se reducen mutuamente se llaman Turing-equivalentes o m-equivalentes."
+  },
+  {
+    "id": "u8_patch_16",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Reducción mapping",
+    "question": "Para demostrar que L es NO Turing-reconocible, se reduce desde:",
+    "options": [
+      "A_TM hasta L",
+      "Ā_TM hasta L",
+      "L hasta A_TM",
+      "L hasta HALT_TM"
+    ],
+    "correctAnswer": "Ā_TM hasta L",
+    "explanation": "Ā_TM (complemento de A_TM) no es T-reconocible. Si Ā_TM ≤_m L, entonces L tampoco puede ser T-reconocible."
+  },
+  {
+    "id": "u8_patch_17",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Clasificación de problemas",
+    "question": "Si L es decidible, entonces tanto L como L̄ son Turing-reconocibles.",
+    "correctAnswer": "true",
+    "explanation": "L decidible → L T-reconocible (trivial). L̄ también es decidible (complementar la respuesta del decisor) → L̄ T-reconocible."
+  },
+  {
+    "id": "u8_patch_18",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Reducción mapping",
+    "question": "El Teorema que dice 'L es decidible ssi L y L̄ son ambos Turing-reconocibles' implica que:",
+    "options": [
+      "Todo lenguaje reconocible es decidible",
+      "A_TM es decidible porque tanto A_TM como Ā_TM son reconocibles",
+      "Ā_TM no es Turing-reconocible porque A_TM es reconocible pero no decidible",
+      "Los lenguajes decidibles forman un conjunto cerrado"
+    ],
+    "correctAnswer": "Ā_TM no es Turing-reconocible porque A_TM es reconocible pero no decidible",
+    "explanation": "Si Ā_TM fuera T-reconocible, con A_TM también T-reconocible, A_TM sería decidible (contradicción). Luego Ā_TM ∉ RE."
+  },
+  {
+    "id": "u8_patch_19",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Clasificación de problemas",
+    "question": "¿Cuál de los siguientes está en la clase co-RE (co-Turing-reconocible)?",
+    "options": [
+      "A_TM",
+      "Ā_TM",
+      "HALT_TM",
+      "EQ_TM"
+    ],
+    "correctAnswer": "Ā_TM",
+    "explanation": "Ā_TM es el complemento de A_TM ∈ RE, por definición Ā_TM ∈ co-RE."
+  },
+  {
+    "id": "u8_patch_20",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Reducción mapping",
+    "question": "Toda reducción polinomial es también una reducción mapping (many-one), pero no viceversa.",
+    "correctAnswer": "true",
+    "explanation": "Las reducciones polinomiales (usadas en complejidad) son un caso especial de reducciones mapping donde f se computa en tiempo polinomial."
+  },
+  {
+    "id": "u8_patch_21",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Verificación en NP",
+    "question": "Un lenguaje L está en NP si y solo si existe un verificador V que:",
+    "options": [
+      "Decide L en tiempo polinomial",
+      "Para toda w ∈ L existe un certificado c tal que V acepta ⟨w,c⟩ en tiempo polinomial en |w|",
+      "Rechaza toda w ∉ L en tiempo polinomial",
+      "Genera todos los certificados en tiempo polinomial"
+    ],
+    "correctAnswer": "Para toda w ∈ L existe un certificado c tal que V acepta ⟨w,c⟩ en tiempo polinomial en |w|",
+    "explanation": "Esta es la definición de NP vía verificadores polinomiales. El certificado es la 'prueba' de que w ∈ L."
+  },
+  {
+    "id": "u8_patch_22",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Verificación en NP",
+    "question": "El problema SAT (satisfacibilidad proposicional) pertenece a NP porque dada una asignación de variables, verificar si satisface la fórmula toma tiempo polinomial.",
+    "correctAnswer": "true",
+    "explanation": "El certificado es la asignación de variables. Verificar que satisface la fórmula requiere evaluar cada cláusula: O(|fórmula|)."
+  },
+  {
+    "id": "u8_patch_23",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Reducción polinomial",
+    "question": "La reducción polinomial A ≤_p B significa que:",
+    "options": [
+      "A se resuelve en O(|B|) pasos",
+      "Existe una función computable en tiempo polinomial f tal que w ∈ A ⟺ f(w) ∈ B",
+      "B es más difícil que A por un factor polinomial",
+      "A y B tienen la misma complejidad"
+    ],
+    "correctAnswer": "Existe una función computable en tiempo polinomial f tal que w ∈ A ⟺ f(w) ∈ B",
+    "explanation": "Igual que la reducción mapping pero con la restricción adicional de que f se computa en tiempo polinomial."
+  },
+  {
+    "id": "u8_patch_24",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "NP-completo",
+    "question": "Si P = NP, entonces todos los problemas NP-completos serían resolubles en tiempo polinomial.",
+    "correctAnswer": "true",
+    "explanation": "NP-completo = está en NP + todo NP se reduce polinomialmente a él. Si P=NP, todo NP es P, incluyendo los NP-completos."
+  },
+  {
+    "id": "u8_patch_25",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "NP-completo",
+    "question": "¿Cuál fue el primer problema demostrado NP-completo?",
+    "options": [
+      "Problema del viajante",
+      "3-SAT",
+      "SAT (Teorema de Cook-Levin)",
+      "Graph Coloring"
+    ],
+    "correctAnswer": "SAT (Teorema de Cook-Levin)",
+    "explanation": "El Teorema de Cook-Levin (1971) establece que SAT es NP-completo, siendo el primer resultado de este tipo."
+  },
+  {
+    "id": "u8_patch_26",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Reducción polinomial",
+    "question": "Para demostrar que un problema B es NP-completo se necesita: (1) mostrar que B ∈ NP, y (2) reducir un problema NP-completo conocido A a B, es decir demostrar A ≤_p ___",
+    "correctAnswer": "B",
+    "explanation": "La reducción A ≤_p B muestra que B es al menos tan difícil como A. Si A es NP-completo y B ∈ NP, entonces B es NP-completo."
+  },
+  {
+    "id": "u8_patch_27",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Verificación en NP",
+    "question": "¿Por qué no se sabe si P = NP?",
+    "options": [
+      "No se ha encontrado un algoritmo polinomial para SAT, pero tampoco se ha demostrado que no existe",
+      "P y NP son claramente distintos",
+      "SAT se ha resuelto en tiempo O(n²)",
+      "NP está mal definido"
+    ],
+    "correctAnswer": "No se ha encontrado un algoritmo polinomial para SAT, pero tampoco se ha demostrado que no existe",
+    "explanation": "P vs NP es el problema abierto más famoso de las ciencias de la computación. La ausencia de prueba en ambas direcciones mantiene la cuestión abierta."
+  },
+  {
+    "id": "u8_patch_28",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "NP-completo",
+    "question": "Si se descubriera un algoritmo polinomial para 3-SAT, todos los problemas en NP serían resolubles en tiempo polinomial.",
+    "correctAnswer": "true",
+    "explanation": "3-SAT es NP-completo. Todo problema NP se reduce polinomialmente a 3-SAT. Un algoritmo polinomial para 3-SAT implicaría P=NP."
+  }
+]

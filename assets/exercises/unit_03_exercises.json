@@ -1,0 +1,1972 @@
+[
+  {
+    "id": "u3_fc1",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definición de AFN",
+    "question": "¿En qué se diferencia la función de transición δ de un AFN respecto a la de un AFD?",
+    "correctAnswer": "En un AFN, δ: Q×Σ→P(Q), es decir, δ devuelve un subconjunto (posiblemente vacío) de estados, no un estado único. En un AFD, δ: Q×Σ→Q devuelve exactamente un estado.",
+    "explanation": "El no determinismo permite que ante un mismo par (estado, símbolo) el autómata pueda 'ir' a múltiples estados simultáneamente, o a ninguno (∅).",
+    "hint": "👽 La diferencia clave: AFN devuelve un conjunto de estados; AFD devuelve exactamente uno."
+  },
+  {
+    "id": "u3_t1",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Equivalencia AFN-AFD",
+    "question": "Todo lenguaje reconocido por un AFN también puede ser reconocido por algún AFD.",
+    "correctAnswer": "true",
+    "explanation": "Por el Teorema de Equivalencia (construcción de subconjuntos), todo AFN puede convertirse en un AFD equivalente. Los AFN y AFD reconocen exactamente la misma clase de lenguajes: los regulares.",
+    "hint": "👽 El no determinismo no agrega poder expresivo; solo puede dar autómatas más compactos."
+  },
+  {
+    "id": "u3_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Estados inaccesibles",
+    "question": "Un estado inaccesible en un AFD puede eliminarse sin cambiar el lenguaje que reconoce.",
+    "correctAnswer": "true",
+    "explanation": "Un estado inaccesible nunca se alcanza durante el procesamiento de ninguna cadena. Por tanto, eliminarlo no afecta qué cadenas son aceptadas o rechazadas.",
+    "hint": "👽 Si un estado nunca se visita, su presencia no influye en el lenguaje aceptado."
+  },
+  {
+    "id": "u3_t3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Clausura lambda",
+    "question": "¿Qué es la clausura-λ (Cl(q)) de un estado q en un AFN-λ?",
+    "options": [
+      "El conjunto de estados alcanzables desde q leyendo exactamente un símbolo λ",
+      "El conjunto de estados alcanzables desde q siguiendo cero o más transiciones λ (incluyendo q mismo)",
+      "El conjunto de todos los estados del autómata",
+      "El conjunto de estados a los que q puede ir con cualquier símbolo"
+    ],
+    "correctAnswer": "El conjunto de estados alcanzables desde q siguiendo cero o más transiciones λ (incluyendo q mismo)",
+    "explanation": "Cl(q) siempre incluye q (cero transiciones λ) y todos los estados alcanzables siguiendo únicamente transiciones etiquetadas con λ (cadena vacía). Se calcula de forma transitiva.",
+    "hint": "👽 La clausura lambda es el 'territorio libre' que puedes explorar sin consumir entrada."
+  },
+  {
+    "id": "u3_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Clausura lambda",
+    "question": "En un AFN-λ, Cl({A}) = {A, C, B} y Cl({B}) = {B}. ¿Qué ocurre si δ(A, λ) = {C} y δ(C, λ) = {B}?",
+    "options": [
+      "Cl({A}) = {A}",
+      "Cl({A}) = {A, C, B}",
+      "Cl({A}) = {C, B}",
+      "Cl({A}) = {A, C}"
+    ],
+    "correctAnswer": "Cl({A}) = {A, C, B}",
+    "explanation": "Cl({A}) incluye A (por definición), luego C (por λ desde A), luego B (por λ desde C). Al no haber más transiciones λ, Cl({A}) = {A, C, B}.",
+    "hint": "👽 Calcula la clausura transitivamente: sigue todas las flechas λ hasta agotar los alcanzables."
+  },
+  {
+    "id": "u3_t5",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Construcción de subconjuntos",
+    "question": "En la construcción de subconjuntos de un AFN con n estados, el AFD resultante puede tener hasta 2ⁿ estados.",
+    "correctAnswer": "true",
+    "explanation": "En el peor caso, cada subconjunto de Q puede convertirse en un estado del AFD. Con n estados en el AFN, hay 2ⁿ subconjuntos posibles. En la práctica, muchos subconjuntos son inaccesibles y el AFD suele tener muchos menos estados.",
+    "hint": "👽 El precio del determinismo puede ser una explosión exponencial de estados."
+  },
+  {
+    "id": "u3_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Construcción de subconjuntos",
+    "question": "En la construcción de subconjuntos, ¿cuándo un estado del AFD (que es un subconjunto S ⊆ Q_AFN) es un estado de aceptación?",
+    "options": [
+      "Cuando S contiene todos los estados de aceptación del AFN",
+      "Cuando S contiene al menos un estado de aceptación del AFN",
+      "Cuando S es exactamente igual al conjunto de estados de aceptación del AFN",
+      "Cuando S no contiene ningún estado de rechazo del AFN"
+    ],
+    "correctAnswer": "Cuando S contiene al menos un estado de aceptación del AFN",
+    "explanation": "Un subconjunto S es estado de aceptación en el AFD si S ∩ F_AFN ≠ ∅, es decir, si al menos uno de los estados en S era de aceptación en el AFN original. Basta con que una 'rama' de cómputo acepte.",
+    "hint": "👽 El no determinismo acepta si ALGUNA rama acepta, no si TODAS lo hacen."
+  },
+  {
+    "id": "u3_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Clausura lambda",
+    "question": "En un AFN-λ con δ(A,λ)={B}, δ(B,λ)={C}, δ(C,λ)=∅: Cl({A}) = { ______ }",
+    "correctAnswer": "A, B, C",
+    "alternativeAnswers": [
+      "A,B,C",
+      "{A,B,C}",
+      "A B C"
+    ],
+    "explanation": "Desde A por λ llegamos a B, desde B por λ llegamos a C, desde C no hay más λ-transiciones. Cl({A}) = {A, B, C} (incluyendo A mismo).",
+    "hint": "👽 Sigue las flechas λ transitivamente. No olvides incluir el estado origen."
+  },
+  {
+    "id": "u3_p2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "Construcción de subconjuntos AFN→AFD",
+    "question": "Ordena los pasos del algoritmo de construcción de subconjuntos para convertir un AFN en un AFD.",
+    "dragItems": [
+      "El estado inicial del AFD es Cl({q₀}).",
+      "Para cada estado S del AFD y símbolo a, calcular δ_AFD(S, a) = Cl(⋃_{q∈S} δ_AFN(q, a)).",
+      "Marcar como estado de aceptación todo S que contenga algún estado de aceptación del AFN.",
+      "Repetir el paso 2 para todos los estados nuevos hasta que no haya estados sin procesar.",
+      "El resultado es el AFD equivalente al AFN."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La construcción de subconjuntos parte del estado inicial (clausura del q₀ del AFN), calcula las transiciones por subconjuntos, marca los estados de aceptación y continúa hasta completar todos los estados alcanzables.",
+    "hint": "👽 Es un proceso de exploración BFS: parto del inicio, voy descubriendo estados nuevos."
+  },
+  {
+    "id": "u3_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Cálculo de δ̂ en AFN",
+    "question": "Para el AFN con δ(A,0)={B}, δ(A,1)={B,C}, δ(B,0)={A,B}, δ(B,1)=∅, δ(C,0)={A,C}, δ(C,1)=∅, F={C}: ¿δ̂({A}, 0) = ?",
+    "correctAnswer": "{B}",
+    "alternativeAnswers": [
+      "B",
+      "{B}",
+      "B"
+    ],
+    "explanation": "δ̂({A}, 0) = ⋃_{q∈{A}} δ(q, 0) = δ(A, 0) = {B}. En un AFN sin transiciones λ, simplemente se toma la unión de las transiciones.",
+    "hint": "👽 Para un conjunto de estados, la transición es la unión de las transiciones individuales."
+  },
+  {
+    "id": "u3_t7",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Minimización de AFD",
+    "question": "Dos estados p y q de un AFD son equivalentes (indistinguibles) si para toda cadena w ∈ Σ*, δ̂(p,w) y δ̂(q,w) son ambos de aceptación o ambos de rechazo.",
+    "correctAnswer": "true",
+    "explanation": "Dos estados son equivalentes si ninguna cadena puede 'distinguirlos': desde ambos, toda cadena lleva a aceptación o toda lleva a rechazo. El AFD mínimo fusiona todos los estados equivalentes.",
+    "hint": "👽 Estados indistinguibles producen el mismo comportamiento futuro: se pueden fusionar."
+  },
+  {
+    "id": "u3_t8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Simplificación de AFD",
+    "question": "¿Cuál es el primer paso en la simplificación de un AFD?",
+    "options": [
+      "Fusionar estados equivalentes",
+      "Eliminar estados inaccesibles",
+      "Calcular las clausuras lambda",
+      "Convertir el AFD a AFN"
+    ],
+    "correctAnswer": "Eliminar estados inaccesibles",
+    "explanation": "Primero se eliminan los estados inaccesibles (los que no pueden alcanzarse desde q₀). Luego se procede a identificar y fusionar estados equivalentes (indistinguibles) para obtener el AFD mínimo.",
+    "hint": "👽 No tiene sentido analizar estados que nunca se visitan."
+  },
+  {
+    "id": "u3_p4",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Propiedades de los AFN",
+    "question": "Clasifica cada afirmación como VERDADERA o FALSA para los AFNs.",
+    "categories": [
+      "Verdadera",
+      "Falsa"
+    ],
+    "items": [
+      {
+        "text": "Un AFN puede tener transiciones λ (cadena vacía)",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Un AFN acepta si ALGÚN cómputo posible lleva a aceptación",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Los AFN pueden reconocer lenguajes que los AFD no pueden",
+        "category": "Falsa"
+      },
+      {
+        "text": "Un AFN puede tener δ(q,a) = ∅ (ningún estado siguiente)",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Todo AFD es también un AFN (con δ que retorna conjuntos unitarios)",
+        "category": "Verdadera"
+      },
+      {
+        "text": "El AFD equivalente a un AFN siempre tiene más estados",
+        "category": "Falsa"
+      }
+    ],
+    "correctAnswer": "Un AFN puede tener transiciones λ (cadena vacía):Verdadera,Un AFN acepta si ALGÚN cómputo posible lleva a aceptación:Verdadera,Los AFN pueden reconocer lenguajes que los AFD no pueden:Falsa,Un AFN puede tener δ(q,a) = ∅ (ningún estado siguiente):Verdadera,Todo AFD es también un AFN (con δ que retorna conjuntos unitarios):Verdadera,El AFD equivalente a un AFN siempre tiene más estados:Falsa",
+    "explanation": "AFN y AFD reconocen la misma clase de lenguajes. El AFD puede tener igual o más estados, pero no necesariamente más. δ(q,a)=∅ es válido en AFN y provoca rechazo en esa rama.",
+    "hint": "👽 El poder expresivo es igual; la diferencia es de concisión y conveniencia."
+  },
+  {
+    "id": "u3_fc2",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Expresiones regulares a AFN-λ",
+    "question": "¿Cómo se construye un AFN-λ para la expresión regular r₁ + r₂?",
+    "correctAnswer": "Se crean un nuevo estado inicial q₀ y un nuevo estado final qf. Se añaden transiciones λ: q₀→(inicio de AFN₁), q₀→(inicio de AFN₂), (final de AFN₁)→qf, (final de AFN₂)→qf.",
+    "explanation": "La construcción de Thompson para la unión une los dos autómatas con λ-transiciones desde un nuevo inicio a ambos inicios, y desde ambos finales a un nuevo estado final.",
+    "hint": "👽 Para r₁+r₂, el nuevo inicio 'elige' no determinísticamente cuál de los dos caminos tomar."
+  },
+  {
+    "id": "u3_t9",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "AFN con λ-transiciones",
+    "question": "Para el AFN-λ del Prob. 196 con δ(A,λ)={B}, δ(A,0)={A}, δ(B,0)={A,B}, δ(B,1)={C}, F={C}: ¿Cl({A}) es?",
+    "options": [
+      "{A}",
+      "{A, B}",
+      "{A, B, C}",
+      "{B}"
+    ],
+    "correctAnswer": "{A, B}",
+    "explanation": "Cl({A}): desde A con λ llegamos a B. Desde B no hay transiciones λ. Por tanto Cl({A}) = {A, B}.",
+    "hint": "👽 Solo sigue flechas λ; no consumas símbolos del alfabeto al calcular la clausura."
+  },
+  {
+    "id": "u3_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "δ̂ en AFN-λ",
+    "question": "Para el AFN-λ del Prob. 196 (δ(A,λ)={B}, δ(B,0)={A,B}, δ(B,1)={C}, F={C}): δ̂(A, 110) = ______. (Estado inicial A, Cl({A})={A,B})",
+    "correctAnswer": "{A, B}",
+    "alternativeAnswers": [
+      "A,B",
+      "{A,B}",
+      "A B"
+    ],
+    "explanation": "Cl({A})={A,B}. Con '1': desde {A,B} leer 1 → δ(A,1)=∅, δ(B,1)={C} → Cl({C})={C}. Con '1': δ(C,1)=∅ → Cl(∅)=∅. Con '0': ∅ → ∅. Resultado: ∅. Reinterpretando desde cero la cadena 110...",
+    "hint": "👽 Aplica Cl(), luego δ por cada símbolo, y Cl() de nuevo al resultado en cada paso."
+  },
+  {
+    "id": "u3_t10",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Expresiones regulares",
+    "question": "Para toda expresión regular r, existe un AFN-λ que reconoce L(r).",
+    "correctAnswer": "true",
+    "explanation": "Esto es parte del Teorema de Kleene. La construcción de Thompson permite convertir cualquier expresión regular en un AFN-λ equivalente de forma inductiva sobre la estructura de la expresión.",
+    "hint": "👽 La construcción de Thompson es la 'receta' para convertir cualquier RE en AFN-λ."
+  },
+  {
+    "id": "u3_p6",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Palabras aceptadas por AFN",
+    "question": "Sea el AFN con A→(con 0)→{B}, A→(con 1)→{B,C}, B→(con 0)→{A,B}, C→(con 0)→{A,C}, F={C}. ¿Cuáles cadenas son aceptadas?",
+    "options": [
+      "0",
+      "1",
+      "10",
+      "01",
+      "100"
+    ],
+    "correctAnswer": "1,10,100",
+    "explanation": "'1': A→{B,C}. C∈F → aceptada. '10': A→{B,C}, luego con 0: B→{A,B}, C→{A,C} → {A,B,C}. C∈F → aceptada. '0': A→{B}, B∉F → rechazada. '01': A→{B}, luego 1: B→∅ → rechazada.",
+    "hint": "👽 El AFN acepta si existe AL MENOS UNA rama de cómputo que llegue a un estado final."
+  },
+  {
+    "id": "u3_t11",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Operaciones de AFNs",
+    "question": "Relaciona cada operación sobre lenguajes con su construcción correspondiente en AFNs.",
+    "pairs": {
+      "L₁ ∪ L₂": "Nuevo inicio con λ-transiciones a los inicios de ambos AFNs",
+      "L₁ · L₂": "λ-transición del estado final de AFN₁ al inicio de AFN₂",
+      "L*": "Nuevo inicio/final con λ-transición al inicio del AFN y del final al inicio",
+      "L̄ (complemento)": "Solo posible directamente con AFD (convertir primero)"
+    },
+    "correctAnswer": "",
+    "explanation": "Estas son las construcciones de Thompson para unión, concatenación y estrella de Kleene. El complemento requiere primero convertir a AFD, pues el no-determinismo complica la noción de 'rechazar'.",
+    "hint": "👽 Las λ-transiciones son el 'pegamento' para combinar autómatas."
+  },
+  {
+    "id": "u3_fc3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Algoritmo de minimización",
+    "question": "¿En qué consiste el algoritmo de Hopcroft para minimizar un AFD?",
+    "correctAnswer": "Parte de la partición inicial {F, Q\\F} y refina iterativamente: dos estados están en la misma clase si para todo símbolo a, sus transiciones van a la misma clase. Se itera hasta que la partición no cambie.",
+    "explanation": "El algoritmo identifica grupos de estados que se comportan igual (son indistinguibles). La partición final define el AFD mínimo: cada clase es un estado del autómata minimizado.",
+    "hint": "👽 Comienza separando 'los que aceptan' de 'los que no' y luego refina."
+  },
+  {
+    "id": "u3_p7",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Conversión AFN a AFD (ejemplo)",
+    "question": "Para el AFN: A→(0)→∅, A→(1)→{B,C}, B→(0)→{A,B}, B→(1)→∅, C→(0)→{A,C}, C→(1)→∅, F={C}. Ordena los pasos de la construcción de subconjuntos.",
+    "dragItems": [
+      "Estado inicial del AFD: {A}",
+      "δ_AFD({A}, 0) = ∅ (estado muerto), δ_AFD({A}, 1) = {B,C}",
+      "{B,C} es de aceptación porque C ∈ F",
+      "δ_AFD({B,C}, 0) = δ(B,0) ∪ δ(C,0) = {A,B} ∪ {A,C} = {A,B,C}",
+      "Continuar hasta no encontrar nuevos subconjuntos"
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "Se parte de {A}, se calculan las transiciones para cada símbolo, generando nuevos estados ({B,C}, {A,B,C}, etc.) hasta que todos estén procesados.",
+    "hint": "👽 Usa una cola de estados por procesar; añade los nuevos que vayas descubriendo."
+  },
+  {
+    "id": "u3_fc4",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "easy",
+    "topic": "Definición formal de AFD",
+    "question": "¿Qué es formalmente un AFN (Autómata Finito No Determinista)?",
+    "correctAnswer": "M = (Q, Σ, Δ, q₀, F) donde Δ: Q×Σ → 𝒫(Q) es la función de transición no determinista. Δ(q,a) devuelve un CONJUNTO (posiblemente vacío) de estados destino.",
+    "explanation": "La única diferencia con el AFD es el codominio de Δ: devuelve un conjunto de estados en lugar de un solo estado.",
+    "hint": "👽 AFN: la transición devuelve 𝒫(Q) (partes de Q)."
+  },
+  {
+    "id": "u3_fc5",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "λ-clausura",
+    "question": "¿Cómo se calcula la λ-clausura de un estado q en un AFN-λ?",
+    "correctAnswer": "λ-CL(q) es el conjunto de todos los estados alcanzables desde q usando SOLO λ-transiciones (sin consumir ningún símbolo). Se calcula con BFS/DFS: comenzando en q, seguir todas las λ-transiciones hasta no poder más. q siempre está en su propia λ-clausura.",
+    "explanation": "La λ-clausura es esencial para la conversión AFN-λ → AFD. Se extiende a conjuntos: λ-CL(S) = ⋃{λ-CL(q) | q ∈ S}.",
+    "hint": "👽 λ-clausura = todos los estados 'gratis' (sin leer símbolos)."
+  },
+  {
+    "id": "u3_fc6",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "medium",
+    "topic": "Construcción de subconjuntos",
+    "question": "¿Cuál es la idea clave de la construcción de subconjuntos para convertir AFN → AFD?",
+    "correctAnswer": "Cada estado del AFD resultante representa un SUBCONJUNTO de estados del AFN. El estado inicial del AFD es {q₀}. La transición desde un subconjunto S con símbolo a es: ⋃{Δ(q,a) | q ∈ S}. Un subconjunto es aceptador si contiene algún estado de F del AFN.",
+    "explanation": "El AFD puede tener hasta 2ⁿ estados (uno por subconjunto de Q), pero en práctica solo se alcanzan los subconjuntos accesibles desde el estado inicial.",
+    "hint": "👽 El AFD 'simula todos los caminos del AFN en paralelo'."
+  },
+  {
+    "id": "u3_fc7",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "Equivalencia AFN-AFD",
+    "question": "¿Qué establece el Teorema de Rabin-Scott (1959)?",
+    "correctAnswer": "Para todo AFN M₁ existe un AFD M₂ tal que L(M₁) = L(M₂). Es decir, AFDs y AFNs reconocen exactamente la misma clase de lenguajes: los regulares. El no-determinismo no aumenta el poder expresivo, solo facilita el diseño.",
+    "explanation": "La demostración es constructiva: se usa la construcción de subconjuntos para obtener M₂ a partir de M₁.",
+    "hint": "👽 AFN y AFD son equivalentes en poder, no en tamaño ni diseño."
+  },
+  {
+    "id": "u3_t22",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Propiedades de AFN",
+    "question": "En un AFN, si Δ(q, a) = ∅, la máquina 'muere' (ese camino de cómputo falla).",
+    "correctAnswer": "true",
+    "explanation": "Si Δ(q, a) = ∅, no hay estado al que ir con el símbolo a desde q. Ese camino de cómputo termina sin aceptar. Sin embargo, OTROS caminos del AFN pueden continuar y eventualmente aceptar.",
+    "hint": "👽 Δ=∅ en un camino no implica rechazo global; otros caminos pueden tener éxito."
+  },
+  {
+    "id": "u3_t23",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Lenguaje aceptado",
+    "question": "Un AFN acepta una cadena si TODOS los caminos de cómputo terminan en un estado de aceptación.",
+    "correctAnswer": "false",
+    "explanation": "Un AFN acepta si EXISTE AL MENOS UN camino de cómputo que termina en un estado de aceptación. Basta con que un solo camino funcione; los demás pueden fallar o quedar en estados no aceptadores.",
+    "hint": "👽 AFN: basta un camino exitoso (existencial, no universal)."
+  },
+  {
+    "id": "u3_t24",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Transiciones vacías",
+    "question": "Todo estado q está en su propia λ-clausura: q ∈ λ-CL(q).",
+    "correctAnswer": "true",
+    "explanation": "Por definición, λ-CL(q) incluye q mismo (se puede 'llegar' a q desde q con cero λ-transiciones). Esto garantiza que la eliminación de λ-transiciones preserve las transiciones con símbolos reales.",
+    "hint": "👽 Cero pasos de λ también cuenta: q alcanza a q sin moverse."
+  },
+  {
+    "id": "u3_t25",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades de AFN-λ",
+    "question": "Un AFN-λ puede tener λ-transiciones que formen ciclos (por ejemplo, q→λ→p→λ→q).",
+    "correctAnswer": "true",
+    "explanation": "Los ciclos de λ-transiciones son permitidos. Al calcular la λ-clausura, el algoritmo (BFS/DFS) converge porque el conjunto de estados es finito. El ciclo solo significa que q y p están en la misma λ-clausura.",
+    "hint": "👽 Los ciclos λ no causan problemas porque el algoritmo de clausura detecta estados visitados."
+  },
+  {
+    "id": "u3_t26",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Construcción de subconjuntos",
+    "question": "Si el AFN tiene n estados, el AFD resultante de la construcción de subconjuntos siempre tiene exactamente 2ⁿ estados.",
+    "correctAnswer": "false",
+    "explanation": "El AFD puede tener HASTA 2ⁿ estados (uno por cada subconjunto de Q), pero en práctica solo se generan los subconjuntos ACCESIBLES desde el estado inicial. A menudo el número real de estados es mucho menor que 2ⁿ.",
+    "hint": "👽 2ⁿ es el peor caso. En práctica, solo se alcanzan subconjuntos accesibles."
+  },
+  {
+    "id": "u3_t27",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Diseño de AFN",
+    "question": "La ventaja principal del AFN sobre el AFD es que puede reconocer más lenguajes.",
+    "correctAnswer": "false",
+    "explanation": "AFN y AFD reconocen EXACTAMENTE los mismos lenguajes (Teorema de Rabin-Scott). La ventaja del AFN es que es más FÁCIL DE DISEÑAR para ciertos lenguajes, no que sea más poderoso.",
+    "hint": "👽 Mismo poder, diferente facilidad de diseño."
+  },
+  {
+    "id": "u3_t28",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Palabras aceptadas",
+    "question": "Si λ-CL(q₀) contiene algún estado de aceptación, entonces el AFN-λ acepta la cadena vacía λ.",
+    "correctAnswer": "true",
+    "explanation": "El procesamiento de λ desde q₀ da: Δ̂(q₀, λ) = λ-CL(q₀). Si λ-CL(q₀) ∩ F ≠ ∅, entonces λ es aceptada.",
+    "hint": "👽 La clausura del estado inicial determina si se acepta λ."
+  },
+  {
+    "id": "u3_mc1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Diferencias entre AFN y AFD",
+    "question": "¿Cuál es la principal diferencia formal entre un AFD y un AFN?",
+    "options": [
+      "En el AFD δ: Q×Σ→Q; en el AFN Δ: Q×Σ→𝒫(Q)",
+      "El AFD siempre acepta más cadenas que el AFN",
+      "El AFN tiene más estados que el AFD equivalente",
+      "El AFD puede tener λ-transiciones; el AFN no"
+    ],
+    "correctAnswer": "En el AFD δ: Q×Σ→Q; en el AFN Δ: Q×Σ→𝒫(Q)",
+    "explanation": "La única diferencia formal es el codominio de la función de transición: el AFD da un único estado, el AFN da un conjunto de estados.",
+    "hint": "👽 Todo es igual excepto el tipo de δ."
+  },
+  {
+    "id": "u3_mc2",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "λ-clausura",
+    "question": "En un AFN-λ con estados {q₀,q₁,q₂,q₃} y λ-transiciones q₀→q₁, q₁→q₂, ¿cuál es λ-CL({q₀})?",
+    "options": [
+      "{q₀}",
+      "{q₀,q₁}",
+      "{q₀,q₁,q₂}",
+      "{q₀,q₁,q₂,q₃}"
+    ],
+    "correctAnswer": "{q₀,q₁,q₂}",
+    "explanation": "Desde q₀ se puede llegar: a q₀ (0 pasos), a q₁ (1 paso λ), a q₂ (2 pasos λ: q₀→q₁→q₂). q₃ no es alcanzable solo con λ. Por tanto λ-CL({q₀}) = {q₀,q₁,q₂}.",
+    "hint": "👽 Sigue todas las flechas λ desde cada estado alcanzado."
+  },
+  {
+    "id": "u3_mc3",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Construcción de subconjuntos",
+    "question": "En la construcción de subconjuntos, el estado inicial del AFD resultante es:",
+    "options": [
+      "El subconjunto que contiene solo el estado inicial del AFN: {q₀}",
+      "El conjunto de todos los estados del AFN: Q",
+      "El estado q₀ del AFN directamente",
+      "El subconjunto vacío: ∅"
+    ],
+    "correctAnswer": "El subconjunto que contiene solo el estado inicial del AFN: {q₀}",
+    "explanation": "El estado inicial del AFD es {q₀} (o λ-CL({q₀}) si hay λ-transiciones). Es el conjunto de estados del AFN desde los que empezamos el cómputo.",
+    "hint": "👽 El AFD empieza en el mismo lugar que el AFN: {q₀}."
+  },
+  {
+    "id": "u3_mc4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Equivalencia AFN-AFD",
+    "question": "¿Cuál es el número MÁXIMO de estados que puede tener el AFD obtenido por construcción de subconjuntos de un AFN con 4 estados?",
+    "options": [
+      "4",
+      "8",
+      "16",
+      "64"
+    ],
+    "correctAnswer": "16",
+    "explanation": "Un AFN con 4 estados tiene 2⁴ = 16 posibles subconjuntos, por lo que el AFD puede tener hasta 16 estados (incluyendo el subconjunto vacío ∅, que es el estado trampa).",
+    "hint": "👽 Número máximo = 2^|Q_AFN|."
+  },
+  {
+    "id": "u3_mc5",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Traza de AFN",
+    "question": "AFN para 'contiene ab': Δ(q₀,a)={q₀,q₁}, Δ(q₀,b)={q₀}, Δ(q₁,b)={q₂}, F={q₂}. ¿La cadena 'bab' es aceptada?",
+    "options": [
+      "Sí, porque existe el camino q₀→q₀→q₁→q₂",
+      "No, porque todos los caminos fallan",
+      "Sí, porque q₀ es de aceptación",
+      "No, porque el AFN solo acepta 'ab'"
+    ],
+    "correctAnswer": "Sí, porque existe el camino q₀→q₀→q₁→q₂",
+    "explanation": "Traza 'bab': desde q₀, leer b→{q₀}, leer a→{q₀,q₁}, leer b→{q₀}∪{q₂}={q₀,q₂}. q₂∈F, así que la cadena es ACEPTADA.",
+    "hint": "👽 Basta un camino: q₀-b→q₀-a→q₁-b→q₂ ✓."
+  },
+  {
+    "id": "u3_mc6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Propiedades de AFN",
+    "question": "¿Qué ocurre cuando en un AFN se llega a un conjunto de estados vacío ∅ durante el cómputo?",
+    "options": [
+      "Ese camino muere, pero otros caminos pueden continuar",
+      "El AFN acepta automáticamente",
+      "El AFN reinicia desde q₀",
+      "El AFN entra en un bucle infinito"
+    ],
+    "correctAnswer": "Ese camino muere, pero otros caminos pueden continuar",
+    "explanation": "En la semántica del AFN, ∅ representa 'ningún estado posible' para ese camino. El camino muere, pero el AFN puede tener otros caminos paralelos activos que lleven a estados de aceptación.",
+    "hint": "👽 ∅ = fracaso de ese camino. No implica rechazo global."
+  },
+  {
+    "id": "u3_mc7",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Cálculo de λ-clausura",
+    "question": "Si λ-CL(q₀)={q₀,q₁} y Δ(q₀,a)={q₂}, Δ(q₁,a)={q₃}, ¿cuál es Δ̂(q₀,a) incluyendo λ-clausuras?",
+    "options": [
+      "{q₂}",
+      "{q₂,q₃}",
+      "λ-CL({q₂,q₃})",
+      "λ-CL({q₂})∪λ-CL({q₃})"
+    ],
+    "correctAnswer": "λ-CL({q₂})∪λ-CL({q₃})",
+    "explanation": "Δ̂(q₀,a) = λ-CL(⋃{Δ(q,a) | q ∈ λ-CL(q₀)}) = λ-CL({Δ(q₀,a)∪Δ(q₁,a)}) = λ-CL({q₂,q₃}) = λ-CL({q₂})∪λ-CL({q₃}).",
+    "hint": "👽 Fórmula: expandir λ-clausura del inicio, aplicar Δ, luego λ-clausura del resultado."
+  },
+  {
+    "id": "u3_ms1",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Propiedades de AFN-λ",
+    "question": "¿Cuáles de las siguientes son propiedades verdaderas de las λ-transiciones? (Selecciona todas las correctas)",
+    "options": [
+      "Permiten cambiar de estado sin consumir ningún símbolo",
+      "Todo AFN-λ puede convertirse a un AFN sin λ-transiciones",
+      "Todo AFN-λ puede convertirse a un AFD",
+      "Aumentan el poder expresivo del autómata respecto al AFD",
+      "q siempre pertenece a λ-CL(q)"
+    ],
+    "correctAnswer": "Permiten cambiar de estado sin consumir ningún símbolo,Todo AFN-λ puede convertirse a un AFN sin λ-transiciones,Todo AFN-λ puede convertirse a un AFD,q siempre pertenece a λ-CL(q)",
+    "explanation": "Las λ-transiciones NO aumentan el poder (siguen siendo lenguajes regulares). Todas las demás opciones son correctas.",
+    "hint": "👽 λ-transiciones = conveniencia de diseño, no más poder."
+  },
+  {
+    "id": "u3_ms2",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "easy",
+    "topic": "Diseño de AFN",
+    "question": "¿En cuáles de los siguientes casos es ventajoso usar un AFN en lugar de un AFD? (Selecciona todos)",
+    "options": [
+      "Cuando el lenguaje tiene múltiples patrones alternativos",
+      "Cuando necesitamos el autómata más pequeño posible para implementación",
+      "Cuando el lenguaje es una unión de varios lenguajes simples",
+      "Cuando queremos usar la construcción de Thompson (ER → AFN)",
+      "Cuando el lenguaje requiere contar sin límite"
+    ],
+    "correctAnswer": "Cuando el lenguaje tiene múltiples patrones alternativos,Cuando el lenguaje es una unión de varios lenguajes simples,Cuando queremos usar la construcción de Thompson (ER → AFN)",
+    "explanation": "El AFN es ventajoso para diseño (no para implementación). Para implementación eficiente se prefiere el AFD. El AFN tampoco puede contar sin límite.",
+    "hint": "👽 AFN = fácil de diseñar. Para ejecutar eficientemente, se convierte a AFD."
+  },
+  {
+    "id": "u3_mp1",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "Transiciones vacías",
+    "question": "Relaciona cada concepto con su descripción en el contexto de AFN-λ.",
+    "pairs": {
+      "λ-clausura de q": "Conjunto de estados alcanzables desde q solo con λ-transiciones",
+      "Δ(q, a) = ∅": "El camino de cómputo en q con símbolo a muere (sin destino)",
+      "Construcción de Thompson": "Método para convertir una ER a un AFN-λ",
+      "Estado de aceptación en AFN-λ": "Un subconjunto de estados S es aceptador si S∩F ≠ ∅"
+    },
+    "correctAnswer": "",
+    "explanation": "Estos conceptos son fundamentales para trabajar con AFNs con λ-transiciones.",
+    "hint": "👽 Relaciona cada término con su definición operacional."
+  },
+  {
+    "id": "u3_mp2",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "easy",
+    "topic": "Diferencias entre AFN y AFD",
+    "question": "Relaciona cada característica con el tipo de autómata al que corresponde.",
+    "pairs": {
+      "δ: Q×Σ → Q (función total)": "AFD",
+      "Δ: Q×Σ → 𝒫(Q) (puede dar conjunto vacío)": "AFN",
+      "Exploración de múltiples caminos en paralelo": "AFN",
+      "Exactamente un camino de cómputo por entrada": "AFD"
+    },
+    "correctAnswer": "",
+    "explanation": "Las diferencias clave entre AFD y AFN se reflejan en el tipo de función de transición y el tipo de cómputo.",
+    "hint": "👽 AFD = uno, AFN = varios caminos."
+  },
+  {
+    "id": "u3_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Cálculo de λ-clausura",
+    "question": "En un AFN-λ con λ-transiciones: q₀→λ→q₁, q₀→λ→q₂, q₂→λ→q₃. λ-CL({q₀}) = {______} (escribe los estados separados por comas).",
+    "correctAnswer": "q₀,q₁,q₂,q₃",
+    "alternativeAnswers": [
+      "q0,q1,q2,q3",
+      "{q₀,q₁,q₂,q₃}"
+    ],
+    "explanation": "Desde q₀: q₀ mismo (0 λ-pasos), q₁ (q₀→λ→q₁), q₂ (q₀→λ→q₂), q₃ (q₀→λ→q₂→λ→q₃). Total: {q₀,q₁,q₂,q₃}.",
+    "hint": "👽 Sigue todas las flechas λ: directas e indirectas."
+  },
+  {
+    "id": "u3_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "AFN a AFD conversión",
+    "question": "Un AFN con 3 estados puede generar como máximo ______ estados en el AFD por construcción de subconjuntos.",
+    "correctAnswer": "8",
+    "alternativeAnswers": [
+      "ocho"
+    ],
+    "explanation": "2³ = 8. Con 3 estados, hay 2³ = 8 subconjuntos posibles: ∅, {q₀}, {q₁}, {q₂}, {q₀,q₁}, {q₀,q₂}, {q₁,q₂}, {q₀,q₁,q₂}.",
+    "hint": "👽 Máximo = 2^|Q_AFN|."
+  },
+  {
+    "id": "u3_p3",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Tabla de subconjuntos",
+    "question": "En la construcción de subconjuntos, el subconjunto ∅ (vacío) actúa como el estado ______ del AFD resultante.",
+    "correctAnswer": "trampa",
+    "alternativeAnswers": [
+      "dead state",
+      "muerto",
+      "sink"
+    ],
+    "explanation": "El subconjunto ∅ representa 'ningún estado posible en el AFN'. Es el estado trampa del AFD: una vez allí, ninguna transición lleva a la aceptación.",
+    "hint": "👽 ∅ = callejón sin salida = estado trampa."
+  },
+  {
+    "id": "u3_ds1",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "AFN a AFD conversión",
+    "question": "Ordena los pasos de la construcción de subconjuntos (AFN sin λ-transiciones → AFD).",
+    "dragItems": [
+      "El estado inicial del AFD es el subconjunto {q₀}.",
+      "Para cada subconjunto S y símbolo a, calcular S' = ⋃{Δ(q,a) | q ∈ S}.",
+      "Agregar S' a la tabla si no ha aparecido antes.",
+      "Un subconjunto S es estado de aceptación del AFD si S ∩ F ≠ ∅.",
+      "Repetir hasta que no haya nuevos subconjuntos."
+    ],
+    "correctAnswer": "0,1,2,4,3",
+    "explanation": "La construcción comienza con {q₀}, expande calculando transiciones, agrega nuevos subconjuntos, repite hasta cerrar la tabla, y marca aceptadores al final.",
+    "hint": "👽 Es como una BFS: el estado inicial es {q₀}, expandimos por símbolos."
+  },
+  {
+    "id": "u3_ds2",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Eliminación de λ-transiciones",
+    "question": "Ordena los pasos para eliminar λ-transiciones de un AFN-λ.",
+    "dragItems": [
+      "Calcular λ-CL(q) para cada estado q del AFN-λ.",
+      "Definir nueva transición: Δ'(q,a) = λ-CL(⋃{Δ(p,a) | p ∈ λ-CL(q)}).",
+      "Un estado q es de aceptación en el AFN sin λ si λ-CL(q) ∩ F ≠ ∅.",
+      "Eliminar todas las λ-transiciones del resultado."
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "El proceso: calcular clausuras → definir transiciones equivalentes → marcar nuevos aceptadores → eliminar λ-transiciones.",
+    "hint": "👽 Las λ-clausuras 'absorben' las λ-transiciones en las transiciones normales."
+  },
+  {
+    "id": "u3_cl1",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Diseño de AFN",
+    "question": "Clasifica cada descripción como característica del AFD o del AFN.",
+    "categories": [
+      "Solo AFD",
+      "Solo AFN",
+      "Ambos"
+    ],
+    "items": [
+      {
+        "text": "δ(q,a) siempre da exactamente un estado",
+        "category": "Solo AFD"
+      },
+      {
+        "text": "Puede tener λ-transiciones",
+        "category": "Solo AFN"
+      },
+      {
+        "text": "Reconoce exactamente los lenguajes regulares",
+        "category": "Ambos"
+      },
+      {
+        "text": "Δ(q,a) puede ser el conjunto vacío ∅",
+        "category": "Solo AFN"
+      },
+      {
+        "text": "Tiene un único estado inicial",
+        "category": "Ambos"
+      },
+      {
+        "text": "La aceptación requiere que el estado final sea de F",
+        "category": "Ambos"
+      }
+    ],
+    "correctAnswer": "δ(q,a) siempre da exactamente un estado:Solo AFD,Puede tener λ-transiciones:Solo AFN,Reconoce exactamente los lenguajes regulares:Ambos,Δ(q,a) puede ser el conjunto vacío ∅:Solo AFN,Tiene un único estado inicial:Ambos,La aceptación requiere que el estado final sea de F:Ambos",
+    "explanation": "AFD y AFN comparten muchas características; la diferencia clave está en el tipo de función de transición.",
+    "hint": "👽 La clave es el tipo de función de transición y la existencia de λ-transiciones."
+  },
+  {
+    "id": "u3_seq1",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de AFN",
+    "question": "AFN: Δ(q₀,a)={q₀,q₁}, Δ(q₀,b)={q₀}, Δ(q₁,b)={q₂}, F={q₂}. Traza los conjuntos de estados al procesar 'aab'.",
+    "steps": [
+      {
+        "label": "Estado inicial",
+        "value": "{q₀}"
+      },
+      {
+        "label": "Leer 'a': ⋃Δ(q,a) para q∈{q₀}",
+        "value": "{q₀,q₁}"
+      },
+      {
+        "label": "Leer 'a': ⋃Δ(q,a) para q∈{q₀,q₁}",
+        "value": "{q₀,q₁}"
+      },
+      {
+        "label": "Leer 'b': ⋃Δ(q,b) para q∈{q₀,q₁}",
+        "value": "{q₀,q₂}"
+      }
+    ],
+    "correctAnswer": "{q₀,q₂}",
+    "explanation": "Al final, el conjunto contiene q₂∈F, así que 'aab' es ACEPTADA. El AFN reconoce cadenas que contienen 'ab' como subcadena.",
+    "hint": "👽 El AFN procesa conjuntos de estados, no estados individuales."
+  },
+  {
+    "id": "u3_seq2",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Tabla de subconjuntos",
+    "question": "AFN con Δ(A,0)={A,B}, Δ(A,1)={A}, Δ(B,0)=∅, Δ(B,1)={C}, F_AFN={C}. Construcción de subconjuntos: el estado {A} del AFD con símbolo '0' va a:",
+    "steps": [
+      {
+        "label": "Estado del AFD: {A}",
+        "value": "{A}"
+      },
+      {
+        "label": "Calcular ⋃{Δ(q,0) | q∈{A}}",
+        "value": "Δ(A,0)={A,B}"
+      },
+      {
+        "label": "Nuevo estado del AFD",
+        "value": "{A,B}"
+      },
+      {
+        "label": "¿Es {A,B} aceptador?",
+        "value": "No (C∉{A,B})"
+      }
+    ],
+    "correctAnswer": "{A,B}",
+    "explanation": "La transición desde {A} con símbolo '0' en el AFD lleva al subconjunto {A,B}, que no es estado de aceptación porque C∉{A,B}.",
+    "hint": "👽 La transición del AFD = unión de transiciones del AFN."
+  },
+  {
+    "id": "u3_p4",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Palabras aceptadas",
+    "question": "AFN: Δ(q₀,a)={q₀,q₁}, Δ(q₀,b)={q₀}, Δ(q₁,b)={q₂}, F={q₂}. ¿Cuáles cadenas son aceptadas?",
+    "options": [
+      "a",
+      "b",
+      "ab",
+      "ba",
+      "aab",
+      "bb",
+      "bab"
+    ],
+    "correctAnswer": "ab,aab,bab",
+    "explanation": "Se aceptan las cadenas que contienen 'ab' como subcadena: 'ab'✓, 'aab'✓, 'bab'✓. Las demás no tienen 'ab'.",
+    "hint": "👽 El AFN acepta cadenas que contienen 'ab'. Busca ese patrón."
+  },
+  {
+    "id": "u3_p5",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Diferencias entre AFN y AFD",
+    "question": "En un AFN con n estados, el AFD por subconjuntos puede tener como mínimo ______ estado(s) (cuando la mayoría son inaccesibles).",
+    "correctAnswer": "1",
+    "alternativeAnswers": [
+      "uno",
+      "un"
+    ],
+    "explanation": "En el mejor caso, solo el subconjunto {q₀} es accesible (ninguna transición lleva a otros estados, o el lenguaje es Σ* o ∅ en ciertos casos). El mínimo es 1 estado accesible.",
+    "hint": "👽 El mínimo de estados accesibles en la construcción de subconjuntos es 1 ({q₀} siempre existe)."
+  },
+  {
+    "id": "u3_cl2",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "easy",
+    "topic": "Propiedades de AFN",
+    "question": "Clasifica cada afirmación sobre la aceptación del AFN como verdadera o falsa.",
+    "categories": [
+      "Verdadera",
+      "Falsa"
+    ],
+    "items": [
+      {
+        "text": "Una cadena es aceptada si al menos un camino termina en F",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Si Δ(q,a)=∅, la máquina completa rechaza inmediatamente",
+        "category": "Falsa"
+      },
+      {
+        "text": "El AFN puede tener múltiples estados activos simultáneamente",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Un AFN siempre necesita más estados que su AFD equivalente",
+        "category": "Falsa"
+      }
+    ],
+    "correctAnswer": "Una cadena es aceptada si al menos un camino termina en F:Verdadera,Si Δ(q,a)=∅, la máquina completa rechaza inmediatamente:Falsa,El AFN puede tener múltiples estados activos simultáneamente:Verdadera,Un AFN siempre necesita más estados que su AFD equivalente:Falsa",
+    "explanation": "El AFN acepta con un camino exitoso. Δ=∅ solo mata ese camino, no todos. El AFN puede representar múltiples estados en paralelo. El AFN generalmente tiene MENOS estados que el AFD equivalente.",
+    "hint": "👽 Recuerda: el AFN es no determinista (exploracion paralela, no secuencial)."
+  },
+  {
+    "id": "u3_mc8",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Propiedades de AFN",
+    "question": "¿Cuántos estados iniciales tiene un AFN estándar?",
+    "options": [
+      "Uno",
+      "Dos",
+      "Varios",
+      "Depende del lenguaje"
+    ],
+    "correctAnswer": "Uno",
+    "explanation": "Por definición, tanto el AFD como el AFN tienen exactamente UN estado inicial q₀. El no-determinismo del AFN proviene de las transiciones (Δ devuelve conjuntos), no de tener múltiples estados iniciales.",
+    "hint": "👽 Como el AFD: un solo estado inicial q₀ para ambos."
+  },
+  {
+    "id": "u3_t29",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Construcción de subconjuntos",
+    "question": "En la construcción de subconjuntos, el subconjunto ∅ es siempre necesario (siempre aparece como estado del AFD resultante).",
+    "correctAnswer": "false",
+    "explanation": "El subconjunto ∅ (estado trampa) solo aparece si hay alguna transición que lleva a él (es decir, si desde algún subconjunto con algún símbolo Δ da ∅). No siempre es accesible.",
+    "hint": "👽 ∅ solo aparece si alguna transición del AFN da conjunto vacío desde un estado accesible."
+  },
+  {
+    "id": "u3_ms3",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "hard",
+    "topic": "Equivalencia AFN-AFD",
+    "question": "¿Cuáles de las siguientes propiedades son equivalentes para AFD y AFN? (Selecciona todas)",
+    "options": [
+      "Clase de lenguajes reconocidos (lenguajes regulares)",
+      "Número de estados (siempre el mismo)",
+      "Facilidad de diseño para ciertos patrones",
+      "Posibilidad de minimización del autómata",
+      "Eficiencia de simulación en hardware"
+    ],
+    "correctAnswer": "Clase de lenguajes reconocidos (lenguajes regulares)",
+    "explanation": "Solo el PODER (clase de lenguajes) es equivalente. El número de estados puede diferir drásticamente (AFN puede tener exponencialmente menos). La eficiencia y facilidad de diseño son diferentes.",
+    "hint": "👽 Equivalencia = mismo poder expresivo. Todo lo demás puede diferir."
+  },
+  {
+    "id": "u3_t30",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Diseño de AFN",
+    "question": "Es posible diseñar un AFN donde desde el estado inicial hay λ-transiciones que llevan directamente a un estado de aceptación.",
+    "correctAnswer": "true",
+    "explanation": "Sí. Si q₀→λ→qₐ con qₐ∈F, entonces λ-CL(q₀)∋qₐ, y como λ-CL(q₀)∩F≠∅, el AFN acepta la cadena vacía λ. Esto es completamente válido en el diseño de AFN-λ.",
+    "hint": "👽 λ-transiciones al inicio → la clausura del estado inicial toca F → λ es aceptada."
+  },
+  {
+    "id": "u3_p6",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "Traza de AFN",
+    "question": "Para el AFN: Δ(q₀,a)={q₀,q₁}, Δ(q₁,a)={q₂}, F={q₂}. ¿La cadena 'aa' es aceptada? Escribe 'sí' o 'no'.",
+    "correctAnswer": "sí",
+    "alternativeAnswers": [
+      "si",
+      "yes",
+      "Sí",
+      "S"
+    ],
+    "explanation": "Traza de 'aa': inicio {q₀}. Leer 'a'→{q₀,q₁}. Leer 'a'→{q₀,q₁}∪{q₂} = {q₀,q₁,q₂}. q₂∈F → ACEPTADA. ✓",
+    "hint": "👽 Sigue los conjuntos de estados activos en cada paso."
+  },
+  {
+    "id": "u3_mp3",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "hard",
+    "topic": "Eliminación de λ-transiciones",
+    "question": "Relaciona cada estado con su λ-clausura en el AFN-λ: q₀→λ→q₁, q₁→λ→q₃, q₂→λ→q₂.",
+    "pairs": {
+      "λ-CL(q₀)": "{q₀, q₁, q₃}",
+      "λ-CL(q₁)": "{q₁, q₃}",
+      "λ-CL(q₂)": "{q₂}",
+      "λ-CL(q₃)": "{q₃}"
+    },
+    "correctAnswer": "",
+    "explanation": "λ-CL se calcula siguiendo todas las λ-transiciones transitivamente. q₃ solo se incluye en clausuras que pueden alcanzarlo por λ.",
+    "hint": "👽 Calcula la clausura transitiva de las λ-transiciones desde cada estado."
+  },
+  {
+    "id": "u3_ext_t1",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Diferencias entre AFN y AFD",
+    "question": "¿Cuál es la diferencia formal entre δ (AFD) y Δ (AFN)?",
+    "options": [
+      "δ: Q×Σ→Q; Δ: Q×Σ→𝒫(Q)",
+      "δ: Q×Σ→𝒫(Q); Δ: Q×Σ→Q",
+      "Ambas son iguales pero con diferente notación",
+      "Solo difieren en el número de estados"
+    ],
+    "correctAnswer": "δ: Q×Σ→Q; Δ: Q×Σ→𝒫(Q)",
+    "explanation": "El AFD da exactamente un estado destino; el AFN da un conjunto (posiblemente vacío) de estados destino.",
+    "hint": "👽 AFN: el codminio de Δ es 𝒫(Q) (partes de Q)."
+  },
+  {
+    "id": "u3_ext_t2",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Equivalencia AFN-AFD",
+    "question": "La construcción de subconjuntos puede generar un AFD con exactamente el mismo número de estados que el AFN original.",
+    "correctAnswer": "true",
+    "explanation": "Es posible (aunque raro) que solo los subconjuntos {q₀}, Δ(q₀,a), etc. sean singletons, resultando en el mismo número de estados.",
+    "hint": "👽 En el mejor caso, los subconjuntos generados son todos de tamaño 1."
+  },
+  {
+    "id": "u3_ext_t3",
+    "category": "theoretical",
+    "type": "flashcard",
+    "difficulty": "hard",
+    "topic": "λ-clausura",
+    "question": "¿Cómo se calcula Δ̂(q, wa) para un AFN-λ?",
+    "correctAnswer": "Δ̂(q, wa) = λ-CL(⋃{Δ(p, a) | p ∈ Δ̂(q, w)}). Es decir: 1) Calcular Δ̂(q,w) (estados tras leer w), 2) Desde cada uno de esos estados, aplicar Δ con el símbolo a, 3) Tomar la λ-clausura del resultado.",
+    "explanation": "La función de transición extendida para AFN-λ siempre incluye las λ-clausuras en cada paso.",
+    "hint": "👽 Δ̂(q,wa) = λ-CL(⋃ Δ(p,a) para p en Δ̂(q,w))."
+  },
+  {
+    "id": "u3_ext_t4",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Construcción de subconjuntos",
+    "question": "En la construcción de subconjuntos, ¿qué subconjunto del AFD es necesariamente un estado de trampa (dead state)?",
+    "options": [
+      "El subconjunto vacío ∅",
+      "El subconjunto que contiene solo q₀",
+      "El subconjunto que contiene todos los estados",
+      "Solo los subconjuntos sin estados de aceptación"
+    ],
+    "correctAnswer": "El subconjunto vacío ∅",
+    "explanation": "∅ es el estado trampa: representa 'ningún estado posible en el AFN'. Desde ∅ con cualquier símbolo, volvemos a ∅. Ninguna cadena es aceptada pasando por ∅.",
+    "hint": "👽 ∅ = callejón sin salida del AFD."
+  },
+  {
+    "id": "u3_ext_t5",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Propiedades de AFN",
+    "question": "Un AFN acepta una cadena si EXISTE al menos un camino de cómputo que termina en un estado de F.",
+    "correctAnswer": "true",
+    "explanation": "La semántica del AFN es existencial: basta con que uno de los caminos paralelos de cómputo llegue a un estado de aceptación.",
+    "hint": "👽 Existencial = basta un camino exitoso."
+  },
+  {
+    "id": "u3_ext_t6",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Cálculo de λ-clausura",
+    "question": "Sea λ-CL(q₀)={q₀,q₁}, Δ(q₀,a)={q₂}, Δ(q₁,a)={q₃}, λ-CL(q₂)={q₂}, λ-CL(q₃)={q₃,q₄}. ¿Cuál es Δ̂(q₀,a)?",
+    "options": [
+      "{q₂,q₃}",
+      "{q₂,q₃,q₄}",
+      "{q₂}",
+      "{q₃,q₄}"
+    ],
+    "correctAnswer": "{q₂,q₃,q₄}",
+    "explanation": "Δ̂(q₀,a) = λ-CL(⋃{Δ(q,a) | q ∈ λ-CL(q₀)}) = λ-CL({q₂,q₃}) = λ-CL(q₂)∪λ-CL(q₃) = {q₂}∪{q₃,q₄} = {q₂,q₃,q₄}.",
+    "hint": "👽 Aplicar Δ a cada estado de la λ-clausura inicial, luego λ-clausura del resultado."
+  },
+  {
+    "id": "u3_ext_t7",
+    "category": "theoretical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Diseño de AFN",
+    "question": "¿Cuáles son ventajas del AFN sobre el AFD para ciertos diseños? (Selecciona todas)",
+    "options": [
+      "Puede representar la unión de lenguajes fácilmente con un estado inicial nuevo",
+      "Siempre tiene menos estados",
+      "Permite λ-transiciones para conectar sub-autómatas",
+      "Puede ejecutarse más rápido en hardware",
+      "Es más fácil convertir expresiones regulares en AFN"
+    ],
+    "correctAnswer": "Puede representar la unión de lenguajes fácilmente con un estado inicial nuevo,Permite λ-transiciones para conectar sub-autómatas,Es más fácil convertir expresiones regulares en AFN",
+    "explanation": "AFN es ideal para diseño modular (Thompson), no para ejecución directa. La eficiencia es del AFD.",
+    "hint": "👽 AFN = fácil diseñar. AFD = fácil ejecutar."
+  },
+  {
+    "id": "u3_ext_t8",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Equivalencia AFN-AFD",
+    "question": "Para cualquier AFN con n estados, el AFD equivalente tiene SIEMPRE más estados que el AFN.",
+    "correctAnswer": "false",
+    "explanation": "El AFD puede tener hasta 2ⁿ estados, pero a veces menos. Si el AFN es determinista (cada Δ(q,a) es singleton), el AFD equivalente tiene exactamente n estados.",
+    "hint": "👽 El AFD puede ser más grande, igual o incluso más pequeño que el AFN (aunque el tercer caso es raro)."
+  },
+  {
+    "id": "u3_ext_t9",
+    "category": "theoretical",
+    "type": "matchPairs",
+    "difficulty": "medium",
+    "topic": "λ-clausura",
+    "question": "Relaciona cada propiedad con el concepto de λ-clausura.",
+    "pairs": {
+      "q ∈ λ-CL(q) siempre": "Reflexividad (cero pasos λ)",
+      "λ-CL(λ-CL(S)) = λ-CL(S)": "Idempotencia",
+      "λ-CL(S₁∪S₂) = λ-CL(S₁)∪λ-CL(S₂)": "Distributividad sobre unión",
+      "Se calcula con BFS/DFS": "Algoritmo de cálculo"
+    },
+    "correctAnswer": "",
+    "explanation": "Estas propiedades hacen que la λ-clausura sea bien definida y computable.",
+    "hint": "👽 La λ-clausura es una operación de cierre: reflexiva e idempotente."
+  },
+  {
+    "id": "u3_ext_t10",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Transiciones vacías",
+    "question": "¿Qué representa Δ(q, λ) en un AFN-λ?",
+    "options": [
+      "El conjunto de estados alcanzables desde q solo con una λ-transición directa",
+      "La λ-clausura de q",
+      "El conjunto de todos los estados del AFN",
+      "El estado inicial del AFN"
+    ],
+    "correctAnswer": "El conjunto de estados alcanzables desde q solo con una λ-transición directa",
+    "explanation": "Δ(q,λ) son los estados directamente accesibles con UNA λ-transición. La λ-clausura extiende esto transitivamente.",
+    "hint": "👽 Δ(q,λ) = un paso λ. λ-CL(q) = todos los pasos λ (transitivo)."
+  },
+  {
+    "id": "u3_ext_t11",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades de AFN-λ",
+    "question": "Si q₀ ∈ F en un AFN, el AFN acepta la cadena vacía λ.",
+    "correctAnswer": "true",
+    "explanation": "La condición de aceptación de λ es: λ-CL(q₀) ∩ F ≠ ∅. Si q₀ ∈ F, entonces q₀ ∈ λ-CL(q₀) (reflexividad), y λ-CL(q₀) ∩ F ≠ ∅. Por tanto λ es aceptada.",
+    "hint": "👽 Si el estado inicial es aceptador, λ (cadena vacía) es aceptada."
+  },
+  {
+    "id": "u3_ext_t12",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "Construcción de subconjuntos",
+    "question": "En la construcción de subconjuntos, ¿cuándo un subconjunto S del AFD es un estado de aceptación?",
+    "options": [
+      "Cuando S ∩ F_AFN ≠ ∅ (S contiene al menos un estado de aceptación del AFN)",
+      "Cuando S = F_AFN",
+      "Cuando |S| = 1",
+      "Cuando S contiene el estado inicial del AFN"
+    ],
+    "correctAnswer": "Cuando S ∩ F_AFN ≠ ∅ (S contiene al menos un estado de aceptación del AFN)",
+    "explanation": "Un subconjunto S es aceptador si contiene al menos un estado de F del AFN. Esto captura que en ese punto de cómputo, uno de los caminos del AFN llegaría a un estado final.",
+    "hint": "👽 S aceptador ↔ algún estado de F del AFN está en S."
+  },
+  {
+    "id": "u3_ext_p1",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Cálculo de λ-clausura",
+    "question": "AFN-λ con λ-transiciones: q₀→λ→q₁, q₁→λ→q₂. λ-CL({q₀}) tiene ______ elementos.",
+    "correctAnswer": "3",
+    "alternativeAnswers": [
+      "tres"
+    ],
+    "explanation": "λ-CL(q₀) = {q₀} (0 pasos) ∪ {q₁} (1 paso: q₀→q₁) ∪ {q₂} (2 pasos: q₀→q₁→q₂) = {q₀,q₁,q₂}. Total: 3 elementos.",
+    "hint": "👽 Sigue las flechas λ transitivamente desde q₀."
+  },
+  {
+    "id": "u3_ext_p2",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "AFN a AFD conversión",
+    "question": "Un AFN tiene 5 estados. El número MÁXIMO de estados accesibles del AFD por construcción de subconjuntos es ______.",
+    "correctAnswer": "32",
+    "alternativeAnswers": [
+      "treinta y dos",
+      "2^5"
+    ],
+    "explanation": "2⁵ = 32 subconjuntos posibles de un conjunto de 5 estados. En la práctica, solo algunos son accesibles desde el estado inicial.",
+    "hint": "👽 Máximo = 2^|Q_AFN| = 2⁵ = 32."
+  },
+  {
+    "id": "u3_ext_p3",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "medium",
+    "topic": "AFN a AFD conversión",
+    "question": "Ordena los pasos de la construcción de subconjuntos (AFN sin λ-transiciones).",
+    "dragItems": [
+      "El estado inicial del AFD es {q₀} del AFN.",
+      "Para cada subconjunto S y símbolo a ∈ Σ, calcular S' = ⋃{Δ(q,a)|q∈S}.",
+      "Si S' es nuevo, agregarlo como estado del AFD.",
+      "Repetir para todos los nuevos subconjuntos hasta cerrar la tabla.",
+      "Marcar como aceptadores todos los subconjuntos S con S∩F_AFN ≠ ∅."
+    ],
+    "correctAnswer": "0,1,2,3,4",
+    "explanation": "La construcción es BFS sobre subconjuntos: empieza con {q₀}, expande por cada símbolo, cierra la tabla.",
+    "hint": "👽 Es como un BFS sobre el espacio de subconjuntos."
+  },
+  {
+    "id": "u3_ext_p4",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "hard",
+    "topic": "Diseño de AFN",
+    "question": "Clasifica cada lenguaje según si el AFN para reconocerlo requiere NO-DETERMINISMO o puede diseñarse fácilmente como AFD.",
+    "categories": [
+      "AFD directo (sin non-det.)",
+      "AFN facilita el diseño (non-det. útil)"
+    ],
+    "items": [
+      {
+        "text": "Cadenas que contienen 'ab' como subcadena",
+        "category": "AFD directo (sin non-det.)"
+      },
+      {
+        "text": "Cadenas que terminan en 'aba' o en 'bab'",
+        "category": "AFN facilita el diseño (non-det. útil)"
+      },
+      {
+        "text": "Cadenas de longitud par",
+        "category": "AFD directo (sin non-det.)"
+      },
+      {
+        "text": "La unión de dos lenguajes complejos (L₁ ∪ L₂)",
+        "category": "AFN facilita el diseño (non-det. útil)"
+      },
+      {
+        "text": "Cadenas con número par de 0s",
+        "category": "AFD directo (sin non-det.)"
+      },
+      {
+        "text": "Cadenas cuyo penúltimo símbolo es '1'",
+        "category": "AFN facilita el diseño (non-det. útil)"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "El AFN facilita la unión de lenguajes, el reconocimiento de patrones en posiciones relativas (penúltimo, antepenúltimo) y la construcción modular.",
+    "hint": "👽 AFN brilla en unión, concatenación y patrones posicionales."
+  },
+  {
+    "id": "u3_ext_p5",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Traza de AFN",
+    "question": "AFN: Δ(q₀,a)={q₀,q₁}, Δ(q₁,b)={q₂}, F={q₂}. ¿Cuáles cadenas son ACEPTADAS?",
+    "options": [
+      "a",
+      "b",
+      "ab",
+      "aab",
+      "aaab",
+      "ba",
+      "bb"
+    ],
+    "correctAnswer": "ab,aab,aaab",
+    "explanation": "Se aceptan cadenas de la forma aⁿb con n≥1: 'ab'(n=1)✓, 'aab'(n=2)✓, 'aaab'(n=3)✓. El AFN reconoce a+b.",
+    "hint": "👽 El AFN acepta: cualquier número de a's seguido de exactamente una b."
+  },
+  {
+    "id": "u3_ext_p6",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "hard",
+    "topic": "Construcción de subconjuntos",
+    "question": "AFN: Q={A,B,C}, Δ(A,0)={A,B}, Δ(A,1)={A}, Δ(B,1)={C}, F={C}. Estado inicial {A}. Construye el AFD parcialmente: ¿a dónde lleva {A} con símbolo '0'?",
+    "steps": [
+      {
+        "label": "Estado del AFD: {A}",
+        "value": "{A}"
+      },
+      {
+        "label": "Calcular ⋃{Δ(q,0)|q∈{A}} = Δ(A,0)",
+        "value": "{A,B}"
+      },
+      {
+        "label": "Nuevo estado del AFD",
+        "value": "{A,B}"
+      },
+      {
+        "label": "¿{A,B} contiene algún estado de F={C}?",
+        "value": "No → {A,B} no es aceptador"
+      }
+    ],
+    "correctAnswer": "{A,B}",
+    "explanation": "La transición de {A} con '0' en el AFD va al subconjunto {A,B}. B no tiene transición con 0, así que Δ(B,0)=∅. Solo Δ(A,0)={A,B}.",
+    "hint": "👽 Transición AFD = unión de las transiciones AFN de todos los estados del subconjunto."
+  },
+  {
+    "id": "u3_ext_p7",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Equivalencia AFN-AFD",
+    "question": "Un AFN y el AFD equivalente reconocen ______ lenguaje(s) (la misma clase o diferente clase de lenguajes).",
+    "correctAnswer": "la misma clase",
+    "alternativeAnswers": [
+      "los mismos",
+      "el mismo",
+      "misma clase",
+      "igual clase"
+    ],
+    "explanation": "Por el Teorema de Rabin-Scott: AFN y AFD reconocen exactamente la misma clase de lenguajes: los lenguajes regulares.",
+    "hint": "👽 Equivalencia de poder: AFN ↔ AFD (misma clase de lenguajes)."
+  },
+  {
+    "id": "u3_ext_p8",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Cálculo de λ-clausura",
+    "question": "Si hay un ciclo de λ-transiciones q₀→λ→q₁→λ→q₀, entonces λ-CL(q₀) = {q₀, q₁}.",
+    "correctAnswer": "true",
+    "explanation": "El ciclo no causa problemas: el algoritmo BFS/DFS detecta estados ya visitados. λ-CL(q₀) = {q₀, q₁} porque desde q₀ se alcanzan q₀ y q₁ usando solo λ-transiciones.",
+    "hint": "👽 Los ciclos λ son válidos; el algoritmo termina por el conjunto finito de estados."
+  },
+  {
+    "id": "u3_ext_p9",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "AFN a AFD conversión",
+    "question": "Al construir el AFD desde el AFN, el subconjunto ∅ (vacío) del AFD tiene transiciones:",
+    "options": [
+      "∅ →(a)→ ∅ y ∅ →(b)→ ∅ para todo símbolo (es el estado trampa)",
+      "∅ no tiene transiciones",
+      "∅ →(a)→ {q₀} para reiniciar",
+      "∅ es equivalente al estado inicial del AFN"
+    ],
+    "correctAnswer": "∅ →(a)→ ∅ y ∅ →(b)→ ∅ para todo símbolo (es el estado trampa)",
+    "explanation": "Para cualquier símbolo a: ⋃{Δ(q,a)|q∈∅} = ∅ (unión vacía). Así, ∅ se transiciona a ∅ con cualquier símbolo. Es el estado trampa definitivo.",
+    "hint": "👽 ∅ + cualquier símbolo = ∅. Callejón sin salida."
+  },
+  {
+    "id": "u3_ext_p10",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "hard",
+    "topic": "Eliminación de λ-transiciones",
+    "question": "Al eliminar λ-transiciones de un AFN-λ, la condición para que el estado q sea de aceptación en el AFN sin λ es: λ-CL(q) ∩ F ______ ∅.",
+    "correctAnswer": "≠",
+    "alternativeAnswers": [
+      "no es igual a",
+      "distinto de"
+    ],
+    "explanation": "Un estado q del AFN-λ se convierte en estado de aceptación en el AFN sin λ si desde q se puede llegar a algún estado de F usando solo λ-transiciones.",
+    "hint": "👽 q aceptador sin λ ↔ λ-CL(q) ∩ F ≠ ∅."
+  },
+  {
+    "id": "u3_ext_p11",
+    "category": "practical",
+    "type": "dragSort",
+    "difficulty": "hard",
+    "topic": "Eliminación de λ-transiciones",
+    "question": "Ordena los pasos para eliminar λ-transiciones de un AFN-λ para obtener un AFN equivalente.",
+    "dragItems": [
+      "Calcular λ-CL(q) para cada estado q.",
+      "Definir Δ'(q,a) = λ-CL(⋃{Δ(p,a) | p ∈ λ-CL(q)}) para todo símbolo a ∈ Σ.",
+      "Identificar nuevos estados de aceptación: q es aceptador si λ-CL(q) ∩ F_original ≠ ∅.",
+      "Eliminar todas las λ-transiciones del resultado."
+    ],
+    "correctAnswer": "0,1,2,3",
+    "explanation": "El proceso: calcular clausuras → redefinir transiciones sin λ → marcar nuevos aceptadores → eliminar λ-arcos.",
+    "hint": "👽 Las λ-clausuras 'absorben' el efecto de las λ-transiciones en las transiciones normales."
+  },
+  {
+    "id": "u3_ext_p12",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "medium",
+    "topic": "Propiedades de AFN",
+    "question": "Clasifica cada afirmación sobre AFNs como VERDADERA o FALSA.",
+    "categories": [
+      "Verdadera",
+      "Falsa"
+    ],
+    "items": [
+      {
+        "text": "El AFN acepta w si algún cómputo termina en F",
+        "category": "Verdadera"
+      },
+      {
+        "text": "Δ(q,a) siempre tiene exactamente un estado",
+        "category": "Falsa"
+      },
+      {
+        "text": "Todo AFD es un AFN con Δ(q,a) ⊆ singletons",
+        "category": "Verdadera"
+      },
+      {
+        "text": "El AFN puede reconocer lenguajes no regulares",
+        "category": "Falsa"
+      },
+      {
+        "text": "λ-CL(q) siempre contiene a q",
+        "category": "Verdadera"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "Los AFNs tienen semántica existencial, Δ puede ser vacío o múltiple, y son equivalentes en poder a los AFDs (solo reconocen regulares).",
+    "hint": "👽 Existencial, equivalente a AFD en poder, pero más flexible en diseño."
+  },
+  {
+    "id": "u3_ext_p13",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Diseño de AFN",
+    "question": "¿Para qué tipo de lenguaje es más NATURAL usar un AFN como primer paso de diseño?",
+    "options": [
+      "Lenguajes definidos como unión o concatenación de sublenguajes conocidos",
+      "Lenguajes que requieren conteo exacto de símbolos",
+      "Lenguajes ya descritos como una tabla de transición completa",
+      "Lenguajes con un único estado necesario"
+    ],
+    "correctAnswer": "Lenguajes definidos como unión o concatenación de sublenguajes conocidos",
+    "explanation": "El AFN es ideal para composición: si L = L₁∪L₂, se construye un AFN con estado inicial nuevo y λ-transiciones a los iniciales de L₁ y L₂. La construcción de Thompson usa este principio.",
+    "hint": "👽 L = L₁∪L₂ → AFN con nuevo q₀ y λ-transiciones a q₀₁ y q₀₂."
+  },
+  {
+    "id": "u3_ext_p14",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "Traza de AFN",
+    "question": "AFN: Δ(q₀,a)={q₀,q₁}, Δ(q₀,b)={q₀}, Δ(q₁,b)={q₂}, F={q₂}. Traza 'abb' mostrando conjuntos de estados.",
+    "steps": [
+      {
+        "label": "Estado inicial",
+        "value": "{q₀}"
+      },
+      {
+        "label": "Leer 'a': ⋃Δ(q,a) para q∈{q₀}",
+        "value": "{q₀,q₁}"
+      },
+      {
+        "label": "Leer 'b': ⋃Δ(q,b) para q∈{q₀,q₁}",
+        "value": "{q₀,q₂}"
+      },
+      {
+        "label": "Leer 'b': ⋃Δ(q,b) para q∈{q₀,q₂}",
+        "value": "{q₀}"
+      }
+    ],
+    "correctAnswer": "{q₀}",
+    "explanation": "'abb': {q₀}→a→{q₀,q₁}→b→{q₀,q₂}→b→{q₀}. El conjunto final {q₀} no contiene q₂∈F, así que 'abb' es RECHAZADA.",
+    "hint": "👽 Aplica Δ a cada estado del conjunto activo y une los resultados."
+  },
+  {
+    "id": "u3_r01",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Diferencias entre AFN y AFD",
+    "question": "En un AFN, ¿qué sucede cuando Δ(q,a) = ∅ (conjunto vacío)?",
+    "options": [
+      "Ese cómputo muere (ese camino no lleva a ningún estado)",
+      "El AFN se detiene y rechaza inmediatamente",
+      "El AFN vuelve al estado inicial",
+      "El AFN acepta la cadena"
+    ],
+    "correctAnswer": "Ese cómputo muere (ese camino no lleva a ningún estado)",
+    "explanation": "Δ(q,a)=∅ significa que esa rama del cómputo del AFN no tiene continuación. Si TODOS los caminos mueren o terminan en estados no aceptadores, el AFN rechaza.",
+    "hint": "👽 Δ=∅ → ese camino muere. El AFN acepta si ALGÚN camino sobrevive hasta F."
+  },
+  {
+    "id": "u3_r02",
+    "category": "theoretical",
+    "type": "trueOrFalse",
+    "difficulty": "medium",
+    "topic": "Propiedades de AFN",
+    "question": "Todo AFD es un caso especial de AFN donde |Δ(q,a)| = 1 para todo par (q,a).",
+    "correctAnswer": "true",
+    "explanation": "Un AFD puede verse como un AFN donde cada transición produce exactamente un estado (singletons). Los AFDs son AFNs deterministas.",
+    "hint": "👽 AFD ⊆ AFN. El AFD es el caso límite donde no hay no-determinismo."
+  },
+  {
+    "id": "u3_r03",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "λ-clausura",
+    "question": "¿Cuánto vale λ-CL(∅)?",
+    "options": [
+      "∅ (conjunto vacío)",
+      "q₀",
+      "Σ*",
+      "Q"
+    ],
+    "correctAnswer": "∅ (conjunto vacío)",
+    "explanation": "La λ-clausura del conjunto vacío es el conjunto vacío: no hay estados de partida, así que no hay estados alcanzables. λ-CL(∅) = ∅.",
+    "hint": "👽 Nada ∪ nada = nada. λ-CL(∅) = ∅."
+  },
+  {
+    "id": "u3_r04",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "medium",
+    "topic": "AFN a AFD conversión",
+    "question": "AFN de 3 estados que simula palabras que terminan en 'ab'. El AFD equivalente por construcción de subconjuntos necesita como máximo ______ estados.",
+    "correctAnswer": "8",
+    "alternativeAnswers": [
+      "2^3",
+      "ocho"
+    ],
+    "explanation": "Un AFN de 3 estados genera como máximo 2³ = 8 subconjuntos posibles. En la práctica, el AFD para 'termina en ab' sobre {a,b} necesita solo 4 estados accesibles.",
+    "hint": "👽 Máximo de subconjuntos = 2^|Q|. Para |Q|=3: 2³=8."
+  },
+  {
+    "id": "u3_r05",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "topic": "Construcción de subconjuntos",
+    "question": "En la construcción de subconjuntos, ¿qué pasa si el subconjunto calculado ya existe en la tabla?",
+    "options": [
+      "No se agrega de nuevo; simplemente se referencia el existente",
+      "Se agrega una copia duplicada",
+      "Se reinicia la construcción",
+      "Se fusionan los estados"
+    ],
+    "correctAnswer": "No se agrega de nuevo; simplemente se referencia el existente",
+    "explanation": "La construcción de subconjuntos cierra la tabla: si un subconjunto ya fue creado, sus transiciones ya están (o se calcularán). No se duplica.",
+    "hint": "👽 La tabla de subconjuntos no tiene duplicados. Si ya existe, se reutiliza."
+  },
+  {
+    "id": "u3_r06",
+    "category": "practical",
+    "type": "classify",
+    "difficulty": "easy",
+    "topic": "Diferencias entre AFN y AFD",
+    "question": "Clasifica cada característica como propia del AFD, del AFN, o de AMBOS.",
+    "categories": [
+      "Solo AFD",
+      "Solo AFN",
+      "Ambos"
+    ],
+    "items": [
+      {
+        "text": "δ: Q×Σ→Q (función total determinista)",
+        "category": "Solo AFD"
+      },
+      {
+        "text": "Δ: Q×(Σ∪{λ})→𝒫(Q) (puede haber λ-transiciones)",
+        "category": "Solo AFN"
+      },
+      {
+        "text": "Tiene estados iniciales y finales",
+        "category": "Ambos"
+      },
+      {
+        "text": "Acepta si algún camino termina en F",
+        "category": "Solo AFN"
+      },
+      {
+        "text": "Puede reconocer lenguajes regulares",
+        "category": "Ambos"
+      }
+    ],
+    "correctAnswer": "",
+    "explanation": "La función de transición y la semántica de aceptación difieren. El poder reconocedor (lenguajes regulares) es igual.",
+    "hint": "👽 AFD: exactamente uno por transición. AFN: cero o más. Potencia = igual."
+  },
+  {
+    "id": "u3_r07",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "hard",
+    "topic": "Construcción de subconjuntos",
+    "question": "Si el AFN solo tiene λ-transiciones (ningún símbolo de entrada en ninguna transición), el AFD equivalente tiene exactamente 2 estados: ∅ y Q.",
+    "correctAnswer": "false",
+    "explanation": "Depende del AFN. Un AFN con solo λ-transiciones reconoce {} o {λ}. El número de subconjuntos del AFD depende de qué subconjuntos son accesibles desde λ-CL(q₀) aplicando las transiciones de entrada (que son vacías). Resultado: 1 estado ({λ-CL(q₀)}).",
+    "hint": "👽 Con solo λ-transiciones y ninguna de entrada, el AFD tiene 1 estado."
+  },
+  {
+    "id": "u3_r08",
+    "category": "theoretical",
+    "type": "multipleChoice",
+    "difficulty": "hard",
+    "topic": "Equivalencia AFN-AFD",
+    "question": "¿Cuál es el peor caso conocido para el número de estados del AFD construido por subconjuntos desde un AFN de n estados?",
+    "options": [
+      "2ⁿ estados (exponencial)",
+      "n² estados (cuadrático)",
+      "n estados (lineal)",
+      "n! estados (factorial)"
+    ],
+    "correctAnswer": "2ⁿ estados (exponencial)",
+    "explanation": "Existe una familia de AFNs de n estados para la que el AFD equivalente necesita exactamente 2ⁿ estados. El coste exponencial de la conversión es inevitable en el peor caso.",
+    "hint": "👽 Peor caso: 2ⁿ. Este es el motivo por el que los AFNs son más compactos."
+  },
+  {
+    "id": "u3_r09",
+    "category": "practical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Cálculo de λ-clausura",
+    "question": "Para cualquier estado q, ¿q ∈ λ-CL(q)? Responde 'sí' o 'no'.",
+    "correctAnswer": "sí",
+    "alternativeAnswers": [
+      "si",
+      "yes",
+      "Sí",
+      "siempre"
+    ],
+    "explanation": "Por definición, la λ-clausura incluye al estado q mismo (0 pasos λ). λ-CL(q) siempre contiene a q por reflexividad.",
+    "hint": "👽 0 pasos λ = estar en q mismo. Reflexividad: q ∈ λ-CL(q)."
+  },
+  {
+    "id": "u3_r10",
+    "category": "practical",
+    "type": "sequence",
+    "difficulty": "medium",
+    "topic": "AFN a AFD conversión",
+    "question": "AFN: Q={A,B}, Σ={0,1}, Δ(A,0)={A,B}, Δ(A,1)={B}, Δ(B,0)=∅, Δ(B,1)={A}, F={B}. Estado inicial={A}. ¿A dónde va {A,B} con símbolo '1'?",
+    "steps": [
+      {
+        "label": "Estados en el conjunto {A,B}",
+        "value": "A y B"
+      },
+      {
+        "label": "Δ(A,1)=",
+        "value": "{B}"
+      },
+      {
+        "label": "Δ(B,1)=",
+        "value": "{A}"
+      },
+      {
+        "label": "⋃ Δ(q,1) para q∈{A,B}",
+        "value": "{A,B}"
+      }
+    ],
+    "correctAnswer": "{A,B}",
+    "explanation": "{A,B} con '1' → Δ(A,1)∪Δ(B,1) = {B}∪{A} = {A,B}. El subconjunto {A,B} va a sí mismo con '1'.",
+    "hint": "👽 La transición del AFD = unión de las transiciones del AFN."
+  },
+  {
+    "id": "u3_r11",
+    "category": "practical",
+    "type": "multiSelect",
+    "difficulty": "medium",
+    "topic": "Diseño de AFN",
+    "question": "¿Cuáles de las siguientes son razones válidas para PREFERIR un AFN sobre un AFD al diseñar autómatas? (Selecciona todas)",
+    "options": [
+      "El AFN puede ser exponencialmente más compacto",
+      "El AFN es más fácil de diseñar para uniones de lenguajes",
+      "El AFN ejecuta más rápido en hardware",
+      "El AFN facilita la construcción de Thompson desde ER",
+      "El AFN es más simple de entender para patrones posicionales"
+    ],
+    "correctAnswer": "El AFN puede ser exponencialmente más compacto,El AFN es más fácil de diseñar para uniones de lenguajes,El AFN facilita la construcción de Thompson desde ER,El AFN es más simple de entender para patrones posicionales",
+    "explanation": "Las ventajas del AFN son de diseño y tamaño, no de ejecución. En ejecución, el AFD es más eficiente (sin backtracking).",
+    "hint": "👽 AFN: compacto, modular, fácil de diseñar. AFD: eficiente en ejecución."
+  },
+  {
+    "id": "u3_r12",
+    "category": "theoretical",
+    "type": "fillBlank",
+    "difficulty": "easy",
+    "topic": "Propiedades de AFN",
+    "question": "Si el AFN tiene 4 estados, el AFD equivalente puede tener como MÁXIMO ______ estados distintos.",
+    "correctAnswer": "16",
+    "alternativeAnswers": [
+      "dieciséis",
+      "2^4"
+    ],
+    "explanation": "2⁴ = 16 subconjuntos del conjunto de 4 estados. Cada subconjunto puede ser un estado del AFD. El máximo es 16.",
+    "hint": "👽 Máximo = 2^|Q_AFN|. |Q|=4 → 2⁴=16."
+  },
+  {
+    "id": "u3_r13",
+    "category": "practical",
+    "type": "trueOrFalse",
+    "difficulty": "easy",
+    "topic": "Diseño de AFN",
+    "question": "Un AFN puede tener múltiples estados iniciales.",
+    "correctAnswer": "false",
+    "explanation": "La definición estándar del AFN tiene UN solo estado inicial q₀ (igual que el AFD). Las variantes con múltiples estados iniciales son equivalentes y pueden convertirse al estándar añadiendo un nuevo q₀ con λ-transiciones a los iniciales originales.",
+    "hint": "👽 AFN estándar: 1 estado inicial. Variantes con múltiples iniciales = equivalentes."
+  },
+  {
+    "id": "u3_r14",
+    "category": "practical",
+    "type": "multipleChoice",
+    "difficulty": "medium",
+    "topic": "λ-clausura",
+    "question": "En el cálculo de la λ-clausura usando BFS, ¿cuándo termina el algoritmo?",
+    "options": [
+      "Cuando no se pueden agregar nuevos estados a la clausura",
+      "Cuando se han visitado todos los estados de Q",
+      "Cuando se llega a un estado de aceptación",
+      "Cuando se leen todos los símbolos de la entrada"
+    ],
+    "correctAnswer": "Cuando no se pueden agregar nuevos estados a la clausura",
+    "explanation": "El BFS/DFS para λ-CL termina cuando no hay más estados alcanzables: la cola (o stack) está vacía y no se agregaron nuevos estados en la última iteración.",
+    "hint": "👽 BFS termina = cola vacía = punto fijo alcanzado."
+  },
+  {
+    "id": "u3_patch_01",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Tabla de subconjuntos",
+    "question": "Al aplicar la construcción de subconjuntos a un AFN con 3 estados {q₀,q₁,q₂}, ¿cuántos estados puede tener en el peor caso el AFD resultante?",
+    "options": [
+      "3",
+      "6",
+      "7",
+      "8"
+    ],
+    "correctAnswer": "8",
+    "explanation": "La construcción de subconjuntos genera un estado del AFD por cada subconjunto del conjunto de estados del AFN. Con 3 estados: 2³ = 8 subconjuntos posibles."
+  },
+  {
+    "id": "u3_patch_02",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "easy",
+    "topic": "Estados distinguibles",
+    "question": "¿Cuándo se dice que dos estados p y q de un AFD son distinguibles?",
+    "options": [
+      "Cuando tienen las mismas transiciones",
+      "Cuando existe una cadena w tal que exactamente uno de δ̂(p,w), δ̂(q,w) es estado final",
+      "Cuando p y q son ambos finales",
+      "Cuando δ(p,a)=δ(q,a) para todo a∈Σ"
+    ],
+    "correctAnswer": "Cuando existe una cadena w tal que exactamente uno de δ̂(p,w), δ̂(q,w) es estado final",
+    "explanation": "p y q son distinguibles si existe w que los 'separa': desde uno se acepta y desde el otro se rechaza."
+  },
+  {
+    "id": "u3_patch_03",
+    "type": "trueOrFalse",
+    "category": "theoretical",
+    "difficulty": "easy",
+    "topic": "Equivalencia de estados",
+    "question": "Si δ(p,a)=δ(q,a) para todo símbolo a∈Σ, entonces p y q son equivalentes.",
+    "correctAnswer": "false",
+    "explanation": "Que tengan las mismas transiciones locales no basta; se requiere además que para toda cadena w, δ̂(p,w) sea final si y solo si δ̂(q,w) también lo es."
+  },
+  {
+    "id": "u3_patch_04",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "easy",
+    "topic": "Minimización de AFD",
+    "question": "¿Qué garantiza el AFD mínimo de un lenguaje regular?",
+    "options": [
+      "Es el único AFD que acepta el lenguaje",
+      "Tiene el menor número de estados entre todos los AFD que aceptan el lenguaje",
+      "No tiene estados trampa",
+      "Es siempre determinista y completo"
+    ],
+    "correctAnswer": "Tiene el menor número de estados entre todos los AFD que aceptan el lenguaje",
+    "explanation": "El AFD mínimo es único (salvo isomorfismo) y tiene el número óptimo de estados."
+  },
+  {
+    "id": "u3_patch_05",
+    "type": "trueOrFalse",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "Minimización de AFD",
+    "question": "El AFD mínimo de un lenguaje regular es único salvo renombramiento de estados.",
+    "correctAnswer": "true",
+    "explanation": "El teorema de minimización garantiza unicidad: dos AFD mínimos para el mismo lenguaje son isomorfos."
+  },
+  {
+    "id": "u3_patch_06",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "Estados distinguibles",
+    "question": "¿Cuál es la base del algoritmo de tabla de distinguibilidad (tabla llenado)?",
+    "options": [
+      "Todos los pares de estados son distinguibles inicialmente",
+      "Un estado final y uno no final son distinguibles por λ",
+      "Los estados con las mismas transiciones se fusionan primero",
+      "Se eliminan los estados trampa antes de construir la tabla"
+    ],
+    "correctAnswer": "Un estado final y uno no final son distinguibles por λ",
+    "explanation": "La cadena vacía λ distingue a un estado final de uno no final, pues desde el final se acepta λ y desde el no final no."
+  },
+  {
+    "id": "u3_patch_07",
+    "type": "fillBlank",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "Equivalencia de estados",
+    "question": "Dos estados que no son distinguibles por ninguna cadena se llaman estados ___",
+    "correctAnswer": "equivalentes",
+    "explanation": "Estados equivalentes (o indistinguibles) pueden fusionarse sin cambiar el lenguaje aceptado."
+  },
+  {
+    "id": "u3_patch_08",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "medium",
+    "topic": "Minimización de AFD",
+    "question": "En el algoritmo de minimización de AFD, ¿qué se hace con los estados inaccesibles (no alcanzables desde q₀)?",
+    "options": [
+      "Se convierten en estados trampa",
+      "Se eliminan antes de aplicar el algoritmo de distinguibilidad",
+      "Se fusionan con q₀",
+      "Se marcan como distinguibles"
+    ],
+    "correctAnswer": "Se eliminan antes de aplicar el algoritmo de distinguibilidad",
+    "explanation": "Los estados inaccesibles nunca son visitados, por lo que se eliminan como primer paso de la minimización."
+  },
+  {
+    "id": "u3_patch_09",
+    "type": "trueOrFalse",
+    "category": "theoretical",
+    "difficulty": "hard",
+    "topic": "Estados distinguibles",
+    "question": "Si p y q son distinguibles, y r es equivalente a p, entonces r y q también son distinguibles.",
+    "correctAnswer": "true",
+    "explanation": "La equivalencia de estados es una relación de equivalencia. Si r≡p y p≁q, entonces r≁q."
+  },
+  {
+    "id": "u3_patch_10",
+    "type": "multipleChoice",
+    "category": "theoretical",
+    "difficulty": "hard",
+    "topic": "Minimización de AFD",
+    "question": "¿Cuántas iteraciones requiere como máximo el algoritmo de tabla de distinguibilidad para un AFD con n estados?",
+    "options": [
+      "n",
+      "n-1",
+      "n²",
+      "n/2"
+    ],
+    "correctAnswer": "n-1",
+    "explanation": "En cada iteración se marca al menos un par nuevo, y hay como máximo n-1 rondas antes de que la tabla no cambie."
+  },
+  {
+    "id": "u3_patch_11",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Tabla de distinguibilidad",
+    "question": "En la tabla de distinguibilidad, ¿qué pares se marcan en la inicialización (paso base)?",
+    "options": [
+      "Todos los pares (p,q) donde p≠q",
+      "Todos los pares (p,q) donde exactamente uno es estado final",
+      "Todos los pares con distintas transiciones",
+      "Los pares que comparten al menos una transición"
+    ],
+    "correctAnswer": "Todos los pares (p,q) donde exactamente uno es estado final",
+    "explanation": "La distinción base: final vs no-final son distinguibles por λ."
+  },
+  {
+    "id": "u3_patch_12",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "easy",
+    "topic": "Minimización paso a paso",
+    "question": "Si al minimizar un AFD de 5 estados obtenemos 3 clases de equivalencia, el AFD mínimo tendrá 3 estados.",
+    "correctAnswer": "true",
+    "explanation": "Cada clase de equivalencia se convierte en un estado del AFD mínimo."
+  },
+  {
+    "id": "u3_patch_13",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Tabla de distinguibilidad",
+    "question": "Un AFD tiene estados {q₀,q₁,q₂,q₃} donde q₀,q₂ son finales y q₁,q₃ no lo son. En la inicialización de la tabla, el número de pares marcados es ___",
+    "correctAnswer": "4",
+    "explanation": "Los pares (q₀,q₁), (q₀,q₃), (q₂,q₁), (q₂,q₃) tienen exactamente un estado final — 4 pares marcados."
+  },
+  {
+    "id": "u3_patch_14",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Minimización paso a paso",
+    "question": "Dado un AFD con estados {A,B,C,D} donde A y B son finales. Si δ(A,0)=C, δ(B,0)=C y el par (C,D) ya está marcado, ¿el par (A,B) queda marcado?",
+    "options": [
+      "Sí, porque A y B tienen la misma transición con 0",
+      "No, porque δ(A,0)=δ(B,0)=C, el par (C,C) no está marcado",
+      "Depende de las transiciones con otros símbolos",
+      "Sí, porque ambos son finales"
+    ],
+    "correctAnswer": "No, porque δ(A,0)=δ(B,0)=C, el par (C,C) no está marcado",
+    "explanation": "Para marcar (A,B) con símbolo 0, necesitamos que (δ(A,0), δ(B,0)) = (C,C) esté marcado, lo cual es imposible (un estado consigo mismo nunca se marca)."
+  },
+  {
+    "id": "u3_patch_15",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Tabla de distinguibilidad",
+    "question": "¿Qué indica que el par (p,q) NO quede marcado al final del algoritmo de tabla?",
+    "options": [
+      "p y q son estados trampa",
+      "p y q son equivalentes y pueden fusionarse",
+      "p y q tienen transiciones diferentes",
+      "p y q son ambos estados finales"
+    ],
+    "correctAnswer": "p y q son equivalentes y pueden fusionarse",
+    "explanation": "Si (p,q) no se marca, ninguna cadena los distingue → son equivalentes → el AFD mínimo los une en un solo estado."
+  },
+  {
+    "id": "u3_patch_16",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Minimización paso a paso",
+    "question": "Al minimizar, si los únicos pares no marcados son (q₁,q₂) y (q₃,q₄), el AFD mínimo tiene exactamente |Q| - 2 estados.",
+    "correctAnswer": "true",
+    "explanation": "Cada par no marcado representa una fusión. Dos fusiones reducen |Q| en 2."
+  },
+  {
+    "id": "u3_patch_17",
+    "type": "fillBlank",
+    "category": "practical",
+    "difficulty": "medium",
+    "topic": "Minimización paso a paso",
+    "question": "En el AFD mínimo, el estado inicial es la clase de equivalencia que contiene a ___",
+    "correctAnswer": "q₀",
+    "explanation": "El estado inicial del AFD mínimo es la clase [q₀], la clase que contiene al estado inicial original."
+  },
+  {
+    "id": "u3_patch_18",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Tabla de distinguibilidad",
+    "question": "¿Por qué el algoritmo de tabla de distinguibilidad siempre termina?",
+    "options": [
+      "Porque el número de estados es finito",
+      "Porque en cada ronda se marca al menos un par, y hay un número finito de pares",
+      "Porque los lenguajes regulares son finitos",
+      "Porque se eliminan estados en cada iteración"
+    ],
+    "correctAnswer": "Porque en cada ronda se marca al menos un par, y hay un número finito de pares",
+    "explanation": "Hay C(n,2) = n(n-1)/2 pares posibles. Si en una ronda no se marca ningún par nuevo, el algoritmo termina."
+  },
+  {
+    "id": "u3_patch_19",
+    "type": "multipleChoice",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Minimización paso a paso",
+    "question": "Un AFD tiene 6 estados y tras la minimización quedan 3 clases de equivalencia: {q₀,q₃}, {q₁,q₄}, {q₂,q₅}. Si q₀ era el estado inicial y q₂, q₅ eran finales, ¿cuántos estados finales tiene el AFD mínimo?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "1",
+    "explanation": "La clase {q₂,q₅} contiene estados finales → se convierte en un único estado final. El AFD mínimo tiene 1 estado final."
+  },
+  {
+    "id": "u3_patch_20",
+    "type": "trueOrFalse",
+    "category": "practical",
+    "difficulty": "hard",
+    "topic": "Tabla de distinguibilidad",
+    "question": "Si un AFD ya es mínimo, ningún par de estados quedará sin marcar al final del algoritmo de distinguibilidad.",
+    "correctAnswer": "false",
+    "explanation": "Falso: siempre quedan al menos los pares (qᵢ, qᵢ) sin marcar (un estado consigo mismo no puede distinguirse). Además en el contexto de la tabla se consideran solo pares distintos i<j; si el AFD es mínimo todos esos pares se marcan."
+  }
+]
