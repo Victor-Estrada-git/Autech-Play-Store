@@ -206,8 +206,7 @@ class _StatsScreenState extends State<StatsScreen> {
         backgroundColor: AppColors.bg,
         body: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Image.asset('assets/images/pug_pose4.png', height: 100,
-              errorBuilder: (_, _, _) => const Text('🐾', style: TextStyle(fontSize: 50))),
+            const Icon(Icons.show_chart_outlined, size: 100, color: AppColors.primary),
             const SizedBox(height: 16),
             const CircularProgressIndicator(),
             const SizedBox(height: 12),
@@ -222,8 +221,7 @@ class _StatsScreenState extends State<StatsScreen> {
       return Scaffold(
         backgroundColor: AppColors.bg,
         body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Image.asset('assets/images/pug_pose3.png', height: 100,
-            errorBuilder: (_, _, _) => const Icon(Icons.cloud_off_outlined, size: 48, color: AppColors.textHint)),
+          const Icon(Icons.cloud_off_outlined, size: 100, color: AppColors.textHint),
           const SizedBox(height: 12),
           Text(_error,
               textAlign: TextAlign.center,
@@ -265,15 +263,6 @@ class _StatsScreenState extends State<StatsScreen> {
                   ),
                   child: Stack(
                     children: [
-                      // Pug mascot en el header
-                      Positioned(
-                        right: 16, bottom: 30,
-                        child: Image.asset(
-                          'assets/images/pug_pose6.png',
-                          height: 90,
-                          errorBuilder: (_, _, _) => const Text('🐾', style: TextStyle(fontSize: 40)),
-                        ),
-                      ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(20, 60, 120, 0),
                         child: Column(
@@ -479,8 +468,7 @@ class _StatsScreenState extends State<StatsScreen> {
         border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
       ),
       child: Row(children: [
-        Image.asset('assets/images/pug_pose3.png', height: 50,
-          errorBuilder: (_, _, _) => const Text('🐾', style: TextStyle(fontSize: 30))),
+        const Icon(Icons.warning_rounded, size: 40, color: AppColors.warning),
         const SizedBox(width: 12),
         const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Sin grupo asignado', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),

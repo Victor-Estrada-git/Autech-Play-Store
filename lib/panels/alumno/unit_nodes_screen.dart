@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../theme.dart';
 import '../../services/supabase_services.dart';
 import '../../models/unit_models.dart';
@@ -38,12 +39,6 @@ const _kPugMessages = {
   _NodeKind.theoryEx:    '¡Pon a prueba los conceptos! 10 preguntas. 🧠',
   _NodeKind.practicalEx: '¡Aplica lo aprendido! Ejercicios prácticos. 💪',
   _NodeKind.miniExam:    '¡Mini examen! 5 preguntas mixtas. 🏆',
-};
-const _kPugPoses = {
-  _NodeKind.theory:      'assets/images/pug_pose4.png',
-  _NodeKind.theoryEx:    'assets/images/pug_pose3.png',
-  _NodeKind.practicalEx: 'assets/images/pug_pose5.png',
-  _NodeKind.miniExam:    'assets/images/pug_pose6.png',
 };
 
 // Posiciones X en zigzag (0.0 = borde izq, 1.0 = borde der)
@@ -170,6 +165,7 @@ class _UnitNodesScreenState extends State<UnitNodesScreen>
 
   void _onNodeTap(int idx) {
     if (idx >= _nodes.length) return;
+    HapticFeedback.lightImpact();
     final unlocked = idx <= _completedNodes;
     if (!unlocked) { _showLockedSnack(idx); return; }
     showModalBottomSheet(
@@ -186,8 +182,7 @@ class _UnitNodesScreenState extends State<UnitNodesScreen>
     final prev = idx > 0 ? _nodes[idx - 1].title : 'el nodo anterior';
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Row(children: [
-        Image.asset('assets/images/pug_pose3.png', height: 32,
-            errorBuilder: (_, _, _) => const Text('🐾')),
+        const Icon(Icons.pets, size: 32, color: AppColors.textPrimary),
         const SizedBox(width: 10),
         Expanded(child: Text('Completa "$prev" primero.',
             style: const TextStyle(fontSize: 13))),
@@ -321,8 +316,7 @@ class _UnitNodesScreenState extends State<UnitNodesScreen>
           animation: _float,
           builder: (_, child) =>
               Transform.translate(offset: Offset(0, _float.value * 0.4), child: child),
-          child: Image.asset('assets/images/pug_pose4.png', height: 48,
-              errorBuilder: (_, _, _) => const Text('🐾', style: TextStyle(fontSize: 32))),
+          child: const Icon(Icons.auto_awesome, size: 48, color: Colors.white),
         ),
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -622,7 +616,7 @@ class _UnitNodesScreenState extends State<UnitNodesScreen>
       ),
     );
 
-    // ── Anillo pulsante + mascota para nodo actual ─────────────────────
+    // ── Anillo pulsante para nodo actual ───────────────────────────────
     if (isCurrent) {
       circle = AnimatedBuilder(
         animation: _pulse,
@@ -640,26 +634,6 @@ class _UnitNodesScreenState extends State<UnitNodesScreen>
           circle,
         ]),
       );
-
-      final mascotLeft = xFrac >= 0.5; // mascota a la izquierda si nodo está a la derecha
-      circle = Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-        circle,
-        Positioned(
-          left:  mascotLeft ? -62 : null,
-          right: mascotLeft ? null : -62,
-          top: -8,
-          child: AnimatedBuilder(
-            animation: _float,
-            builder: (_, child) =>
-                Transform.translate(offset: Offset(0, _float.value), child: child),
-            child: Image.asset(
-              _kPugPoses[node.kind] ?? 'assets/images/pug_pose4.png',
-              height: 50,
-              errorBuilder: (_, _, _) => const Text('🐾', style: TextStyle(fontSize: 26)),
-            ),
-          ),
-        ),
-      ]);
     }
 
     // ── XP badge para nodos activos no completados ────────────────────
@@ -1119,7 +1093,6 @@ class _NodeDetailSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCompleted = nodeIdx < completedNodes;
     final color       = unitDef.color;
-    final pugPose     = _kPugPoses[node.kind] ?? 'assets/images/pug_pose4.png';
     final pugMsg      = _kPugMessages[node.kind] ?? '';
 
     return Container(
@@ -1134,8 +1107,7 @@ class _NodeDetailSheet extends StatelessWidget {
         Container(width: 36, height: 4,
             decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
         const SizedBox(height: 16),
-        Image.asset(pugPose, height: 88,
-            errorBuilder: (_, _, _) => const Text('🐾', style: TextStyle(fontSize: 56))),
+        Icon(Icons.auto_awesome, size: 88, color: color.withValues(alpha: 0.95)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),

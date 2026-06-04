@@ -1,5 +1,6 @@
 // lib/layout/main_layout.dart
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../panels/alumno/dashboard_screen.dart';
 import '../simulador/simulator_screen.dart';
 import '../panels/alumno/learning_path_screen.dart';
@@ -75,7 +76,10 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final active = idx == current;
     return GestureDetector(
-      onTap: () => onTap(idx),
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap(idx);
+      },
       behavior: HitTestBehavior.opaque,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
