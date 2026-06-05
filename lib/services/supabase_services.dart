@@ -72,17 +72,17 @@ class SupabaseService {
 
   Future<int?> saveNodeProgress({
     required String studentUid,
-    required String groupId,   // se ignora; siempre usa user_stats
+    required String groupId,
     required int    unitIdx,
     required int    nodeIdx,
     required double pct,
   }) => ProgressService.instance.saveNodeProgress(
-      studentUid: studentUid, unitIdx: unitIdx,
-      nodeIdx: nodeIdx, pct: pct);
+      studentUid: studentUid, groupId: groupId,
+      unitIdx: unitIdx, nodeIdx: nodeIdx, pct: pct);
 
   Future<void> updateStudentStats({
     required String studentUid,
-    required String groupId,   // se ignora
+    required String groupId,
     required int    exercisesDone,
     required int    correctCount,
     required int    unitIdx,
@@ -90,7 +90,8 @@ class SupabaseService {
     int  score  = 0,
     required bool   passed,
   }) => ProgressService.instance.updateStudentStats(
-      studentUid: studentUid, exercisesDone: exercisesDone,
+      studentUid: studentUid, groupId: groupId,
+      exercisesDone: exercisesDone,
       correctCount: correctCount, unitIdx: unitIdx,
       nodeIdx: nodeIdx, score: score, passed: passed);
 

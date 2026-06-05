@@ -41,6 +41,10 @@ class LocalDb {
     required String groupId,
   }) async => {};
 
+  Future<Map<String, bool>> getPassedNodesForUser({
+    required String studentUid,
+  }) async => {};
+
   Future<void> upsertGroupCache({
     required String groupId,
     required String studentUid,

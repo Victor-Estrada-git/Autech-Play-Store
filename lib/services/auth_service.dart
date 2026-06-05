@@ -23,6 +23,13 @@ class AuthService {
 
   // ── Conversión nombre → email interno ────────────────────────────────────
 
+  static final _emailRegex = RegExp(
+      r"^[a-zA-Z0-9.!#\$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}"
+      r"[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$");
+
+  static bool isValidEmail(String email) =>
+      _emailRegex.hasMatch(email.trim());
+
   static String usernameToEmail(String username) {
     final clean = username
         .trim()
@@ -31,16 +38,30 @@ class AuthService {
     return '$clean@example.com'; // dominio RFC 2606, siempre aceptado por Supabase
   }
 
+  static String normalizeEmailInput(String input) {
+    final trimmed = input.trim();
+    if (trimmed.contains('@') && isValidEmail(trimmed)) {
+      return trimmed.toLowerCase();
+    }
+    return usernameToEmail(trimmed);
+  }
+
   // ── Registro ──────────────────────────────────────────────────────────────
 
   Future<AppUser> register({
     required String name,
     required String password,
+    String? email,
   }) async {
-    final email = usernameToEmail(name);
+    final emailInput = email?.trim();
+    final emailToUse = emailInput != null && emailInput.isNotEmpty
+        ? (isValidEmail(emailInput)
+            ? emailInput.toLowerCase()
+            : throw const AppException('Correo no válido.'))
+        : usernameToEmail(name);
     try {
       final res = await _client.auth.signUp(
-        email: email,
+        email: emailToUse,
         password: password,
         data: {'name': name.trim()},
       );
@@ -50,12 +71,12 @@ class AuthService {
       await _client.from('users').upsert({
         'id':    uid,
         'name':  name.trim(),
-        'email': email,
+        'email': emailToUse,
       });
 
       return AppUser(
         uid: uid, name: name.trim(),
-        email: email, createdAt: DateTime.now(),
+        email: emailToUse, createdAt: DateTime.now(),
       );
     } catch (e) {
       if (e is AppException) rethrow;
@@ -65,8 +86,8 @@ class AuthService {
 
   // ── Login ─────────────────────────────────────────────────────────────────
 
-  Future<AppUser> login(String username, String password) async {
-    final email = usernameToEmail(username);
+  Future<AppUser> login(String usernameOrEmail, String password) async {
+    final email = normalizeEmailInput(usernameOrEmail);
     try {
       final res = await _client.auth.signInWithPassword(
         email: email, password: password,
@@ -79,9 +100,9 @@ class AuthService {
 
       if (data == null) {
         await _client.from('users').upsert({
-          'id': uid, 'name': username.trim(), 'email': email,
+          'id': uid, 'name': usernameOrEmail.trim(), 'email': email,
         });
-        return AppUser(uid: uid, name: username.trim(),
+        return AppUser(uid: uid, name: usernameOrEmail.trim(),
             email: email, createdAt: DateTime.now());
       }
       return AppUser.fromMap(uid, data);

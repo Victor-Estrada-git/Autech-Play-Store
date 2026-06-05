@@ -986,19 +986,19 @@
       "steps": [
         {
           "label": "Estado inicial",
-          "value": "p (par ceros)"
+          "value": "p"
         },
         {
           "label": "Leer '0': δ(p,0)",
-          "value": "q (impar ceros)"
+          "value": "q"
         },
         {
           "label": "Leer '1': δ(q,1)",
-          "value": "q (impar ceros)"
+          "value": "q"
         },
         {
           "label": "Leer '0': δ(q,0)",
-          "value": "p (par ceros)"
+          "value": "p"
         }
       ],
       "correctAnswer": "p",

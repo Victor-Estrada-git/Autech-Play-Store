@@ -17,6 +17,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   bool _loading = true;
   String _error = '';
+  bool _isOfflineData = false;
 
   String _nombre = '';
   List<Map<String, dynamic>> _grupos         = [];
@@ -101,6 +102,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           _grupos         = grupos;
           _recentActivity = recent;
           _stats          = stats;
+          _isOfflineData  = stats['_isOffline'] as bool? ?? false;
           _loading        = false;
         });
       }
@@ -239,14 +241,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.bg,
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _showJoinClassDialog,
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Unirse a clase', style: TextStyle(fontWeight: FontWeight.w700)),
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 3,
-      ),
       body: RefreshIndicator(
         onRefresh: _loadDashboard,
         child: CustomScrollView(slivers: [
@@ -269,31 +263,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               _buildStatsRow(),
               const SizedBox(height: 22),
 
-              // ── Mis clases ────────────────────────────────────────────
-              const _SectionHeader(title: 'Mis clases', icon: Icons.school_rounded),
+              // ── Progreso de aprendizaje ────────────────────────────────
+              const _SectionHeader(title: 'Progreso de aprendizaje', icon: Icons.school_rounded),
               const SizedBox(height: 12),
-              if (_grupos.isEmpty)
-                _EmptyGroupCard(onJoin: _showJoinClassDialog)
-              else
-                ..._grupos.asMap().entries.map((e) {
-                  final g      = e.value;
-                  final colors = [
-                    const Color(0xFF4F46E5), const Color(0xFF0EA5E9),
-                    const Color(0xFF10B981), const Color(0xFFF59E0B),
-                  ];
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: _ClassCard(
-                      subject:   g['materia']        as String? ?? 'Teoría de la Computación',
-                      teacher:   '',
-                      groupName: g['nombre']         as String? ?? '',
-                      info:      '${g['unidadesHabilitadas'] ?? 0} unidades habilitadas',
-                      color:     colors[e.key % colors.length],
-                      progress:  (g['progreso'] as num?)?.toDouble() ?? 0.0,
-                      onTap:     () => widget.onNavigate?.call(2), // ir a Aprender
-                    ),
-                  );
-                }),
+              _buildLearningProgressSection(),
 
               const SizedBox(height: 22),
 
@@ -407,25 +380,97 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildStatsRow() {
     final ejercicios = _stats['ejerciciosCompletados'] as int? ?? 0;
     final aciertos   = ((_stats['tasaAciertos'] as double? ?? 0.0) * 100).toInt();
-    final unitProg   = _stats['unitProgress'] as List<double>? ?? [];
-    final units      = unitProg.where((u) => u >= 1.0).length;
+    final progress   = _stats['progreso'] as double? ?? 0.0;
+    final progressPct = (progress * 100).toInt();
     final racha      = _stats['rachaDias'] as int? ?? 0;
 
     return Column(children: [
       Row(children: [
-        Expanded(child: _StatTile(value: '$ejercicios', label: 'Nodos\ncompletos',
+        Expanded(child: _StatTile(value: '$ejercicios', label: 'Nodos\nresueltos',
             icon: Icons.check_circle_rounded, color: const Color(0xFF22C55E))),
         const SizedBox(width: 10),
         Expanded(child: _StatTile(value: '$aciertos%', label: 'Tasa de\naciertos',
             icon: Icons.track_changes_rounded, color: const Color(0xFF4F46E5))),
         const SizedBox(width: 10),
-        Expanded(child: _StatTile(value: '$units/8', label: 'Unidades\ncompletas',
-            icon: Icons.school_rounded, color: const Color(0xFF0EA5E9))),
+        Expanded(child: _StatTile(value: '$progressPct%', label: 'Progreso\nde aprendizaje',
+            icon: Icons.auto_graph_rounded, color: const Color(0xFF0EA5E9))),
       ]),
       if (racha > 0) ...[
         const SizedBox(height: 10),
         StreakBadge(days: racha),
       ],
+    ]);
+  }
+
+  Widget _buildLearningProgressSection() {
+    final rawProgress = _stats['unitProgress'] as List?;
+    final unitProgress = rawProgress
+        ?.map((item) => (item as num).toDouble())
+        .toList(growable: false) ?? [];
+    final progressValue = _stats['progreso'] as double? ?? 0.0;
+    final nodeCompleted = (_stats['node_completed'] as Map?)?.values
+        .where((value) => value == true).length ??
+        (_stats['ejerciciosCompletados'] as int? ?? 0);
+    final totalNodes = unitProgress.length * 4;
+
+    if (unitProgress.isEmpty) {
+      return const _NoLearningProgressCard();
+    }
+
+    final averageProgress = unitProgress.isEmpty
+        ? 0.0
+        : unitProgress.reduce((value, next) => value + next) / unitProgress.length;
+
+    return Column(children: [
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Avance de aprendizaje', style: TextStyle(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 4),
+              Text('$nodeCompleted/$totalNodes nodos resueltos',
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+            ]),
+            Row(children: [
+              Text('${(progressValue * 100).toInt()}%',
+                  style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+              if (_isOfflineData) ...[const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFEF3C7),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: const Color(0xFFFCD34D)),
+                  ),
+                  child: const Text('Offline', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF92400E))),
+                ),
+              ],
+            ]),
+          ]),
+          const SizedBox(height: 12),
+          LinearProgressIndicator(
+            value: progressValue.clamp(0.0, 1.0),
+            minHeight: 8,
+            color: AppColors.primary,
+            backgroundColor: AppColors.border,
+          ),
+        ]),
+      ),
+      const SizedBox(height: 14),
+      ...unitProgress.asMap().entries.map((entry) {
+        final index = entry.key;
+        final progress = entry.value.clamp(0.0, 1.0);
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: _UnitProgressCard(unit: index + 1, progress: progress),
+        );
+      }),
     ]);
   }
 
@@ -492,6 +537,70 @@ class _StatTile extends StatelessWidget {
   );
 }
 
+class _UnitProgressCard extends StatelessWidget {
+  final int unit;
+  final double progress;
+  const _UnitProgressCard({required this.unit, required this.progress});
+
+  @override
+  Widget build(BuildContext context) {
+    final solvedNodes = (progress * 4).round();
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Text('Unidad $unit', style: const TextStyle(fontWeight: FontWeight.w800)),
+          const Spacer(),
+          Text('${(progress * 100).toInt()}%', style: const TextStyle(fontWeight: FontWeight.w700)),
+        ]),
+        const SizedBox(height: 6),
+        Text('$solvedNodes de 4 nodos resueltos',
+            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+        const SizedBox(height: 10),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: LinearProgressIndicator(
+            value: progress,
+            minHeight: 8,
+            color: AppColors.primary,
+            backgroundColor: AppColors.border,
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _NoLearningProgressCard extends StatelessWidget {
+  const _NoLearningProgressCard();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: AppColors.border),
+    ),
+    child: Column(children: const [
+      Icon(Icons.bar_chart_rounded, size: 40, color: AppColors.textHint),
+      SizedBox(height: 12),
+      Text('Aún no hay progreso de aprendizaje disponible.',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+      SizedBox(height: 8),
+      Text('Completa algunos ejercicios para ver tu avance por unidades.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 13, height: 1.4)),
+    ]),
+  );
+}
+
 class _EmptyGroupCard extends StatelessWidget {
   final VoidCallback? onJoin;
   const _EmptyGroupCard({this.onJoin});
@@ -524,6 +633,12 @@ class _EmptyGroupCard extends StatelessWidget {
         icon: const Icon(Icons.add_rounded, size: 18),
         label: const Text('Unirse a clase', style: TextStyle(fontWeight: FontWeight.w700)),
         style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+      ),
+      const SizedBox(height: 10),
+      const Text(
+        'Instala la versión de estudiante para habilitarlo',
+        textAlign: TextAlign.center,
+        style: TextStyle(color: AppColors.textSecondary, fontSize: 12, height: 1.4),
       ),
     ]),
   );

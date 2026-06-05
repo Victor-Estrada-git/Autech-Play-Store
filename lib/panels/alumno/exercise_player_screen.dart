@@ -889,8 +889,13 @@ class _ExercisePlayerScreenState extends State<ExercisePlayerScreen>
       final path     = 'assets/exercises/unit_${padded}_exercises.json';
 
       final jsonStr  = await rootBundle.loadString(path);
-      final data     = jsonDecode(jsonStr) as Map<String, dynamic>;
-      final raw      = (data['exercises'] as List).cast<Map<String, dynamic>>();
+      final decoded  = jsonDecode(jsonStr);
+      final raw = decoded is List
+          ? (decoded as List).cast<Map<String, dynamic>>()
+          : (decoded is Map<String, dynamic>)
+              ? ((decoded['exercises'] is List ? decoded['exercises'] : <dynamic>[]) as List)
+                  .cast<Map<String, dynamic>>()
+              : <Map<String, dynamic>>[];
 
       // Filtrar por categoría según tipo de nodo
       List<Map<String, dynamic>> filtered = raw;
@@ -973,21 +978,44 @@ class _ExercisePlayerScreenState extends State<ExercisePlayerScreen>
       debugPrint('[ExercisePlayer] sound error: $e');
     }
   }
-
-  void _next() {
+void _next() {
     if (_currentIdx < _exercises.length - 1) {
       setState(() { _currentIdx++; });
       _initExerciseState();
     } else {
       _saveLastAttemptData(); // Persistir respuestas antes de mostrar resultados
       setState(() => _finished = true);
-      _playResultSound(passed: _passed);  // 🔊 Sonido de resultado
+      
+      // CAMBIADO: Invocamos al motor final extendido para que no se corte el audio
+      _playFinalNodeSound(passed: _passed);  
       _saveProgress();
     }
   }
-
+Future<void> _playFinalNodeSound({required bool passed}) async {
+    try {
+      _player ??= AudioPlayer();
+      await _player!.stop();
+      if (passed) {
+        // Reproduce el himno de éxito/desbloqueo de nodo de la ESCOM
+        await _player!.play(AssetSource('sounds/medals/medal.mp3'));
+      } else {
+        // Mantiene el sonido de fallo general extendido
+        await _player!.play(AssetSource('sounds/fail.mp3'));
+      }
+    } catch (e) {
+      debugPrint('[AUTECH Sound Engine] Error en audio final del nodo: $e');
+    }
+  }
   void _markCorrect(bool correct, {String? userAnswer}) {
-    if (correct) _correctCount++;
+    if (correct) {
+      _correctCount++;
+      _playExerciseSound(passed: true); // 🔊 Sonido de acierto inmediato
+      HapticFeedback.mediumImpact();    // ⚡ Vibración ligera de confirmación
+    } else {
+      _playExerciseSound(passed: false); // 🔊 Sonido roto/error inmediato
+      _triggerStrongWrongHaptic();       // ⚡ Doble ráfaga háptica pesada
+    }
+
     // Guardar historial de respuestas para revisión final
     if (_currentIdx < _exercises.length) {
       final ex = _exercises[_currentIdx];
@@ -1003,6 +1031,36 @@ class _ExercisePlayerScreenState extends State<ExercisePlayerScreen>
     setState(() => _answered = true);
     _feedbackCtrl.forward(from: 0);
   }
+
+  Future<void> _playExerciseSound({required bool passed}) async {
+    try {
+      _player ??= AudioPlayer();
+      final soundFile = passed ? 'sounds/success.mp3' : 'sounds/fail.mp3';
+      await _player!.stop();
+      await _player!.setReleaseMode(ReleaseMode.stop);
+      await _player!.play(AssetSource(soundFile));
+      
+      Future.delayed(const Duration(milliseconds: 550), () {
+        if (mounted) _player?.stop();
+      });
+    } catch (e) {
+      debugPrint('[AUTECH Sound Engine] Error en audio individual: $e');
+    }
+  }
+
+  Future<void> _triggerStrongWrongHaptic() async {
+    try {
+      // Primer impacto pesado instantáneo
+      await HapticFeedback.heavyImpact();
+      // Retraso milimétrico para simular una ráfaga doble continua
+      await Future.delayed(const Duration(milliseconds: 80));
+      // Vibración extendida del sistema operativo
+      await HapticFeedback.vibrate();
+    } catch (_) {
+      // Fail-safe si el dispositivo del alumno no tiene hardware háptico
+    }
+  }
+
 
   Future<void> _saveProgress() async {
     final uid     = widget.studentUid;
@@ -1492,6 +1550,7 @@ class _ExercisePlayerScreenState extends State<ExercisePlayerScreen>
             border: InputBorder.none,
             isDense: true,
           ),
+          onChanged: (_) => setState(() {}),
           onSubmitted: _answered ? null : (_) => _submitFillBlank(ex),
         )),
         if (_answered)
@@ -1513,12 +1572,14 @@ class _ExercisePlayerScreenState extends State<ExercisePlayerScreen>
           text: newText,
           selection: TextSelection.collapsed(offset: sel.baseOffset.clamp(0, text.length) + s.length),
         );
+        setState(() {});
       },
       onDelete: _answered ? null : () {
         final text = _textCtrl.text;
         if (text.isNotEmpty) {
           _textCtrl.text = text.substring(0, text.length - 1);
           _textCtrl.selection = TextSelection.collapsed(offset: _textCtrl.text.length);
+          setState(() {});
         }
       },
     ),
@@ -3055,8 +3116,10 @@ const _kSymbolRows = [
   ['∈', '∉', '⊆', '⊂', '⊇', '∪', '∩', '∅', '¬', '∧', '∨', '→'],
   // Relaciones y cuantificadores
   ['∀', '∃', '↔', '≡', '≠', '≤', '≥', '⊢', '⊨', '∴', '∵', '…'],
-  // Exponentes y subíndices
-  ['⁰', '¹', '²', '³', 'ⁿ', '₀', '₁', '₂', '₃', '₄', '₅', 'ₙ'],
+  // Superíndices
+  ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹', 'ⁿ'],
+  // Subíndices
+  ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉', 'ₙ'],
   // Símbolos de autómatas y expresiones regulares
   ['*', '+', '?', '|', '^', '#', '{', '}', '(', ')', ',', '='],
 ];
@@ -3065,7 +3128,8 @@ const _kSymbolLabels = [
   'Letras griegas',
   'Conjuntos y lógica',
   'Cuantificadores',
-  'Superíndices / Subíndices',
+  'Superíndices',
+  'Subíndices',
   'ER y autómatas',
 ];
 

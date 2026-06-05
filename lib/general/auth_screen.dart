@@ -129,8 +129,15 @@ class _LoginFormState extends State<_LoginForm> {
     padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
     child: Form(key: _key, child: Column(
         crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _field('Nombre de usuario', Icons.person_outline_rounded, _name,
-          TextInputAction.next, false),
+      _field('Usuario o correo', Icons.person_outline_rounded, _name,
+          TextInputAction.next, false,
+          validator: (v) {
+            if (v == null || v.trim().isEmpty) return 'Campo requerido';
+            if (v.contains('@') && !AuthService.isValidEmail(v.trim())) {
+              return 'Correo no válido';
+            }
+            return null;
+          }),
       const SizedBox(height: 14),
       _field('Contraseña', Icons.lock_outline_rounded, _pass,
           TextInputAction.done, _hide,
@@ -156,18 +163,23 @@ class _RegisterForm extends StatefulWidget {
 class _RegisterFormState extends State<_RegisterForm> {
   final _key   = GlobalKey<FormState>();
   final _name  = TextEditingController();
+  final _email = TextEditingController();
   final _pass  = TextEditingController();
   final _pass2 = TextEditingController();
   bool _hide = true, _busy = false;
   String _err = '';
 
-  @override void dispose() { _name.dispose(); _pass.dispose(); _pass2.dispose(); super.dispose(); }
+  @override void dispose() { _name.dispose(); _email.dispose(); _pass.dispose(); _pass2.dispose(); super.dispose(); }
 
   Future<void> _submit() async {
     if (!(_key.currentState?.validate() ?? false)) return;
     setState(() { _busy = true; _err = ''; });
     try {
-      await AuthService.instance.register(name: _name.text.trim(), password: _pass.text);
+      await AuthService.instance.register(
+          name: _name.text.trim(),
+          password: _pass.text,
+          email: _email.text.trim(),
+      );
       if (!mounted) return;
       Navigator.pushReplacement(context,
           MaterialPageRoute(builder: (_) => const MainLayout()));
@@ -190,6 +202,14 @@ class _RegisterFormState extends State<_RegisterForm> {
           validator: (v) {
             if (v == null || v.trim().isEmpty) return 'Campo requerido';
             if (v.trim().length < 3) return 'Mínimo 3 caracteres';
+            return null;
+          }),
+      const SizedBox(height: 14),
+      _field('Correo electrónico', Icons.email_outlined, _email,
+          TextInputAction.next, false,
+          validator: (v) {
+            if (v == null || v.trim().isEmpty) return 'Campo requerido';
+            if (!AuthService.isValidEmail(v.trim())) return 'Correo no válido';
             return null;
           }),
       const SizedBox(height: 14),

@@ -35,6 +35,7 @@ class StatsScreen extends StatefulWidget {
 class _StatsScreenState extends State<StatsScreen> {
   bool _loading = true;
   String _error = '';
+  bool _isOfflineData = false;
 
   // Grupo seleccionado actualmente
   String? _selectedGroupId;
@@ -54,9 +55,9 @@ class _StatsScreenState extends State<StatsScreen> {
   @override
   void initState() {
     super.initState();
-    // Preseleccionar el grupo activo
-    _selectedGroupId = widget.activeGroupId;
-    _selectedGroupName = _getGroupName(widget.activeGroupId);
+    // Forzar vista global: no usar selector de grupo (funcionalidad inhabilitada)
+    _selectedGroupId = null;
+    _selectedGroupName = 'Progreso por Unidad';
     _loadStats();
   }
 
@@ -121,35 +122,10 @@ class _StatsScreenState extends State<StatsScreen> {
       final uid = widget.studentUid ?? fb.currentUser?.id;
       if (uid == null) throw Exception('Sin sesión activa');
 
-      // ─ Cargar grupos si no se pasaron como parámetro ─────────────────────
-      final groups = await _fetchUserGroupsIfNeeded();
-      if (mounted) setState(() => _loadedGroups = groups);
-
-      // ─ Auto-detectar grupo activo si no se pasó como parámetro ───────────
-      if (_selectedGroupId == null && widget.activeGroupId == null) {
-        final currentGroup = await fb.getStudentCurrentGroup(uid);
-        if (currentGroup != null && mounted) {
-          setState(() {
-            _selectedGroupId   = currentGroup['id'] as String?;
-            _selectedGroupName = (currentGroup['nombre'] as String?) ?? 'Mi grupo';
-          });
-        }
-      }
-
-      // ─ Cargar stats filtradas por grupo ─────────────────────────────────
-      final Map<String, dynamic> stats;
-      final List<dynamic> recent;
-      final List<dynamic> achieve;
-
-      if (_selectedGroupId != null) {
-        stats   = await fb.getStudentStatsByGroup(uid, _selectedGroupId!);
-        recent  = await fb.getStudentRecentActivityByGroup(uid, _selectedGroupId!);
-        achieve = await fb.getStudentAchievements(uid);
-      } else {
-        stats   = await fb.getStudentStats(uid);
-        recent  = await fb.getStudentRecentActivity(uid);
-        achieve = await fb.getStudentAchievements(uid);
-      }
+      // Cargar estadísticas globales por unidad (ignorar grupos)
+      final Map<String, dynamic> stats = await fb.getStudentStats(uid);
+      final List<dynamic> recent = await fb.getStudentRecentActivity(uid);
+      final List<dynamic> achieve = await fb.getStudentAchievements(uid);
 
       setState(() {
         _ejerciciosCompletados = stats['ejerciciosCompletados'] as int? ?? 0;
@@ -173,6 +149,7 @@ class _StatsScreenState extends State<StatsScreen> {
 
         _recentActivity = List<Map<String, dynamic>>.from(recent);
         _achievements   = List<Map<String, dynamic>>.from(achieve);
+        _isOfflineData  = stats['_isOffline'] as bool? ?? false;
       });
     } catch (e) {
       setState(() => _error = e.toString());
@@ -299,29 +276,48 @@ class _StatsScreenState extends State<StatsScreen> {
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
 
-                  // ── Selector de grupo ──────────────────────────────────────
-                  if (_availableGroups.isNotEmpty) ...[
-                    _buildGroupSelector(),
-                    const SizedBox(height: 16),
-                  ] else if (widget.activeGroupId == null) ...[
-                    _buildNoGroupBanner(),
-                    const SizedBox(height: 16),
-                  ],
+                  // Nota: selector de grupos inhabilitado — mostrando métricas globales
 
-                  // ── Resumen de estadísticas ────────────────────────────────
-                  Row(children: [
-                    Expanded(child: _StatCard(
-                        value: '$_ejerciciosCompletados',
-                        label: 'Ejercicios\ncompletados',
-                        icon: Icons.check_circle_outline,
-                        color: AppColors.success)),
-                    const SizedBox(width: 10),
-                    Expanded(child: _StatCard(
-                        value: '${(_tasaAciertos * 100).toInt()}%',
-                        label: 'Tasa de\naciertos',
-                        icon: Icons.percent,
-                        color: AppColors.primary)),
-                  ]),
+                  // ── Resumen de estadísticas (ahora por Unidad de Aprendizaje)
+                  // Mostrar número de unidades completadas y progreso medio por unidad
+                  Builder(builder: (context) {
+                    final unitsCompleted = _unitProgress.where((p) => p >= 1.0).length;
+                    final avgProgress = _unitProgress.isEmpty
+                        ? 0.0
+                        : _unitProgress.reduce((a, b) => a + b) / _unitProgress.length;
+                    return Column(children: [
+                      if (_isOfflineData) ...[
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFEF3C7),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: const Color(0xFFFCD34D)),
+                          ),
+                          child: const Row(children: [
+                            Icon(Icons.cloud_off_rounded, size: 16, color: Color(0xFF92400E)),
+                            SizedBox(width: 8),
+                            Text('Datos cargados en modo offline', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF92400E))),
+                          ]),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      Row(children: [
+                      Expanded(child: _StatCard(
+                          value: '$unitsCompleted/${_unitProgress.length}',
+                          label: 'Unidades\ncompletadas',
+                          icon: Icons.school_rounded,
+                          color: AppColors.primary)),
+                      const SizedBox(width: 10),
+                      Expanded(child: _StatCard(
+                          value: '${(avgProgress * 100).toInt()}%',
+                          label: 'Progreso\nmedio por unidad',
+                          icon: Icons.percent,
+                          color: AppColors.success)),
+                      ]),
+                    ]);
+                  }),
                   if (_rachaDias > 0) ...[
                     const SizedBox(height: 10),
                     StreakBadge(days: _rachaDias),

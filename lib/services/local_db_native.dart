@@ -165,6 +165,16 @@ class LocalDb {
     return { for (final r in rows) r['node_key'] as String: true };
   }
 
+  Future<Map<String, bool>> getPassedNodesForUser({
+    required String studentUid,
+  }) async {
+    final d    = await db;
+    final rows = await d.query('node_progress_cache',
+        where: 'student_uid = ? AND passed = 1',
+        whereArgs: [studentUid]);
+    return { for (final r in rows) r['node_key'] as String: true };
+  }
+
   // ── Caché del grupo ───────────────────────────────────────────────────────
 
   Future<void> upsertGroupCache({

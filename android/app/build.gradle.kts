@@ -29,7 +29,7 @@ android {
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionName = flutter.versionName + 1
     }
 
     buildTypes {
@@ -45,7 +45,7 @@ android {
         variant.outputs.all {
             val output = this as com.android.build.gradle.internal.api.ApkVariantOutputImpl
             // Esto generará: AUTECH_release_v1.0.0.apk
-            output.outputFileName = "AUTECH_${variant.name}_v${variant.versionName}.apk"
+            output.outputFileName = "AUTECH_FREE_${variant.name}_v${variant.versionName}.apk"
         }
     }
 }
