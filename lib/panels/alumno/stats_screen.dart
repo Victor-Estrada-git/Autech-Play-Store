@@ -1,24 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../services/cache_service.dart';
 import '../../services/supabase_services.dart';
 import '../../theme.dart';
 import '../../widgets/streak_badge.dart';
 
-// Modelo simple para la info de un grupo
-class GroupStat {
-  final String id;
-  final String name;
-  const GroupStat({required this.id, required this.name});
-}
-
 class StatsScreen extends StatefulWidget {
-  /// UID del alumno (obligatorio para cargar sus stats)
   final String? studentUid;
-
-  /// Grupo actualmente activo (puede ser null si no está en ningún grupo)
   final String? activeGroupId;
-
-  /// Lista de grupos en los que está inscrito el alumno
-  /// Formato: [{'id': '...', 'name': '...'}]
   final List<Map<String, dynamic>> userGroups;
 
   const StatsScreen({
@@ -37,126 +25,13 @@ class _StatsScreenState extends State<StatsScreen> {
   String _error = '';
   bool _isOfflineData = false;
 
-  // Grupo seleccionado actualmente
-  String? _selectedGroupId;
-  String _selectedGroupName = 'Todos los grupos';
-
   // Estadísticas del alumno
-  int    _ejerciciosCompletados = 0;
-  double _tasaAciertos          = 0.0;
-  // ignore: prefer_final_fields
-  int    _rachaDias             = 0;
-  List<double> _unitProgress    = List.filled(8, 0.0);
-  List<int>    _unitActivity    = List.filled(4, 0);
+  int          _ejerciciosCompletados = 0;
+  final int    _rachaDias             = 0;
+  List<double> _unitProgress          = List.filled(8, 0.0);
+  List<int>    _unitActivity          = List.filled(4, 0);
   List<Map<String, dynamic>> _recentActivity = [];
   List<Map<String, dynamic>> _achievements   = [];
-
-
-  @override
-  void initState() {
-    super.initState();
-    // Forzar vista global: no usar selector de grupo (funcionalidad inhabilitada)
-    _selectedGroupId = null;
-    _selectedGroupName = 'Progreso por Unidad';
-    _loadStats();
-  }
-
-  /// Carga los grupos del alumno si no se pasaron como parámetro.
-  Future<List<Map<String, dynamic>>> _fetchUserGroupsIfNeeded() async {
-    if (widget.userGroups.isNotEmpty) return widget.userGroups;
-    try {
-      final uid = widget.studentUid ?? SupabaseService.instance.currentUser?.id;
-      if (uid == null) return [];
-      return await SupabaseService.instance.getStudentGroups(uid);
-    } catch (_) {
-      return [];
-    }
-  }
-
-  /// Cuando el widget se reconstruye con nuevos parámetros (por ejemplo, al
-  /// volver de una sesión de ejercicios), actualiza las estadísticas.
-  @override
-  void didUpdateWidget(covariant StatsScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.activeGroupId != widget.activeGroupId) {
-      _selectedGroupId = widget.activeGroupId;
-      _selectedGroupName = _getGroupName(widget.activeGroupId);
-      _loadStats();
-    }
-  }
-
-  String _getGroupName(String? groupId) {
-    if (groupId == null) return 'Todos los grupos';
-    final source = _loadedGroups.isNotEmpty ? _loadedGroups : widget.userGroups;
-    try {
-      final g = source.firstWhere(
-        (g) => g['id'] == groupId,
-        orElse: () => {},
-      );
-      return (g['nombre'] as String?) ?? (g['name'] as String?) ?? 'Grupo';
-    } catch (_) {
-      return 'Grupo';
-    }
-  }
-
-  // Lista de grupos cargados (puede venir de parámetros o de Firebase)
-  List<Map<String, dynamic>> _loadedGroups = [];
-
-  List<GroupStat> get _availableGroups {
-    final source = _loadedGroups.isNotEmpty ? _loadedGroups : widget.userGroups;
-    return source
-        .map((g) => GroupStat(
-              id: g['id'] as String? ?? '',
-              name: (g['nombre'] as String?) ??
-                    (g['name'] as String?) ??
-                    'Grupo sin nombre',
-            ))
-        .where((g) => g.id.isNotEmpty)
-        .toList();
-  }
-
-  Future<void> _loadStats() async {
-    setState(() { _loading = true; _error = ''; });
-    try {
-      final fb  = SupabaseService.instance;
-      final uid = widget.studentUid ?? fb.currentUser?.id;
-      if (uid == null) throw Exception('Sin sesión activa');
-
-      // Cargar estadísticas globales por unidad (ignorar grupos)
-      final Map<String, dynamic> stats = await fb.getStudentStats(uid);
-      final List<dynamic> recent = await fb.getStudentRecentActivity(uid);
-      final List<dynamic> achieve = await fb.getStudentAchievements(uid);
-
-      setState(() {
-        _ejerciciosCompletados = stats['ejerciciosCompletados'] as int? ?? 0;
-        _tasaAciertos          = (stats['tasaAciertos'] as num?)?.toDouble() ?? 0.0;
-
-        final rawProgress = stats['unitProgress'] as List?;
-        _unitProgress = List.generate(8, (i) {
-          if (rawProgress != null && i < rawProgress.length) {
-            return (rawProgress[i] as num).toDouble();
-          }
-          return 0.0;
-        });
-
-        final rawActivity = stats['unitActivity'] as List?;
-        _unitActivity = List.generate(4, (i) {
-          if (rawActivity != null && i < rawActivity.length) {
-            return (rawActivity[i] as num).toInt();
-          }
-          return 0;
-        });
-
-        _recentActivity = List<Map<String, dynamic>>.from(recent);
-        _achievements   = List<Map<String, dynamic>>.from(achieve);
-        _isOfflineData  = stats['_isOffline'] as bool? ?? false;
-      });
-    } catch (e) {
-      setState(() => _error = e.toString());
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
 
   static const _unitNames = [
     'Cadenas y Lenguajes',
@@ -177,6 +52,121 @@ class _StatsScreenState extends State<StatsScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _loadStats();
+  }
+
+  @override
+  void didUpdateWidget(covariant StatsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.activeGroupId != widget.activeGroupId) {
+      _loadStats();
+    }
+  }
+
+  Future<void> _loadStats() async {
+    final fb  = SupabaseService.instance;
+    final uid = widget.studentUid ?? fb.currentUser?.id;
+    if (uid == null) {
+      if (mounted) setState(() { _error = 'Sin sesión activa'; _loading = false; });
+      return;
+    }
+
+    // Mostrar caché inmediatamente si está disponible
+    final cachedStats    = CacheService.instance.getStats(uid);
+    final cachedActivity = CacheService.instance.getRecentActivity(uid);
+
+    if (cachedStats != null) {
+      _applyStats(cachedStats, cachedActivity ?? []);
+      if (mounted) setState(() => _loading = false);
+      _refreshStatsInBackground(uid);
+      return;
+    }
+
+    // Sin caché: spinner + carga
+    setState(() { _loading = true; _error = ''; });
+    try {
+      final stats   = await fb.getStudentStats(uid);
+      final recent  = await fb.getStudentRecentActivity(uid);
+      final achieve = await fb.getStudentAchievements(uid);
+      _applyStats(stats, recent, achievements: achieve);
+    } catch (e) {
+      if (mounted) setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  void _applyStats(Map<String, dynamic> stats, List<dynamic> recent,
+      {List<dynamic>? achievements}) {
+    if (!mounted) return;
+    setState(() {
+      _ejerciciosCompletados = stats['ejerciciosCompletados'] as int? ?? 0;
+
+      final rawProgress = stats['unitProgress'] as List?;
+      _unitProgress = List.generate(8, (i) {
+        if (rawProgress != null && i < rawProgress.length) {
+          return (rawProgress[i] as num).toDouble();
+        }
+        return 0.0;
+      });
+
+      final rawActivity = stats['unitActivity'] as List?;
+      _unitActivity = List.generate(4, (i) {
+        if (rawActivity != null && i < rawActivity.length) {
+          return (rawActivity[i] as num).toInt();
+        }
+        return 0;
+      });
+
+      _recentActivity = List<Map<String, dynamic>>.from(recent);
+      if (achievements != null) {
+        _achievements = List<Map<String, dynamic>>.from(achievements);
+      }
+      _isOfflineData = stats['_isOffline'] as bool? ?? false;
+    });
+  }
+
+  Future<void> _refreshStatsInBackground(String uid) async {
+    try {
+      final fb      = SupabaseService.instance;
+      final stats   = await fb.getStudentStats(uid);
+      final recent  = await fb.getStudentRecentActivity(uid);
+      final achieve = await fb.getStudentAchievements(uid);
+      _applyStats(stats, recent, achievements: achieve);
+    } catch (_) {}
+  }
+
+  // ── Helpers de UI ─────────────────────────────────────────────────────────
+
+  List<Widget> _buildUnitProgressList() {
+    return _unitProgress.asMap().entries.map((e) {
+      final i        = e.key;
+      final progress = e.value.clamp(0.0, 1.0);
+      final name     = i < _unitNames.length ? _unitNames[i] : 'Unidad ${i + 1}';
+      final color    = _unitColors[i % _unitColors.length];
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: _UnitProgressRow(unit: name, progress: progress, color: color),
+      );
+    }).toList();
+  }
+
+  IconData _iconFromString(String s) {
+    switch (s) {
+      case 'star':        return Icons.star_rounded;
+      case 'trophy':      return Icons.emoji_events_rounded;
+      case 'bolt':        return Icons.bolt_rounded;
+      case 'fire':        return Icons.local_fire_department_rounded;
+      case 'check':       return Icons.check_circle_rounded;
+      default:            return Icons.military_tech_rounded;
+    }
+  }
+
+  // ── Build ─────────────────────────────────────────────────────────────────
+
+  @override
   Widget build(BuildContext context) {
     if (_loading) {
       return Scaffold(
@@ -188,7 +178,7 @@ class _StatsScreenState extends State<StatsScreen> {
             const CircularProgressIndicator(),
             const SizedBox(height: 12),
             const Text('Cargando tus estadísticas...',
-              style: TextStyle(color: AppColors.textSecondary)),
+                style: TextStyle(color: AppColors.textSecondary)),
           ]),
         ),
       );
@@ -218,7 +208,6 @@ class _StatsScreenState extends State<StatsScreen> {
         onRefresh: _loadStats,
         child: CustomScrollView(
           slivers: [
-            // ── App Bar con pug mascot ──────────────────────────────────────
             SliverAppBar(
               expandedHeight: 180,
               pinned: true,
@@ -238,34 +227,27 @@ class _StatsScreenState extends State<StatsScreen> {
                       colors: [Color(0xFFEDE9FE), Color(0xFFDBEAFE)],
                     ),
                   ),
-                  child: Stack(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 60, 120, 0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Text(
-                              '¡Sigue practicando!',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 16,
-                                  color: AppColors.textPrimary),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              _ejerciciosCompletados > 0
-                                  ? '$_ejerciciosCompletados ejercicios completados'
-                                  : 'Completa tu primer ejercicio',
-                              style: const TextStyle(
-                                  color: AppColors.textSecondary,
-                                  fontSize: 12),
-                            ),
-                          ],
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 60, 120, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('¡Sigue practicando!',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16,
+                                color: AppColors.textPrimary)),
+                        const SizedBox(height: 4),
+                        Text(
+                          _ejerciciosCompletados > 0
+                              ? '$_ejerciciosCompletados ejercicios completados'
+                              : 'Completa tu primer ejercicio',
+                          style: const TextStyle(
+                              color: AppColors.textSecondary, fontSize: 12),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -276,34 +258,34 @@ class _StatsScreenState extends State<StatsScreen> {
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
 
-                  // Nota: selector de grupos inhabilitado — mostrando métricas globales
+                  // ── Banner offline ────────────────────────────────────────
+                  if (_isOfflineData) ...[
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFEF3C7),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: const Color(0xFFFCD34D)),
+                      ),
+                      child: const Row(children: [
+                        Icon(Icons.cloud_off_rounded, size: 16, color: Color(0xFF92400E)),
+                        SizedBox(width: 8),
+                        Text('Datos cargados en modo offline',
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
+                                color: Color(0xFF92400E))),
+                      ]),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
 
-                  // ── Resumen de estadísticas (ahora por Unidad de Aprendizaje)
-                  // Mostrar número de unidades completadas y progreso medio por unidad
+                  // ── Resumen ───────────────────────────────────────────────
                   Builder(builder: (context) {
                     final unitsCompleted = _unitProgress.where((p) => p >= 1.0).length;
-                    final avgProgress = _unitProgress.isEmpty
+                    final avgProgress    = _unitProgress.isEmpty
                         ? 0.0
                         : _unitProgress.reduce((a, b) => a + b) / _unitProgress.length;
-                    return Column(children: [
-                      if (_isOfflineData) ...[
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFEF3C7),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFFCD34D)),
-                          ),
-                          child: const Row(children: [
-                            Icon(Icons.cloud_off_rounded, size: 16, color: Color(0xFF92400E)),
-                            SizedBox(width: 8),
-                            Text('Datos cargados en modo offline', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF92400E))),
-                          ]),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
-                      Row(children: [
+                    return Row(children: [
                       Expanded(child: _StatCard(
                           value: '$unitsCompleted/${_unitProgress.length}',
                           label: 'Unidades\ncompletadas',
@@ -312,45 +294,45 @@ class _StatsScreenState extends State<StatsScreen> {
                       const SizedBox(width: 10),
                       Expanded(child: _StatCard(
                           value: '${(avgProgress * 100).toInt()}%',
-                          label: 'Progreso\nmedio por unidad',
+                          label: 'Progreso\nmedio',
                           icon: Icons.percent,
                           color: AppColors.success)),
-                      ]),
                     ]);
                   }),
+
                   if (_rachaDias > 0) ...[
                     const SizedBox(height: 10),
                     StreakBadge(days: _rachaDias),
                   ],
                   const SizedBox(height: 20),
 
-                  // ── Progreso por unidad ────────────────────────────────────
-                  _SectionTitle(
-                    _selectedGroupId != null
-                        ? 'Progreso en $_selectedGroupName'
-                        : 'Progreso general por Unidad',
-                  ),
+                  // ── Progreso por unidad ───────────────────────────────────
+                  const _SectionTitle('Progreso general por Unidad'),
                   const SizedBox(height: 10),
                   ..._buildUnitProgressList(),
                   const SizedBox(height: 20),
 
-                  // ── Actividad por tipo ─────────────────────────────────────
+                  // ── Actividad por tipo ────────────────────────────────────
                   const _SectionTitle('Actividad por Categoría'),
                   const SizedBox(height: 10),
                   _TopicBarChart(data: _unitActivity),
                   const SizedBox(height: 20),
 
-                  // ── Actividad reciente ─────────────────────────────────────
+                  // ── Actividad reciente ────────────────────────────────────
                   if (_recentActivity.isNotEmpty) ...[
                     const _SectionTitle('Actividad Reciente'),
                     const SizedBox(height: 10),
-                    ..._recentActivity.take(5).map((a) => _ActivityTile(
-                      title:    a['title'] as String? ?? 'Ejercicio',
-                      subtitle: a['subtitle'] as String? ?? '',
-                      result:   a['result'] as String? ?? '',
-                      icon:     Icons.check_circle_outline,
-                      color:    AppColors.success,
-                    )),
+                    ..._recentActivity.take(5).map((a) {
+                      final result  = a['resultado'] as String? ?? a['result'] as String? ?? '';
+                      final isPassed = result.contains('✅');
+                      return _ActivityTile(
+                        title:    a['titulo']    as String? ?? a['title']    as String? ?? 'Ejercicio',
+                        subtitle: a['subtitulo'] as String? ?? a['subtitle'] as String? ?? '',
+                        result:   result,
+                        icon:     isPassed ? Icons.check_circle_outline : Icons.cancel_outlined,
+                        color:    isPassed ? AppColors.success : AppColors.error,
+                      );
+                    }),
                     const SizedBox(height: 20),
                   ],
 
@@ -377,7 +359,6 @@ class _StatsScreenState extends State<StatsScreen> {
                     const SizedBox(height: 20),
                   ],
 
-                  // Botón de recarga manual
                   Center(
                     child: TextButton.icon(
                       onPressed: _loadStats,
@@ -394,157 +375,16 @@ class _StatsScreenState extends State<StatsScreen> {
       ),
     );
   }
-
-  // ── Selector de grupo ─────────────────────────────────────────────────────
-
-  Widget _buildGroupSelector() {
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 8)],
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
-          child: Row(children: [
-            const Icon(Icons.group_outlined, size: 16, color: AppColors.textSecondary),
-            const SizedBox(width: 6),
-            const Text('Ver estadísticas del grupo:',
-              style: TextStyle(fontSize: 12, color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
-          ]),
-        ),
-        // Chips de selección de grupo
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
-          child: Row(children: [
-            // Opción "Todos"
-            _GroupChip(
-              label: 'Todos',
-              isSelected: _selectedGroupId == null,
-              onTap: () {
-                setState(() {
-                  _selectedGroupId = null;
-                  _selectedGroupName = 'Todos los grupos';
-                });
-                _loadStats();
-              },
-            ),
-            const SizedBox(width: 8),
-            // Un chip por cada grupo
-            ..._availableGroups.map((g) => Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: _GroupChip(
-                label: g.name,
-                isSelected: _selectedGroupId == g.id,
-                onTap: () {
-                  setState(() {
-                    _selectedGroupId = g.id;
-                    _selectedGroupName = g.name;
-                  });
-                  _loadStats();
-                },
-              ),
-            )),
-          ]),
-        ),
-      ]),
-    );
-  }
-
-  Widget _buildNoGroupBanner() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.warning.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
-      ),
-      child: Row(children: [
-        const Icon(Icons.warning_rounded, size: 40, color: AppColors.warning),
-        const SizedBox(width: 12),
-        const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Sin grupo asignado', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-          SizedBox(height: 2),
-          Text('Únete a un grupo para ver tus estadísticas detalladas por unidad.',
-            style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-        ])),
-      ]),
-    );
-  }
-
-  List<Widget> _buildUnitProgressList() {
-    // Si hay grupo seleccionado, mostrar solo las unidades habilitadas en ese grupo
-    // (por ahora mostramos todas con su progreso)
-    return _unitNames.asMap().entries.map((e) {
-      final i = e.key;
-      final name = e.value;
-      final progress = i < _unitProgress.length ? _unitProgress[i] : 0.0;
-      final color = _unitColors[i % _unitColors.length];
-
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: _UnitProgress(unit: 'U${i+1} – $name', progress: progress, color: color),
-      );
-    }).toList();
-  }
-
-  IconData _iconFromString(String name) {
-    switch (name) {
-      case 'star':       return Icons.star_rounded;
-      case 'fire':       return Icons.local_fire_department;
-      case 'trophy':     return Icons.emoji_events;
-      case 'lightning':  return Icons.bolt;
-      case 'check':      return Icons.check_circle;
-      default:           return Icons.star_rounded;
-    }
-  }
 }
 
-// ─── Widgets auxiliares ───────────────────────────────────────────────────────
-
-class _GroupChip extends StatelessWidget {
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-  const _GroupChip({required this.label, required this.isSelected, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surfaceAlt,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
-            width: isSelected ? 2 : 1,
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
-          ),
-        ),
-      ),
-    );
-  }
-}
+// ─── Widgets ──────────────────────────────────────────────────────────────────
 
 class _StatCard extends StatelessWidget {
   final String value, label;
   final IconData icon;
   final Color color;
-  const _StatCard({required this.value, required this.label, required this.icon, required this.color});
+  const _StatCard({required this.value, required this.label,
+      required this.icon, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -579,15 +419,16 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(text,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.textPrimary));
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800,
+            color: AppColors.textPrimary));
   }
 }
 
-class _UnitProgress extends StatelessWidget {
+class _UnitProgressRow extends StatelessWidget {
   final String unit;
   final double progress;
   final Color color;
-  const _UnitProgress({required this.unit, required this.progress, required this.color});
+  const _UnitProgressRow({required this.unit, required this.progress, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -631,13 +472,12 @@ class _TopicBarChart extends StatelessWidget {
 
   static const _labels = ['Teórico', 'Práctico', 'Evaluación', 'Simulación'];
   static const _colors = [
-    AppColors.primary, AppColors.success,
-    AppColors.warning, AppColors.error
+    AppColors.primary, AppColors.success, AppColors.warning, AppColors.error
   ];
 
   @override
   Widget build(BuildContext context) {
-    final maxV = data.isEmpty ? 1 : data.reduce((a, b) => a > b ? a : b);
+    final maxV      = data.isEmpty ? 1 : data.reduce((a, b) => a > b ? a : b);
     final effective = maxV == 0 ? 1 : maxV;
 
     return Container(
@@ -667,7 +507,7 @@ class _TopicBarChart extends StatelessWidget {
           children: data.asMap().entries.expand((e) {
             final i = e.key;
             final c = _colors[i % _colors.length];
-            final l = i < _labels.length ? _labels[i] : 'Cat ${i+1}';
+            final l = i < _labels.length ? _labels[i] : 'Cat ${i + 1}';
             return [
               Expanded(child: Column(children: [
                 Container(width: 10, height: 10,
@@ -698,7 +538,8 @@ class _Bar extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        Text('$value', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+        Text('$value',
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
         const SizedBox(height: 4),
         Flexible(
           child: FractionallySizedBox(
@@ -744,9 +585,13 @@ class _ActivityTile extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-          Text(subtitle, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+          if (subtitle.isNotEmpty)
+            Text(subtitle,
+                style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
         ])),
-        Text(result, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600)),
+        if (result.isNotEmpty)
+          Text(result,
+              style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600)),
       ]),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../services/cache_service.dart';
 import '../../services/supabase_services.dart';
 import '../../theme.dart';
 import '../../widgets/streak_badge.dart';
@@ -20,12 +21,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   bool _isOfflineData = false;
 
   String _nombre = '';
-  List<Map<String, dynamic>> _grupos         = [];
   List<Map<String, dynamic>> _recentActivity = [];
   Map<String, dynamic> _stats = {};
-
-  final _joinCodeCtrl = TextEditingController();
-  bool _joiningGroup  = false;
 
   // ── Saludo dinámico ───────────────────────────────────────────────────────
 
@@ -53,7 +50,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void dispose() {
     SupabaseService.refreshNotifier.removeListener(_loadDashboard);
-    _joinCodeCtrl.dispose();
+
     super.dispose();
   }
 
@@ -61,45 +58,48 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> _loadDashboard() async {
     if (!mounted) return;
+
+    final fb  = SupabaseService.instance;
+    final uid = fb.currentUser?.id;
+    if (uid == null) {
+      if (mounted) setState(() { _error = 'Sin sesión activa'; _loading = false; });
+      return;
+    }
+
+    // Mostrar datos en caché inmediatamente (sin spinner si ya hay datos)
+    final cachedStats    = CacheService.instance.getStats(uid);
+    final cachedActivity = CacheService.instance.getRecentActivity(uid);
+    final cachedUser     = CacheService.instance.getUserData(uid);
+
+    if (cachedStats != null && cachedUser != null) {
+      setState(() {
+        _nombre         = cachedUser['name'] as String? ?? _nombre;
+        _recentActivity = cachedActivity ?? [];
+        _stats          = cachedStats;
+        _isOfflineData  = cachedStats['_isOffline'] as bool? ?? false;
+        _loading        = false;
+      });
+      // Actualizar en background sin bloquear la UI
+      _refreshDashboardInBackground(uid);
+      return;
+    }
+
+    // Primera vez sin caché: mostrar spinner y cargar
     setState(() { _loading = true; _error = ''; });
     try {
-      final fb  = SupabaseService.instance;
-      final uid = fb.currentUser?.id;
-      if (uid == null) throw Exception('Sin sesión activa');
-
-      // Cargar en paralelo para mayor velocidad
       final results = await Future.wait([
         fb.getUserData(uid),
-        fb.getStudentGroups(uid),
-        fb.getStudentRecentActivity(uid),  // devuelve title/subtitle/result
+        fb.getStudentRecentActivity(uid),
         fb.getStudentStats(uid),
       ]);
 
       final user   = results[0] as dynamic;
-      var   grupos = results[1] as List<Map<String, dynamic>>;
-      final recent = results[2] as List<Map<String, dynamic>>;
-      final stats  = results[3] as Map<String, dynamic>;
-
-      // Fallback si grupos está desincronizado
-      if (grupos.isEmpty) {
-        final current = await fb.getStudentCurrentGroup(uid);
-        if (current != null) {
-          grupos = [{
-            'id':                  current['groupId'],
-            'nombre':              current['groupName'] ?? '',
-            'materia':             'Teoría de la Computación',
-
-            'unidadesHabilitadas': (current['enabledUnits'] as List?)?.length ?? 0,
-            'progreso':            0.0,
-            'enabledUnits':        current['enabledUnits'] ?? [],
-          }];
-        }
-      }
+      final recent = results[1] as List<Map<String, dynamic>>;
+      final stats  = results[2] as Map<String, dynamic>;
 
       if (mounted) {
         setState(() {
           _nombre         = user.name;
-          _grupos         = grupos;
           _recentActivity = recent;
           _stats          = stats;
           _isOfflineData  = stats['_isOffline'] as bool? ?? false;
@@ -111,107 +111,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  // ── Diálogo de unirse ─────────────────────────────────────────────────────
-
-  void _showJoinClassDialog() {
-    _joinCodeCtrl.clear();
-    showDialog(
-      context: context,
-      barrierDismissible: !_joiningGroup,
-      builder: (_) => StatefulBuilder(
-        builder: (ctx, setDlg) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Row(children: [
-            Icon(Icons.group_add_rounded, color: AppColors.primary),
-            SizedBox(width: 10),
-            Text('Unirse a una clase', style: TextStyle(fontSize: 17)),
-          ]),
-          content: Column(mainAxisSize: MainAxisSize.min, children: [
-            Container(
-              width: 56, height: 56,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
-              child: const Center(child: Icon(Icons.school_rounded,
-                  color: AppColors.primary, size: 28)),
-            ),
-            const SizedBox(height: 14),
-            const Text(
-              'Ingresa el código de acceso a tu clase.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _joinCodeCtrl,
-              textCapitalization: TextCapitalization.characters,
-              enabled: !_joiningGroup,
-              decoration: InputDecoration(
-                hintText: 'Ej: TEORIA2024',
-                labelText: 'Código del grupo',
-                prefixIcon: const Icon(Icons.vpn_key_outlined),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.primary, width: 2)),
-              ),
-              onSubmitted: (_) => _joinGroup(ctx, setDlg),
-            ),
-          ]),
-          actions: [
-            TextButton(onPressed: _joiningGroup ? null : () => Navigator.pop(ctx),
-                child: const Text('Cancelar')),
-            FilledButton.icon(
-              onPressed: _joiningGroup ? null : () => _joinGroup(ctx, setDlg),
-              icon: _joiningGroup
-                  ? const SizedBox(width: 16, height: 16,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                  : const Icon(Icons.login_rounded, size: 18),
-              label: const Text('Unirme'),
-              style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Future<void> _joinGroup(BuildContext ctx, StateSetter setDlg) async {
-    final code = _joinCodeCtrl.text.trim().toUpperCase();
-    if (code.isEmpty) return;
-
-    setDlg(() => _joiningGroup = true);
-    setState(() => _joiningGroup = true);
+  Future<void> _refreshDashboardInBackground(String uid) async {
     try {
-      final uid = SupabaseService.instance.currentUser?.id;
-      if (uid == null) throw Exception('Sin sesión activa');
-      final nav = Navigator.of(ctx);
-      final messenger = ScaffoldMessenger.of(context);
-      await SupabaseService.instance.joinGroup(studentUid: uid, groupCode: code);
-      if (!mounted) return;
-      nav.pop();
-      messenger.showSnackBar(const SnackBar(
-        content: Text('¡Te uniste al grupo exitosamente! 🎉'),
-        backgroundColor: AppColors.success,
-        behavior: SnackBarBehavior.floating,
-      ));
-      await _loadDashboard();
-    } catch (e) {
-      final msg = e.toString();
-      if (msg.contains('Ya eres miembro')) {
-        if (ctx.mounted) Navigator.pop(ctx);
-        await _loadDashboard();
-      } else if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('Error: $msg'),
-            backgroundColor: AppColors.error,
-            behavior: SnackBarBehavior.floating));
+      final fb = SupabaseService.instance;
+      final results = await Future.wait([
+        fb.getUserData(uid),
+        fb.getStudentRecentActivity(uid),
+        fb.getStudentStats(uid),
+      ]);
+
+      final user   = results[0] as dynamic;
+      final recent = results[1] as List<Map<String, dynamic>>;
+      final stats  = results[2] as Map<String, dynamic>;
+
+      if (mounted) {
+        setState(() {
+          _nombre         = user.name;
+          _recentActivity = recent;
+          _stats          = stats;
+          _isOfflineData  = stats['_isOffline'] as bool? ?? false;
+        });
       }
-    } finally {
-      if (mounted) setState(() => _joiningGroup = false);
-      setDlg(() => _joiningGroup = false);
-    }
+    } catch (_) {}
   }
+
 
   // ── Build ─────────────────────────────────────────────────────────────────
 
@@ -417,10 +340,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
       return const _NoLearningProgressCard();
     }
 
-    final averageProgress = unitProgress.isEmpty
-        ? 0.0
-        : unitProgress.reduce((value, next) => value + next) / unitProgress.length;
-
     return Column(children: [
       Container(
         padding: const EdgeInsets.all(16),
@@ -601,124 +520,7 @@ class _NoLearningProgressCard extends StatelessWidget {
   );
 }
 
-class _EmptyGroupCard extends StatelessWidget {
-  final VoidCallback? onJoin;
-  const _EmptyGroupCard({this.onJoin});
 
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(24),
-    decoration: BoxDecoration(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: AppColors.border),
-    ),
-    child: Column(children: [
-      Container(width: 64, height: 64,
-        decoration: BoxDecoration(
-          color: AppColors.primary.withValues(alpha: 0.08), shape: BoxShape.circle),
-        child: const Center(child: Icon(Icons.school_outlined, size: 32, color: AppColors.primary)),
-      ),
-      const SizedBox(height: 14),
-      const Text('Aún no perteneces a ninguna clase',
-          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
-          textAlign: TextAlign.center),
-      const SizedBox(height: 8),
-      const Text('Ingresa el código de acceso a tu clase para ver tu progreso.',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 13, height: 1.5),
-          textAlign: TextAlign.center),
-      const SizedBox(height: 16),
-      FilledButton.icon(
-        onPressed: onJoin,
-        icon: const Icon(Icons.add_rounded, size: 18),
-        label: const Text('Unirse a clase', style: TextStyle(fontWeight: FontWeight.w700)),
-        style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
-      ),
-      const SizedBox(height: 10),
-      const Text(
-        'Instala la versión de estudiante para habilitarlo',
-        textAlign: TextAlign.center,
-        style: TextStyle(color: AppColors.textSecondary, fontSize: 12, height: 1.4),
-      ),
-    ]),
-  );
-}
-
-class _ClassCard extends StatelessWidget {
-  final String subject, teacher, groupName, info;
-  final Color color;
-  final double progress;
-  final VoidCallback? onTap;
-
-  const _ClassCard({
-    required this.subject, required this.teacher, required this.groupName,
-    required this.info, required this.color, required this.progress, this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: onTap,
-    child: Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8, offset: const Offset(0, 2))],
-      ),
-      child: Column(children: [
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [color, Color.lerp(color, Colors.black, 0.18)!],
-                begin: Alignment.topLeft, end: Alignment.bottomRight),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(17)),
-          ),
-          child: Row(children: [
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(subject, style: const TextStyle(color: Colors.white, fontSize: 16,
-                  fontWeight: FontWeight.w700)),
-              const SizedBox(height: 2),
-              Text(teacher.isNotEmpty ? 'Prof. $teacher' : groupName,
-                  style: const TextStyle(color: Colors.white70, fontSize: 12)),
-            ])),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
-              child: const Icon(Icons.school_outlined, color: Colors.white, size: 24),
-            ),
-          ]),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(children: [
-            Row(children: [
-              Icon(Icons.info_outline, size: 14, color: AppColors.textSecondary),
-              const SizedBox(width: 6),
-              Expanded(child: Text(info,
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary))),
-              Text('${(progress * 100).toInt()}%',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: color)),
-            ]),
-            const SizedBox(height: 8),
-            ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(
-              value: progress,
-              backgroundColor: color.withValues(alpha: 0.1),
-              valueColor: AlwaysStoppedAnimation(color),
-              minHeight: 6,
-            )),
-            const SizedBox(height: 6),
-            Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-              Text('Toca para ir a Aprender →',
-                  style: TextStyle(fontSize: 10, color: color, fontWeight: FontWeight.w600)),
-            ]),
-          ]),
-        ),
-      ]),
-    ),
-  );
-}
 
 class _QuickBtn extends StatelessWidget {
   final IconData icon;

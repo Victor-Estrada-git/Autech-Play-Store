@@ -891,7 +891,7 @@ class _ExercisePlayerScreenState extends State<ExercisePlayerScreen>
       final jsonStr  = await rootBundle.loadString(path);
       final decoded  = jsonDecode(jsonStr);
       final raw = decoded is List
-          ? (decoded as List).cast<Map<String, dynamic>>()
+          ? decoded.cast<Map<String, dynamic>>()
           : (decoded is Map<String, dynamic>)
               ? ((decoded['exercises'] is List ? decoded['exercises'] : <dynamic>[]) as List)
                   .cast<Map<String, dynamic>>()
@@ -966,18 +966,7 @@ class _ExercisePlayerScreenState extends State<ExercisePlayerScreen>
 
 
 
-  // ── Reproducir sonido de resultado ──────────────────────────────────────────
-  Future<void> _playResultSound({required bool passed}) async {
-    try {
-      // Inicializar el player la primera vez (evita pop de SoundPool en Android)
-      _player ??= AudioPlayer();
-      final soundFile = passed ? 'sounds/success.mp3' : 'sounds/fail.mp3';
-      await _player!.stop();
-      await _player!.play(AssetSource(soundFile));
-    } catch (e) {
-      debugPrint('[ExercisePlayer] sound error: $e');
-    }
-  }
+
 void _next() {
     if (_currentIdx < _exercises.length - 1) {
       setState(() { _currentIdx++; });

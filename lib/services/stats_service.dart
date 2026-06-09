@@ -7,17 +7,23 @@ class StatsService {
   static final StatsService instance = StatsService._();
 
   Future<Map<String, dynamic>?> getStudentGroup(String uid) async => null;
+
   Future<Map<String, dynamic>> getStudentUnitProgress(String uid) =>
       ProgressService.instance.getStudentUnitProgress(uid);
+
   Future<Map<String, dynamic>> getStudentStats(String uid) =>
       ProgressService.instance.getStudentStats(uid);
-  Future<Map<String, dynamic>> getStudentStatsByGroup(String uid, String _) =>
+
+  Future<Map<String, dynamic>> getStudentStatsByGroup(String uid, String groupId) =>
       ProgressService.instance.getStudentStats(uid);
+
   Future<List<Map<String, dynamic>>> getStudentRecentActivity(String uid) =>
       ProgressService.instance.getStudentRecentActivity(uid);
+
   Future<List<Map<String, dynamic>>> getStudentRecentActivityByGroup(
-          String uid, String _) =>
+          String uid, String groupId) =>
       ProgressService.instance.getStudentRecentActivity(uid);
+
   Future<List<Map<String, dynamic>>> getStudentAchievements(String uid) =>
       ProgressService.instance.getStudentAchievements(uid);
 }
